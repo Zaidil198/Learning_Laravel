@@ -10,6 +10,7 @@ use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\KrsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -74,6 +75,14 @@ Route::middleware('auth')->group(function () {
         Route::resource('jadwal-kuliah', JadwalKuliahController::class)->only(['index', 'show']);
     });
 
+    Route::middleware('permission:menu-krs')->group(function () {
+        Route::get('krs', [KrsController::class, 'index'])->name('krs.index');
+        Route::post('krs', [KrsController::class, 'store'])->name('krs.store');
+        Route::delete('krs', [KrsController::class, 'clear'])->name('krs.clear');
+        Route::post('krs/{mataKuliah}', [KrsController::class, 'add'])->name('krs.add');
+        Route::delete('krs/{mataKuliah}', [KrsController::class, 'remove'])->name('krs.remove');
+        Route::post('krs/set-sks', [KrsController::class, 'setMaxSks'])->name('krs.setMaxSks');
+    });
     /*
     |----------------------------------------------------------------------
     | Manajemen RBAC (role) & pengguna: selalu khusus admin (pengaman)

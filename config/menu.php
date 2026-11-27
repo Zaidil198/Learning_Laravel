@@ -7,4 +7,5 @@ return [
     'ruangan'       => ['label' => 'Ruangan',       'permission' => 'menu-ruangan',       'route' => 'ruangan.index'],
     'kelas'         => ['label' => 'Kelas',         'permission' => 'menu-kelas',         'route' => 'kelas.index'],
     'jadwal-kuliah' => ['label' => 'Jadwal Kuliah', 'permission' => 'menu-jadwal-kuliah', 'route' => 'jadwal-kuliah.index'],
+    'krs'           => ['label' => 'KRS',            'permission' => 'menu-krs',           'route' => 'krs.index'],
 ];

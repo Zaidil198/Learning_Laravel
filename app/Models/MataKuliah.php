@@ -2,20 +2,22 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MataKuliah extends Model
 {
-    use HasFactory;
     protected $table = 'mata_kuliah';
-    protected $fillable = ['kode_mk', 'nama_mk', 'sks', 'modul'];
 
-    protected function modulUrl(): Attribute
+    protected $fillable = [
+        'kode',
+        'nama_mata_kuliah',
+        'sks',
+        'semester',
+    ];
+
+    public function jadwalKuliah(): HasMany
     {
-        return Attribute::get(
-            fn () => $this->modul ? asset('storage/'.$this->modul) : null
-        );
+        return $this->hasMany(JadwalKuliah::class);
     }
 }
