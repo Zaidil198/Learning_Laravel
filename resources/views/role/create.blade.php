@@ -1,26 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Role</title>
     <style>
-    @include('partials.style') body {
-        max-width: 600px;
-    }
+        @include('partials.style')
+        body {
+            max-width: 600px;
+        }
     </style>
 </head>
-
 <body>
     <h1>Tambah Role</h1>
 
     @if ($errors->any())
-    <ul class="errors">
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+        <ul class="errors">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     @endif
 
     <form action="{{ route('role.store') }}" method="POST">
@@ -36,18 +35,16 @@
         </p>
 
         @foreach ($permissions as $permission)
-        <p>
-            <label style="font-weight: normal;">
-                <input type="checkbox" name="permissions[]" value="{{ $permission->name }}"
-                    {{ in_array($permission->name, old('permissions', [])) ? 'checked' : '' }}>
-                {{ $permission->name }}
-            </label>
-        </p>
+            <p>
+                <label style="font-weight: normal;">
+                    <input type="checkbox" name="permissions[]" value="{{ $permission->name }}" {{ in_array($permission->name, old('permissions', [])) ? 'checked' : '' }}>
+                    {{ $permission->name }}
+                </label>
+            </p>
         @endforeach
 
         <button type="submit">Simpan</button>
         <a href="{{ route('role.index') }}" class="btn">Batal</a>
     </form>
 </body>
-
 </html>

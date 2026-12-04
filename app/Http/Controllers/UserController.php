@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Spatie\Permission\Models\Role;
 
-class UsersController extends Controller
+class UserController extends Controller
 {
     public function index(): View
     {

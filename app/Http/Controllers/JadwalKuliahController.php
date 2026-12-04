@@ -7,9 +7,6 @@ use App\Models\JadwalKuliah;
 use App\Models\Kelas;
 use App\Models\MataKuliah;
 use App\Models\Ruangan;
-use App\Models\LampiranJadwal;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,7 +15,7 @@ class JadwalKuliahController extends Controller
 {
     public function index(): View
     {
-        $jadwalKuliah = JadwalKuliah::with(['kelas', 'mataKuliah', 'dosen', 'ruangan', 'lampiran'])->get();
+        $jadwalKuliah = JadwalKuliah::with(['kelas', 'mataKuliah', 'dosen', 'ruangan'])->get();
 
         return view('jadwal_kuliah.index', compact('jadwalKuliah'));
     }
@@ -44,7 +41,6 @@ class JadwalKuliahController extends Controller
             'hari' => ['required', 'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu'],
             'jam_mulai' => ['required', 'date_format:H:i'],
             'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai'],
-            'lampiran.*' => ['nullable', 'file', 'max:2048'] 
         ]);
 
         $bentrokRuangan = JadwalKuliah::where('ruangan_id', $validated['ruangan_id'])
@@ -101,19 +97,7 @@ class JadwalKuliahController extends Controller
                 ->withErrors(['kelas_id' => 'Kelas sudah memiliki jadwal di waktu tersebut.']);
         }
 
-        $jadwal = JadwalKuliah::create($validated);
-
-        if ($request->hasFile('lampiran')) {
-            foreach ($request->file('lampiran') as $file) {
-                $namaAsli = $file->getClientOriginalName();
-                $path = $file->storeAs('lampiran_jadwal', Str::uuid() . '.' . $file->extension(), 'public');
-                
-                $jadwal->lampiran()->create([
-                    'path' => $path,
-                    'nama_asli' => $namaAsli
-                ]);
-            }
-        }
+        JadwalKuliah::create($validated);
 
         return redirect()
             ->route('jadwal-kuliah.index')
@@ -141,7 +125,6 @@ class JadwalKuliahController extends Controller
             'hari' => ['required', 'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu'],
             'jam_mulai' => ['required', 'date_format:H:i'],
             'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai'],
-            'lampiran.*' => ['nullable', 'file', 'max:2048'] 
         ]);
 
         $bentrokRuangan = JadwalKuliah::where('ruangan_id', $validated['ruangan_id'])
@@ -203,18 +186,6 @@ class JadwalKuliahController extends Controller
 
         $jadwal_kuliah->update($validated);
 
-        if ($request->hasFile('lampiran')) {
-            foreach ($request->file('lampiran') as $file) {
-                $namaAsli = $file->getClientOriginalName();
-                $path = $file->storeAs('lampiran_jadwal', Str::uuid() . '.' . $file->extension(), 'public');
-                
-                $jadwal_kuliah->lampiran()->create([
-                    'path' => $path,
-                    'nama_asli' => $namaAsli
-                ]);
-            }
-        }
-
         return redirect()
             ->route('jadwal-kuliah.index')
             ->with('success', 'Jadwal kuliah berhasil diubah.');
@@ -222,14 +193,10 @@ class JadwalKuliahController extends Controller
 
     public function destroy(JadwalKuliah $jadwal_kuliah): RedirectResponse
     {
-        foreach ($jadwal_kuliah->lampiran as $lampiran) {
-            Storage::disk('public')->delete($lampiran->path);
-        }
-        
-        $jadwal_kuliah->delete(); 
+        $jadwal_kuliah->delete();
 
         return redirect()
             ->route('jadwal-kuliah.index')
-            ->with('success', 'Jadwal kuliah beserta lampirannya berhasil dihapus.');
+            ->with('success', 'Jadwal kuliah berhasil dihapus.');
     }
 }

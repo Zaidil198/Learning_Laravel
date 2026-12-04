@@ -32,7 +32,7 @@
 
         <p>
             <label for="angkatan">Angkatan</label><br>
-            <input type="number" id="angkatan" name="angkatan" value="{{ old('angkatan') }}" min="1990" max="2200" required>
+            <input type="number" id="angkatan" name="angkatan" value="{{ old('angkatan') }}" min="10" max="20" required>
         </p>
 
         <p>

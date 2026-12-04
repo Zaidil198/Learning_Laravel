@@ -1,0 +1,4187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Pembelajaran - Form Validation &amp; Registrasi Mahasiswa 4 Langkah</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: #f6f8fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #24292f;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 32px auto;
+    padding: 40px 48px;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    border-bottom: 2px solid #e1e4e8;
+    padding-bottom: 12px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 23px;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 8px;
+    margin-top: 40px;
+  }
+  h3 { font-size: 18px; margin-top: 28px; }
+  h4 { font-size: 16px; margin-top: 22px; }
+  .meta { color: #57606a; font-size: 14px; margin: 4px 0; }
+  a { color: #0366d6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background: #f0f1f3;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  pre {
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    tab-size: 4;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #dfe2e5;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f6f8fa; font-weight: 600; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+  ol.toc { columns: 2; column-gap: 40px; margin: 12px 0 0; padding-left: 22px; }
+  ol.toc li { break-inside: avoid; margin-bottom: 6px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+    vertical-align: middle;
+  }
+  .badge-new { background: #2da44e; }
+  .badge-updated { background: #ff9800; }
+  .note {
+    background: #fff8c5;
+    border: 1px solid #d4a72c66;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .danger {
+    background: #ffecec;
+    border: 1px solid #d1242f55;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .step {
+    border-left: 3px solid #0366d6;
+    padding-left: 16px;
+    margin: 22px 0;
+  }
+  .flow {
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  figure { margin: 26px 0; text-align: center; }
+  figure img {
+    max-width: 100%;
+    border: 1px solid #dfe2e5;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(27,31,36,.08);
+  }
+  figcaption {
+    color: #57606a;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid #e1e4e8;
+    color: #57606a;
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .container { margin: 0; padding: 22px 18px; border: none; border-radius: 0; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    ol.toc { columns: 1; }
+    th, td { padding: 6px 8px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .container { border: none; margin: 0; padding: 0; }
+    pre { white-space: pre-wrap; }
+    figure img { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Modul Pembelajaran: Form Validation &amp; Registrasi Mahasiswa Bertahap 4 Langkah</h1>
+<p class="meta"><strong>Project:</strong> <code>belajar-laravel</code> &mdash; Simulasi Penjadwalan Kuliah</p>
+<p class="meta"><strong>Stack:</strong> Laravel 12.69.1 &middot; PHP 8.2.12 &middot; MariaDB 10.4.32 <code>db_ase11</code> &middot; Spatie Laravel Permission &middot; Intervention Image</p>
+<p class="meta"><strong>Branch:</strong> <code>pertemuan9</code> &middot; <strong>Tanggal:</strong> 7 November 2026</p>
+<p class="meta"><strong>Deliverable:</strong> wizard registrasi 4 langkah, FormRequest, controller, model, migration, 7 Blade view, feature test, 6 screenshot, modul Markdown + HTML</p>
+<div class="note">
+<strong>Inti modul:</strong> belajar menerapkan validasi form berlapis di Laravel untuk beragam tipe data
+&mdash; teks, email, telepon, password, tanggal, angka, select, radio, checkbox array, textarea, file gambar,
+file PDF, dan checkbox persetujuan &mdash; lewat studi kasus form registrasi mahasiswa baru 4 langkah.
+</div>
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ol class="toc">
+  <li><a href="#pendahuluan">Pendahuluan</a></li>
+  <li><a href="#konsep">Konsep Dasar Form Validation</a></li>
+  <li><a href="#rancangan">Rancangan Studi Kasus</a></li>
+  <li><a href="#langkah">Langkah Implementasi</a></li>
+  <li><a href="#source">Source Code Lengkap</a></li>
+  <li><a href="#pembahasan">Pembahasan Validasi per Tipe Data</a></li>
+  <li><a href="#alur">Alur Session &amp; Penyimpanan Final</a></li>
+  <li><a href="#screenshot">Screenshot Hasil Program</a></li>
+  <li><a href="#file">Daftar File Baru &amp; Dimodifikasi</a></li>
+  <li><a href="#perintah">Ringkasan Perintah</a></li>
+  <li><a href="#uji">Cara Uji &amp; Skenario Test</a></li>
+  <li><a href="#latihan">Soal Latihan</a></li>
+  <li value="14"><a href="#referensi">Referensi</a></li>
+</ol>
+<h2 id="pendahuluan">1. Pendahuluan</h2>
+<p>Form registrasi karyawan atau mahasiswa biasanya meminta banyak data: identitas, kontak, pendidikan,
+berkas pendukung, minat, dan pernyataan persetujuan. Jika semuanya dimasukkan ke satu halaman panjang,
+pengguna mudah lelah, sulit menemukan kesalahan, dan data yang sudah diisi berisiko hilang saat validasi gagal.</p>
+<p>Solusi yang dipakai di modul ini adalah <strong>wizard 4 langkah</strong>:</p>
+<ol>
+<li><strong>Langkah 1 &mdash; Akun &amp; Kontak:</strong> email, nomor HP, password.</li>
+<li><strong>Langkah 2 &mdash; Data Pribadi:</strong> nama, NIK, tempat/tanggal lahir, jenis kelamin, agama, kewarganegaraan, alamat, kode pos.</li>
+<li><strong>Langkah 3 &mdash; Pendidikan:</strong> asal sekolah, jurusan, tahun lulus, nilai rata-rata, program studi, jenjang, kelas, prestasi.</li>
+<li><strong>Langkah 4 &mdash; Berkas &amp; Konfirmasi:</strong> minat, sumber informasi, catatan, foto, berkas PDF, persetujuan syarat.</li>
+</ol>
+<p>Data langkah 1&ndash;3 disimpan sementara di <strong>session</strong>. Penyimpanan permanen dilakukan di langkah 4
+di dalam <strong>database transaction</strong>, sehingga tidak ada akun atau pendaftaran setengah jadi.</p>
+<h3>Tujuan pembelajaran</h3>
+<p>Setelah menyelesaikan modul ini, pembaca diharapkan mampu:</p>
+<ol>
+<li>Menjelaskan perbedaan validasi sisi client dan sisi server, serta mengapa validasi server wajib.</li>
+<li>Memahami alur request validasi Laravel: FormRequest &rarr; validator &rarr; error bag &rarr; redirect &rarr; old input.</li>
+<li>Menerapkan aturan validasi untuk beragam tipe data: string, email, regex, angka, tanggal, array, file, dan boolean.</li>
+<li>Menggunakan aturan <code>required</code>, <code>nullable</code>, <code>confirmed</code>, <code>unique</code>, <code>exists</code>, <code>in</code>, <code>digits</code>, <code>between</code>, <code>dimensions</code>, <code>mimes</code>, <code>accepted</code>, dan <code>required_if</code>.</li>
+<li>Membuat validasi bertahap dengan session dan memastikan pengguna tidak bisa melompati langkah.</li>
+<li>Menangani upload gambar dan PDF dengan aman, termasuk validasi ukuran, MIME, dan dimensi.</li>
+<li>Menyimpan data lintas tabel (<code>users</code> + <code>pendaftaran_mahasiswa</code>) secara transaksional.</li>
+<li>Menulis feature test untuk memverifikasi validasi dan alur registrasi.</li>
+<li>Menampilkan error validasi yang Ramah pengguna dengan <code>@error</code>, ringkasan error, dan <code>old()</code>.</li>
+<li>Menghindari kesalahan umum seperti menaruh aturan file di langkah yang salah, lupa <code>@csrf</code>, atau menyimpan data sebelum semua langkah valid.</li>
+</ol>
+<h3>Prasyarat</h3>
+<ul>
+<li>PHP 8.2+, Composer, dan MySQL/MariaDB aktif.</li>
+<li>Project Laravel sudah terpasang dan database <code>db_ase11</code> sudah dimigrasi.</li>
+<li>Seeder role sudah dijalankan agar role <code>mahasiswa</code> tersedia.</li>
+<li>Symlink <code>public/storage</code> sudah dibuat (<code>php artisan storage:link</code>).</li>
+<li>Pemahaman dasar Blade, route, controller, model, dan migration.</li>
+</ul>
+<h2 id="konsep">2. Konsep Dasar Form Validation</h2>
+<h3>2.1 Apa yang divalidasi?</h3>
+<p>Validasi adalah proses memeriksa apakah data yang dikirim pengguna memenuhi kontrak aplikasi. Kontrak itu mencakup:</p>
+<ul>
+<li><strong>Kehadiran data:</strong> field wajib atau opsional.</li>
+<li><strong>Tipe data:</strong> angka, string, array, file, tanggal.</li>
+<li><strong>Format:</strong> email, nomor HP, NIK, kode pos, password.</li>
+<li><strong>Rentang dan panjang:</strong> minimal, maksimal, antara dua nilai.</li>
+<li><strong>Keunikan dan relasi:</strong> email unik, NIK unik, kelas harus ada di tabel <code>kelas</code>.</li>
+<li><strong>Berkas:</strong> MIME, ekstensi, ukuran, dimensi gambar.</li>
+<li><strong>Konsistensi antar-field:</strong> konfirmasi password, negara asal wajib jika WNA, minimal satu minat.</li>
+</ul>
+<h3>2.2 Validasi client vs server</h3>
+<table>
+<thead>
+<tr>
+<th>Lapisan</th>
+<th>Contoh</th>
+<th>Kelebihan</th>
+<th>Keterbatasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client (HTML5)</td>
+<td><code>required</code>, <code>type="email"</code>, <code>minlength</code>, <code>min</code>, <code>max</code>, <code>pattern</code></td>
+<td>Umpan balik cepat, mengurangi request</td>
+<td>Bisa dimatikan pengguna, tidak bisa dipercaya</td>
+</tr>
+<tr>
+<td>Server (Laravel)</td>
+<td><code>required</code>, <code>email</code>, <code>regex</code>, <code>unique</code>, <code>exists</code>, <code>mimes</code></td>
+<td>Wajib, tidak bisa diakali dari browser</td>
+<td>Baru terlihat setelah request dikirim</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aturan emas:</strong> validasi client hanya untuk kenyamanan; <strong>validasi server adalah sumber kebenaran</strong>.
+Di modul ini atribut HTML5 tetap dipasang, tetapi aturan Laravel tetap lengkap karena data bisa dikirim
+langsung dengan curl/Postman tanpa melewati browser.</p>
+<div class="danger">
+<strong>Jangan pernah</strong> mengandalkan `required` atau `type="email"` di HTML saja.
+Penyerang dapat mengirim POST langsung ke endpoint Laravel tanpa browser.
+</div>
+<h3>2.3 Siklus request validasi</h3>
+<div class="flow">
+Form <code>@csrf</code> &rarr; browser mengirim POST &rarr; route &rarr; middleware <code>web</code> (session + CSRF)
+&rarr; <code>PendaftaranRequest</code> memilih aturan sesuai <code>step</code>
+&rarr; validator memeriksa data &rarr; jika gagal: <code>ValidationException</code>
+&rarr; redirect kembali + error bag + old input &rarr; view menampilkan <code>@error</code>
+&rarr; jika lolos: controller menyimpan data langkah &rarr; redirect ke langkah berikutnya.
+</div>
+<h3>2.4 Error bag, old input, dan redirect</h3>
+<p>Saat validasi gagal, Laravel tidak melempar halaman error biasa. Laravel:</p>
+<ol>
+<li>Menyimpan pesan error ke <strong>error bag</strong> di session.</li>
+<li>Menyimpan input sebelumnya sebagai <strong>old input</strong>.</li>
+<li>Mengembalikan redirect ke URL sebelumnya.</li>
+</ol>
+<p>Di Blade:</p>
+<pre><code class="language-blade">@error('email')
+    &lt;span class="field-error"&gt;{{ $message }}&lt;/span&gt;
+@enderror
+
+&lt;input name="email" value="{{ old('email') }}"&gt;</code></pre>
+<ul>
+<li><code>@error('email')</code> mengecek error bag untuk field <code>email</code>.</li>
+<li><code>$message</code> adalah pesan error yang sudah dipilih Laravel.</li>
+<li><code>old('email')</code> mengembalikan input sebelumnya; jika tidak ada, gunakan nilai default dari session.</li>
+</ul>
+<h3>2.5 Kategori aturan validasi Laravel</h3>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Contoh aturan</th>
+<th>Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kehadiran</td>
+<td><code>required</code>, <code>nullable</code>, <code>sometimes</code></td>
+<td>Field wajib, boleh kosong, atau hanya divalidasi jika ada</td>
+</tr>
+<tr>
+<td>Tipe</td>
+<td><code>string</code>, <code>integer</code>, <code>numeric</code>, <code>array</code>, <code>date</code>, <code>file</code>, <code>image</code></td>
+<td>Memastikan tipe data benar</td>
+</tr>
+<tr>
+<td>Format</td>
+<td><code>email</code>, <code>regex</code>, <code>digits</code>, <code>in</code></td>
+<td>Memastikan pola/format tertentu</td>
+</tr>
+<tr>
+<td>Panjang/rentang</td>
+<td><code>min</code>, <code>max</code>, <code>between</code>, <code>digits:16</code></td>
+<td>Membatasi panjang atau nilai</td>
+</tr>
+<tr>
+<td>Keunikan</td>
+<td><code>unique:users,email</code>, <code>Rule::unique(...)-&gt;ignore(...)</code></td>
+<td>Mencegah duplikasi di database</td>
+</tr>
+<tr>
+<td>Relasi</td>
+<td><code>exists:kelas,id</code></td>
+<td>Memastikan ID yang dipilih benar-benar ada</td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>mimes:pdf</code>, <code>max:5120</code>, <code>dimensions:min_width=200</code></td>
+<td>Memvalidasi berkas upload</td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>array</code>, <code>min:1</code>, <code>max:3</code>, <code>distinct</code>, <code>minat.*</code></td>
+<td>Validasi checkbox multi-pilih</td>
+</tr>
+<tr>
+<td>Kondisional</td>
+<td><code>required_if</code>, <code>required_unless</code>, <code>exclude_if</code></td>
+<td>Aturan bergantung pada field lain</td>
+</tr>
+<tr>
+<td>Konfirmasi</td>
+<td><code>confirmed</code></td>
+<td>Mencocokkan <code>password</code> dengan <code>password_confirmation</code></td>
+</tr>
+<tr>
+<td>Persetujuan</td>
+<td><code>accepted</code></td>
+<td>Checkbox syarat/ketentuan harus dicentang</td>
+</tr>
+<tr>
+<td>Pesan</td>
+<td><code>messages()</code>, <code>attributes()</code></td>
+<td>Pesan Indonesia dan nama field yang ramah</td>
+</tr>
+</tbody>
+</table>
+<h3>2.6 Pesan kustom dan nama atribut</h3>
+<p>Pesan bawaan Laravel berbahasa Inggris. Di project ini pesan kustom didefinisikan di <code>PendaftaranRequest::messages()</code>,
+dan nama field yang ramah di <code>attributes()</code>:</p>
+<pre><code class="language-php">'nik.digits' =&gt; 'NIK harus terdiri dari tepat 16 digit angka.',
+'no_hp' =&gt; 'nomor HP',</code></pre>
+<p>Dengan begitu pesan otomatis menjadi lebih manusiawi dan konsisten.</p>
+<h3>2.7 Normalisasi input sebelum validasi</h3>
+<p><code>prepareForValidation()</code> berguna untuk merapikan input sebelum aturan dijalankan:</p>
+<pre><code class="language-php">protected function prepareForValidation(): void
+{
+    if ($this-&gt;has('email')) {
+        $this-&gt;merge(['email' =&gt; strtolower(trim((string) $this-&gt;input('email')))]);
+    }
+
+    if ($this-&gt;has('no_hp')) {
+        $this-&gt;merge(['no_hp' =&gt; preg_replace('/[\s-]/', '', (string) $this-&gt;input('no_hp'))]);
+    }
+}</code></pre>
+<p>Efeknya:</p>
+<ul>
+<li><code>Budi@Example.TEST</code> &rarr; <code>budi@example.test</code></li>
+<li><code>0812-3456-7890</code> &rarr; <code>081234567890</code></li>
+</ul>
+<p>Normalisasi membuat aturan <code>unique</code> dan <code>regex</code> lebih stabil, tetapi <strong>jangan</strong> mengubah data secara diam-diam
+untuk field yang memang harus persis seperti yang diketik pengguna (misalnya NIK).</p>
+<h3>2.8 Validasi file</h3>
+<p>File upload membutuhkan perhatian khusus:</p>
+<ul>
+<li>Gunakan <code>enctype="multipart/form-data"</code> pada form.</li>
+<li>Gunakan <code>image</code> untuk gambar dan <code>mimes</code> untuk membatasi ekstensi/MIME.</li>
+<li>Batasi ukuran dengan <code>max</code> (dalam kilobyte).</li>
+<li>Untuk gambar, batasi dimensi dengan <code>dimensions:min_width=200,min_height=200</code>.</li>
+<li>Jangan menyimpan file langsung ke database; simpan path-nya.</li>
+<li>Hapus file lama jika update/gagal, agar storage tidak penuh.</li>
+</ul>
+<p>Di project ini foto diolah <code>ImageUploadService</code> menjadi WebP maksimal 600px, sedangkan PDF disimpan apa adanya.</p>
+<h3>2.9 Keamanan yang perlu diperhatikan</h3>
+<ol>
+<li><strong>CSRF:</strong> setiap form POST wajib <code>@csrf</code>.</li>
+<li><strong>Mass assignment:</strong> isi <code>$fillable</code> hanya field yang boleh diisi.</li>
+<li><strong>Password:</strong> jangan pernah menyimpan plaintext; gunakan cast <code>hashed</code> pada model <code>User</code>.</li>
+<li><strong>File upload:</strong> validasi MIME dan ukuran; jangan percaya ekstensi saja.</li>
+<li><strong>SQL injection:</strong> gunakan query builder/Eloquent dan aturan <code>exists</code>/<code>unique</code>, bukan string SQL mentah.</li>
+<li><strong>XSS:</strong> Blade <code>{{ }}</code> otomatis meng-escape output; jangan gunakan <code>{!! !!}</code> untuk input pengguna.</li>
+<li><strong>Transaksi:</strong> gabungkan operasi lintas tabel agar tidak ada data setengah jadi.</li>
+<li><strong>Otorisasi:</strong> validasi bukan pengganti otorisasi; pastikan route/aksi memang boleh diakses.</li>
+</ol>
+<h3>2.10 Kesalahan umum</h3>
+<table>
+<thead>
+<tr>
+<th>Kesalahan</th>
+<th>Akibat</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hanya mengandalkan <code>required</code> HTML</td>
+<td>Data invalid tetap masuk</td>
+<td>Tambahkan aturan server</td>
+</tr>
+<tr>
+<td>Lupa <code>@csrf</code></td>
+<td>419 Page Expired</td>
+<td>Tambahkan <code>@csrf</code></td>
+</tr>
+<tr>
+<td>Lupa <code>old()</code></td>
+<td>Input hilang saat error</td>
+<td>Gunakan <code>old('field', $default)</code></td>
+</tr>
+<tr>
+<td>Aturan file di step yang salah</td>
+<td>File tidak terbaca saat validasi</td>
+<td>Upload file di step final atau simpan sementara</td>
+</tr>
+<tr>
+<td><code>unique</code> tanpa <code>ignore</code> saat update</td>
+<td>Data sendiri dianggap duplikat</td>
+<td>Gunakan <code>Rule::unique(...)-&gt;ignore($model)</code></td>
+</tr>
+<tr>
+<td>Menyimpan user sebelum semua langkah valid</td>
+<td>Akun setengah jadi</td>
+<td>Simpan di akhir dengan transaksi</td>
+</tr>
+<tr>
+<td>Tidak memvalidasi array checkbox</td>
+<td>Error 500 saat <code>minat</code> bukan array</td>
+<td>Gunakan <code>array</code>, <code>minat.*</code>, <code>distinct</code></td>
+</tr>
+<tr>
+<td>Pesan error bahasa Inggris</td>
+<td>Pengalaman pengguna kurang baik</td>
+<td>Definisikan <code>messages()</code> dan <code>attributes()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="rancangan">3. Rancangan Studi Kasus</h2>
+<h3>3.1 Use case</h3>
+<p><strong>Pendaftaran Mahasiswa Baru</strong> &mdash; calon mahasiswa mengisi data profil lengkap, memilih program studi dan kelas,
+mengunggah foto serta berkas, lalu menyetujui syarat. Setelah submit, sistem membuat:</p>
+<ol>
+<li>Akun <code>users</code> dengan role <code>mahasiswa</code>.</li>
+<li>Record <code>pendaftaran_mahasiswa</code> dengan nomor pendaftaran unik.</li>
+<li>File foto (WebP) dan berkas (PDF) di disk <code>public</code>.</li>
+</ol>
+<h3>3.2 Empat langkah form</h3>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Fokus</th>
+<th>Field</th>
+<th>Tipe input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Akun &amp; Kontak</td>
+<td><code>email</code>, <code>no_hp</code>, <code>password</code>, <code>password_confirmation</code></td>
+<td>email, tel, password</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data Pribadi</td>
+<td><code>nama_lengkap</code>, <code>nik</code>, <code>tempat_lahir</code>, <code>tanggal_lahir</code>, <code>jenis_kelamin</code>, <code>agama</code>, <code>kewarganegaraan</code>, <code>negara_asal</code>, <code>alamat</code>, <code>kode_pos</code></td>
+<td>text, date, radio, select, textarea</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pendidikan</td>
+<td><code>asal_sekolah</code>, <code>jurusan_sekolah</code>, <code>tahun_lulus</code>, <code>nilai_rata_rata</code>, <code>program_studi</code>, <code>jenjang</code>, <code>kelas_id</code>, <code>prestasi</code></td>
+<td>text, select, number, radio, textarea</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Berkas &amp; Konfirmasi</td>
+<td><code>minat[]</code>, <code>sumber_informasi</code>, <code>catatan</code>, <code>foto</code>, <code>berkas</code>, <code>setuju_syarat</code></td>
+<td>checkbox, radio, textarea, file, checkbox</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Cakupan tipe data</h3>
+<table>
+<thead>
+<tr>
+<th>Tipe data</th>
+<th>Field</th>
+<th>Input HTML</th>
+<th>Aturan utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email</td>
+<td><code>email</code></td>
+<td><code>type="email"</code></td>
+<td><code>required</code>, <code>email</code>, <code>max:100</code>, <code>unique:users,email</code></td>
+</tr>
+<tr>
+<td>Telepon</td>
+<td><code>no_hp</code></td>
+<td><code>type="tel"</code></td>
+<td><code>required</code>, <code>regex</code> nomor Indonesia, <code>max:16</code></td>
+</tr>
+<tr>
+<td>Password</td>
+<td><code>password</code></td>
+<td><code>type="password"</code></td>
+<td><code>required</code>, <code>confirmed</code>, <code>Password::min(8)-&gt;letters()-&gt;numbers()</code></td>
+</tr>
+<tr>
+<td>Teks pendek</td>
+<td><code>nama_lengkap</code>, <code>tempat_lahir</code>, <code>asal_sekolah</code></td>
+<td><code>type="text"</code></td>
+<td><code>required</code>, <code>string</code>, <code>max</code>, <code>regex</code> untuk nama</td>
+</tr>
+<tr>
+<td>Angka identitas</td>
+<td><code>nik</code>, <code>kode_pos</code></td>
+<td><code>type="text" inputmode="numeric"</code></td>
+<td><code>required</code>, <code>digits:16</code> / <code>digits:5</code></td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td><code>tanggal_lahir</code></td>
+<td><code>type="date"</code></td>
+<td><code>required</code>, <code>date</code>, <code>before_or_equal</code> usia 15 tahun</td>
+</tr>
+<tr>
+<td>Tahun</td>
+<td><code>tahun_lulus</code></td>
+<td><code>type="number"</code></td>
+<td><code>required</code>, <code>integer</code>, <code>digits:4</code>, <code>min:1990</code>, <code>max:tahun berjalan</code></td>
+</tr>
+<tr>
+<td>Nilai desimal</td>
+<td><code>nilai_rata_rata</code></td>
+<td><code>type="number" step="0.01"</code></td>
+<td><code>required</code>, <code>numeric</code>, <code>between:0,100</code></td>
+</tr>
+<tr>
+<td>Pilihan tunggal</td>
+<td><code>jenis_kelamin</code>, <code>agama</code>, <code>kewarganegaraan</code>, <code>jurusan_sekolah</code>, <code>program_studi</code>, <code>jenjang</code>, <code>sumber_informasi</code></td>
+<td>radio/select</td>
+<td><code>required</code>, <code>Rule::in(...)</code></td>
+</tr>
+<tr>
+<td>Relasi database</td>
+<td><code>kelas_id</code></td>
+<td>select</td>
+<td><code>required</code>, <code>integer</code>, <code>exists:kelas,id</code></td>
+</tr>
+<tr>
+<td>Teks panjang</td>
+<td><code>alamat</code>, <code>prestasi</code>, <code>catatan</code></td>
+<td>textarea</td>
+<td><code>required</code>/<code>nullable</code>, <code>string</code>, <code>min</code>/<code>max</code></td>
+</tr>
+<tr>
+<td>Array checkbox</td>
+<td><code>minat[]</code></td>
+<td>checkbox</td>
+<td><code>required</code>, <code>array</code>, <code>min:1</code>, <code>max:3</code>, <code>minat.*</code>, <code>distinct</code></td>
+</tr>
+<tr>
+<td>File gambar</td>
+<td><code>foto</code></td>
+<td><code>type="file"</code></td>
+<td><code>required</code>, <code>image</code>, <code>mimes</code>, <code>max:2048</code>, <code>dimensions</code></td>
+</tr>
+<tr>
+<td>File dokumen</td>
+<td><code>berkas</code></td>
+<td><code>type="file"</code></td>
+<td><code>required</code>, <code>file</code>, <code>mimes:pdf</code>, <code>max:5120</code></td>
+</tr>
+<tr>
+<td>Boolean persetujuan</td>
+<td><code>setuju_syarat</code></td>
+<td>checkbox</td>
+<td><code>accepted</code></td>
+</tr>
+<tr>
+<td>Kondisional</td>
+<td><code>negara_asal</code></td>
+<td>text</td>
+<td><code>nullable</code>, <code>required_if:kewarganegaraan,WNA</code></td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Matriks validasi lengkap</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Aturan</th>
+<th>Pesan kunci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code></td>
+<td><code>required</code>, <code>email</code>, <code>max:100</code>, <code>Rule::unique('users','email')</code></td>
+<td>Email wajib diisi; format tidak valid; sudah terdaftar</td>
+</tr>
+<tr>
+<td><code>no_hp</code></td>
+<td><code>required</code>, <code>string</code>, <code>max:16</code>, <code>regex:/^(\+62\|62\|0)8[1-9][0-9]{6,11}$/</code></td>
+<td>Harus format Indonesia</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>required</code>, <code>string</code>, <code>confirmed</code>, <code>Password::min(8)-&gt;letters()-&gt;numbers()</code></td>
+<td>Konfirmasi tidak sama; minimal 8; harus ada huruf dan angka</td>
+</tr>
+<tr>
+<td><code>nama_lengkap</code></td>
+<td><code>required</code>, <code>string</code>, <code>max:100</code>, regex huruf/spasi/titik/apostrof/hyphen</td>
+<td>Hanya huruf dan tanda nama</td>
+</tr>
+<tr>
+<td><code>nik</code></td>
+<td><code>required</code>, <code>digits:16</code>, <code>Rule::unique('pendaftaran_mahasiswa','nik')</code></td>
+<td>Tepat 16 digit; sudah terdaftar</td>
+</tr>
+<tr>
+<td><code>tempat_lahir</code></td>
+<td><code>required</code>, <code>string</code>, <code>max:60</code></td>
+<td>Wajib diisi</td>
+</tr>
+<tr>
+<td><code>tanggal_lahir</code></td>
+<td><code>required</code>, <code>date</code>, <code>before_or_equal:</code> tanggal 15 tahun lalu</td>
+<td>Usia minimal 15 tahun</td>
+</tr>
+<tr>
+<td><code>jenis_kelamin</code></td>
+<td><code>required</code>, <code>Rule::in(['L','P'])</code></td>
+<td>Wajib dipilih</td>
+</tr>
+<tr>
+<td><code>agama</code></td>
+<td><code>required</code>, <code>Rule::in(config('pendaftaran.agama'))</code></td>
+<td>Wajib dipilih</td>
+</tr>
+<tr>
+<td><code>kewarganegaraan</code></td>
+<td><code>required</code>, <code>Rule::in(['WNI','WNA'])</code></td>
+<td>Wajib dipilih</td>
+</tr>
+<tr>
+<td><code>negara_asal</code></td>
+<td><code>nullable</code>, <code>required_if:kewarganegaraan,WNA</code>, <code>string</code>, <code>max:60</code></td>
+<td>Wajib untuk WNA</td>
+</tr>
+<tr>
+<td><code>alamat</code></td>
+<td><code>required</code>, <code>string</code>, <code>min:10</code>, <code>max:255</code></td>
+<td>Minimal 10 karakter</td>
+</tr>
+<tr>
+<td><code>kode_pos</code></td>
+<td><code>required</code>, <code>digits:5</code></td>
+<td>5 digit angka</td>
+</tr>
+<tr>
+<td><code>asal_sekolah</code></td>
+<td><code>required</code>, <code>string</code>, <code>max:100</code></td>
+<td>Wajib diisi</td>
+</tr>
+<tr>
+<td><code>jurusan_sekolah</code></td>
+<td><code>required</code>, <code>Rule::in(config('pendaftaran.jurusan_sekolah'))</code></td>
+<td>Pilihan tidak valid</td>
+</tr>
+<tr>
+<td><code>tahun_lulus</code></td>
+<td><code>required</code>, <code>integer</code>, <code>digits:4</code>, <code>min:1990</code>, <code>max:tahun berjalan</code></td>
+<td>4 digit; tidak melebihi tahun sekarang</td>
+</tr>
+<tr>
+<td><code>nilai_rata_rata</code></td>
+<td><code>required</code>, <code>numeric</code>, <code>between:0,100</code></td>
+<td>Antara 0 sampai 100</td>
+</tr>
+<tr>
+<td><code>program_studi</code></td>
+<td><code>required</code>, <code>Rule::in(config('pendaftaran.program_studi'))</code></td>
+<td>Pilihan tidak valid</td>
+</tr>
+<tr>
+<td><code>jenjang</code></td>
+<td><code>required</code>, <code>Rule::in(['D3','S1','S2'])</code></td>
+<td>Pilihan tidak valid</td>
+</tr>
+<tr>
+<td><code>kelas_id</code></td>
+<td><code>required</code>, <code>integer</code>, <code>exists:kelas,id</code></td>
+<td>Kelas tidak tersedia</td>
+</tr>
+<tr>
+<td><code>prestasi</code></td>
+<td><code>nullable</code>, <code>string</code>, <code>max:500</code></td>
+<td>Opsional</td>
+</tr>
+<tr>
+<td><code>minat</code></td>
+<td><code>required</code>, <code>array</code>, <code>min:1</code>, <code>max:3</code></td>
+<td>Pilih 1&ndash;3 minat</td>
+</tr>
+<tr>
+<td><code>minat.*</code></td>
+<td><code>required</code>, <code>string</code>, <code>distinct</code>, <code>Rule::in(config('pendaftaran.minat'))</code></td>
+<td>Tidak boleh ganda; harus dari daftar</td>
+</tr>
+<tr>
+<td><code>sumber_informasi</code></td>
+<td><code>required</code>, <code>Rule::in(config('pendaftaran.sumber_informasi'))</code></td>
+<td>Wajib dipilih</td>
+</tr>
+<tr>
+<td><code>catatan</code></td>
+<td><code>nullable</code>, <code>string</code>, <code>max:500</code></td>
+<td>Opsional</td>
+</tr>
+<tr>
+<td><code>foto</code></td>
+<td><code>required</code>, <code>image</code>, <code>mimes:jpg,jpeg,png,webp</code>, <code>max:2048</code>, <code>dimensions:min_width=200,min_height=200</code></td>
+<td>Gambar valid; maks 2 MB; minimal 200&times;200</td>
+</tr>
+<tr>
+<td><code>berkas</code></td>
+<td><code>required</code>, <code>file</code>, <code>mimes:pdf</code>, <code>max:5120</code></td>
+<td>PDF; maks 5 MB</td>
+</tr>
+<tr>
+<td><code>setuju_syarat</code></td>
+<td><code>accepted</code></td>
+<td>Harus dicentang</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Struktur database</h3>
+<p>Tabel baru <code>pendaftaran_mahasiswa</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Tipe</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigint PK</td>
+<td>Primary key</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>FK <code>users</code> nullable</td>
+<td>Akun yang dibuat</td>
+</tr>
+<tr>
+<td><code>nomor_pendaftaran</code></td>
+<td>varchar(30) unique</td>
+<td>Contoh <code>PMB-2026-HMZDOD</code></td>
+</tr>
+<tr>
+<td><code>nama_lengkap</code></td>
+<td>varchar(100)</td>
+<td>Data pribadi</td>
+</tr>
+<tr>
+<td><code>nik</code></td>
+<td>char(16) unique</td>
+<td>Identitas</td>
+</tr>
+<tr>
+<td><code>tempat_lahir</code></td>
+<td>varchar(60)</td>
+<td>Data pribadi</td>
+</tr>
+<tr>
+<td><code>tanggal_lahir</code></td>
+<td>date</td>
+<td>Data pribadi</td>
+</tr>
+<tr>
+<td><code>jenis_kelamin</code></td>
+<td>varchar(1)</td>
+<td><code>L</code>/<code>P</code></td>
+</tr>
+<tr>
+<td><code>agama</code></td>
+<td>varchar(20)</td>
+<td>Pilihan</td>
+</tr>
+<tr>
+<td><code>kewarganegaraan</code></td>
+<td>varchar(3)</td>
+<td><code>WNI</code>/<code>WNA</code></td>
+</tr>
+<tr>
+<td><code>negara_asal</code></td>
+<td>varchar(60) nullable</td>
+<td>Wajib untuk WNA di level validasi</td>
+</tr>
+<tr>
+<td><code>no_hp</code></td>
+<td>varchar(16)</td>
+<td>Kontak</td>
+</tr>
+<tr>
+<td><code>alamat</code></td>
+<td>text</td>
+<td>Data pribadi</td>
+</tr>
+<tr>
+<td><code>kode_pos</code></td>
+<td>char(5)</td>
+<td>Data pribadi</td>
+</tr>
+<tr>
+<td><code>asal_sekolah</code></td>
+<td>varchar(100)</td>
+<td>Pendidikan</td>
+</tr>
+<tr>
+<td><code>jurusan_sekolah</code></td>
+<td>varchar(50)</td>
+<td>Pendidikan</td>
+</tr>
+<tr>
+<td><code>tahun_lulus</code></td>
+<td>smallint unsigned</td>
+<td>Pendidikan</td>
+</tr>
+<tr>
+<td><code>nilai_rata_rata</code></td>
+<td>decimal(5,2)</td>
+<td>Pendidikan</td>
+</tr>
+<tr>
+<td><code>program_studi</code></td>
+<td>varchar(100)</td>
+<td>Pilihan studi</td>
+</tr>
+<tr>
+<td><code>jenjang</code></td>
+<td>varchar(5)</td>
+<td>D3/S1/S2</td>
+</tr>
+<tr>
+<td><code>kelas_id</code></td>
+<td>FK <code>kelas</code> nullable</td>
+<td>Relasi kelas</td>
+</tr>
+<tr>
+<td><code>minat</code></td>
+<td>json</td>
+<td>Array checkbox</td>
+</tr>
+<tr>
+<td><code>sumber_informasi</code></td>
+<td>varchar(50)</td>
+<td>Pilihan</td>
+</tr>
+<tr>
+<td><code>catatan</code></td>
+<td>text nullable</td>
+<td>Opsional</td>
+</tr>
+<tr>
+<td><code>prestasi</code></td>
+<td>text nullable</td>
+<td>Opsional</td>
+</tr>
+<tr>
+<td><code>foto</code></td>
+<td>varchar(255) nullable</td>
+<td>Path WebP</td>
+</tr>
+<tr>
+<td><code>berkas</code></td>
+<td>varchar(255) nullable</td>
+<td>Path PDF</td>
+</tr>
+<tr>
+<td><code>setuju_syarat</code></td>
+<td>boolean</td>
+<td>Persetujuan</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>varchar(20)</td>
+<td>Default <code>menunggu</code></td>
+</tr>
+<tr>
+<td><code>timestamps</code></td>
+<td>timestamps</td>
+<td>created_at/updated_at</td>
+</tr>
+</tbody>
+</table>
+<h3>3.6 Alur arsitektur</h3>
+<div class="flow">
+<strong>Step 1&ndash;3:</strong> POST &rarr; validasi per step &rarr; simpan ke session
+(<code>registrasi.step_1</code>, <code>registrasi.data</code>) &rarr; redirect step berikutnya.<br>
+<strong>Step 4:</strong> POST &rarr; validasi step 4 &rarr; gabung data session &rarr; cek ulang email/NIK unik
+&rarr; simpan foto + PDF &rarr; <code>DB::transaction</code>: buat user, assign role, buat pendaftaran
+&rarr; hapus session &rarr; flash hasil &rarr; redirect halaman sukses.
+</div>
+<h3>3.7 Mengapa memakai session, bukan langsung database?</h3>
+<table>
+<thead>
+<tr>
+<th>Pendekatan</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session (dipakai di modul)</td>
+<td>Sederhana; tidak ada record setengah jadi; mudah menampilkan old input</td>
+<td>Data hilang jika session kedaluwarsa; file belum bisa disimpan di step awal</td>
+</tr>
+<tr>
+<td>Draft database</td>
+<td>Tahan refresh/browser close; bisa dilanjutkan nanti</td>
+<td>Perlu kolom status, token, cleanup draft; lebih kompleks</td>
+</tr>
+<tr>
+<td>Satu form panjang</td>
+<td>Paling sederhana</td>
+<td>UX buruk; validasi semua field sekaligus; sulit dilacak</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk pembelajaran validasi, session adalah pilihan paling seimbang: konsepnya mudah, tetapi tetap
+mendemonstrasikan validasi bertahap, pengecekan urutan, dan penyimpanan final transaksional.</p>
+<h3>3.8 Akun dan role</h3>
+<p>Saat final submit, sistem membuat user dengan role <code>mahasiswa</code> (Spatie). Role ini sudah dibuat oleh
+<code>RolePermissionSeeder</code>. Jika project dijalankan dari database kosong, jalankan seeder terlebih dahulu:</p>
+<pre><code class="language-bash">php artisan db:seed --class=RolePermissionSeeder</code></pre>
+<h2 id="langkah">4. Langkah Implementasi</h2>
+<p>Berikut urutan kerja yang dipakai. Source code lengkap ada di bagian 5.</p>
+<h3>4.1 Siapkan lingkungan</h3>
+<pre><code class="language-bash">php artisan migrate
+php artisan storage:link
+php artisan optimize:clear</code></pre>
+<p>Pastikan <code>public/storage</code> ada dan database aktif.</p>
+<h3>4.2 Buat migration</h3>
+<pre><code class="language-bash">php artisan make:migration create_pendaftaran_mahasiswa_table</code></pre>
+<p>Migration membuat tabel <code>pendaftaran_mahasiswa</code> dengan relasi ke <code>users</code> dan <code>kelas</code>, kolom <code>nik</code> unik,
+<code>nomor_pendaftaran</code> unik, <code>minat</code> bertipe JSON, dan <code>setuju_syarat</code> boolean.</p>
+<h3>4.3 Buat model</h3>
+<pre><code class="language-bash">php artisan make:model PendaftaranMahasiswa</code></pre>
+<p>Model mendefinisikan <code>$fillable</code>, cast (<code>tanggal_lahir</code> &rarr; date, <code>minat</code> &rarr; array,
+<code>setuju_syarat</code> &rarr; boolean, <code>nilai_rata_rata</code> &rarr; decimal), relasi <code>user()</code> dan <code>kelas()</code>,
+serta accessor <code>foto_url</code> dan <code>berkas_url</code>.</p>
+<h3>4.4 Buat config pilihan form</h3>
+<p>File <code>config/pendaftaran.php</code> menyimpan daftar pilihan:</p>
+<ul>
+<li><code>agama</code></li>
+<li><code>jenis_kelamin</code></li>
+<li><code>kewarganegaraan</code></li>
+<li><code>jurusan_sekolah</code></li>
+<li><code>program_studi</code></li>
+<li><code>jenjang</code></li>
+<li><code>minat</code></li>
+<li><code>sumber_informasi</code></li>
+</ul>
+<p>Dengan config, aturan <code>Rule::in(config(...))</code> dan view memakai sumber data yang sama. Tidak ada duplikasi
+daftar pilihan di controller dan Blade.</p>
+<h3>4.5 Buat FormRequest</h3>
+<pre><code class="language-bash">php artisan make:request PendaftaranRequest</code></pre>
+<p><code>PendaftaranRequest</code> memilih aturan berdasarkan parameter route <code>step</code>:</p>
+<pre><code class="language-php">return match ((int) $this-&gt;route('step')) {
+    1 =&gt; $this-&gt;stepOneRules(),
+    2 =&gt; $this-&gt;stepTwoRules(),
+    3 =&gt; $this-&gt;stepThreeRules(),
+    4 =&gt; $this-&gt;stepFourRules(),
+    default =&gt; [],
+};</code></pre>
+<p>Keuntungan FormRequest:</p>
+<ul>
+<li>Controller tetap tipis.</li>
+<li>Semua aturan, pesan, dan nama atribut terpusat.</li>
+<li><code>prepareForValidation()</code> menormalisasi email dan nomor HP.</li>
+<li>Mudah diuji dan dipakai ulang.</li>
+</ul>
+<h3>4.6 Buat controller wizard</h3>
+<pre><code class="language-bash">php artisan make:controller PendaftaranController</code></pre>
+<p>Method penting:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start()</code></td>
+<td>Mengarahkan ke langkah pertama yang belum selesai</td>
+</tr>
+<tr>
+<td><code>show($step)</code></td>
+<td>Menampilkan form; menolak jika langkah sebelumnya belum selesai</td>
+</tr>
+<tr>
+<td><code>store($step)</code></td>
+<td>Memvalidasi, menyimpan session, atau finalisasi</td>
+</tr>
+<tr>
+<td><code>success()</code></td>
+<td>Menampilkan halaman sukses dari flash session</td>
+</tr>
+<tr>
+<td><code>finalize()</code></td>
+<td>Cek unik ulang, upload file, transaksi user + pendaftaran</td>
+</tr>
+<tr>
+<td><code>ensurePreviousStepsCompleted()</code></td>
+<td>Mencegah lompat langkah</td>
+</tr>
+<tr>
+<td><code>generateNomorPendaftaran()</code></td>
+<td>Membuat nomor unik <code>PMB-YYYY-XXXXXX</code></td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<strong>Urutan langkah dijaga dua kali:</strong> di <code>show()</code> dan <code>store()</code>.
+Redirect langsung ke <code>/registrasi/step/4</code> tanpa menyelesaikan step 1&ndash;3 akan dikembalikan
+ke langkah yang belum selesai.
+</div>
+<h3>4.7 Daftarkan route</h3>
+<p>Route registrasi bersifat publik (di dalam middleware <code>guest</code>):</p>
+<pre><code class="language-php">Route::get('/registrasi', [PendaftaranController::class, 'start'])-&gt;name('registrasi.start');
+Route::get('/registrasi/step/{step}', [PendaftaranController::class, 'show'])
+    -&gt;whereNumber('step')-&gt;name('registrasi.step');
+Route::post('/registrasi/step/{step}', [PendaftaranController::class, 'store'])
+    -&gt;whereNumber('step')-&gt;name('registrasi.store');
+Route::get('/registrasi/sukses', [PendaftaranController::class, 'success'])-&gt;name('registrasi.sukses');</code></pre>
+<p><code>whereNumber('step')</code> mencegah parameter non-angka. Controller tetap memeriksa <code>1..4</code> lewat <code>ensureStepExists()</code>.</p>
+<h3>4.8 Buat view wizard</h3>
+<p>Struktur view:</p>
+<pre><code class="language-text">resources/views/registrasi/
+├── index.blade.php              # layout wizard + stepper + error summary + form
+├── partials/error.blade.php     # komponen kecil @error
+├── steps/step-1.blade.php       # akun &amp; kontak
+├── steps/step-2.blade.php       # data pribadi + radio WNA + JS toggle
+├── steps/step-3.blade.php       # pendidikan + select kelas
+├── steps/step-4.blade.php       # ringkasan + checkbox + file + persetujuan
+└── success.blade.php            # halaman nomor pendaftaran</code></pre>
+<p>Detail penting:</p>
+<ul>
+<li>Stepper menautkan langkah yang sudah selesai atau sedang aktif.</li>
+<li>Error summary di atas form menampilkan semua error sekaligus.</li>
+<li>Setiap field punya <code>@error</code> inline.</li>
+<li><code>old('field', $data['field'] ?? '')</code> mempertahankan input.</li>
+<li>Radio/checkbox memakai perbandingan nilai.</li>
+<li><code>negara_asal</code> muncul hanya jika WNA (JavaScript kecil di step 2).</li>
+<li>Form memakai <code>enctype="multipart/form-data"</code> karena ada file.</li>
+<li><code>@csrf</code> wajib ada.</li>
+</ul>
+<h3>4.9 Tambahkan tautan di halaman login</h3>
+<p>Di <code>resources/views/auth/login.blade.php</code> ditambahkan tautan:</p>
+<pre><code class="language-blade">&lt;p class="hint"&gt;
+    Belum punya akun?
+    &lt;a href="{{ route('registrasi.start') }}"&gt;Daftar sebagai mahasiswa baru&lt;/a&gt;.
+&lt;/p&gt;</code></pre>
+<h3>4.10 Test dan pengaman database</h3>
+<p>Feature test <code>PendaftaranTest</code> mencakup:</p>
+<ol>
+<li>Email duplikat, nomor HP tidak valid, password lemah.</li>
+<li>Password tersimpan terenkripsi di session.</li>
+<li>Tidak bisa melompat ke langkah 3 tanpa langkah 1.</li>
+<li>NIK tidak valid dan usia di bawah 15 tahun.</li>
+<li>WNA wajib mengisi negara asal.</li>
+<li>File dan persetujuan wajib di langkah 4.</li>
+<li>Alur lengkap menyimpan user, role, pendaftaran, dan file.</li>
+</ol>
+<div class="danger">
+<strong>Peringatan penting:</strong> pastikan test selalu memakai SQLite in-memory, bukan MySQL pengembangan.
+<code>RefreshDatabase</code> dapat mengosongkan database jika koneksi test salah. Di project ini
+<code>phpunit.xml</code> memakai <code>force="true"</code> dan <code>tests/TestCase.php</code> memaksa
+<code>APP_ENV=testing</code>, <code>DB_CONNECTION=sqlite</code>, <code>DB_DATABASE=:memory:</code>
+sebelum aplikasi di-boot.
+</div>
+<h3>4.11 Jalankan dan uji</h3>
+<pre><code class="language-bash">php artisan migrate
+php artisan optimize:clear
+php artisan serve --host=127.0.0.1 --port=8000
+php artisan test --filter=PendaftaranTest</code></pre>
+<p>Buka <code>http://127.0.0.1:8000/registrasi</code>, isi 4 langkah, lalu cek halaman sukses dan data di database.</p>
+<h2 id="source">5. Source Code Lengkap</h2>
+<p>Bagian ini menampilkan isi file yang dibuat dan diubah. Badge <span class="badge badge-new">BARU</span>
+berarti file baru, sedangkan <span class="badge badge-updated">DIUBAH</span> berarti file lama yang mengalami perubahan.</p>
+<h3>5.1 Migration tabel pendaftaran <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>database/migrations/2026_11_07_000001_create_pendaftaran_mahasiswa_table.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('pendaftaran_mahasiswa', function (Blueprint $table): void {
+            $table-&gt;id();
+            $table-&gt;foreignId('user_id')-&gt;nullable()-&gt;constrained()-&gt;nullOnDelete();
+            $table-&gt;string('nomor_pendaftaran', 30)-&gt;unique();
+            $table-&gt;string('nama_lengkap', 100);
+            $table-&gt;char('nik', 16)-&gt;unique();
+            $table-&gt;string('tempat_lahir', 60);
+            $table-&gt;date('tanggal_lahir');
+            $table-&gt;string('jenis_kelamin', 1);
+            $table-&gt;string('agama', 20);
+            $table-&gt;string('kewarganegaraan', 3);
+            $table-&gt;string('negara_asal', 60)-&gt;nullable();
+            $table-&gt;string('no_hp', 16);
+            $table-&gt;text('alamat');
+            $table-&gt;char('kode_pos', 5);
+            $table-&gt;string('asal_sekolah', 100);
+            $table-&gt;string('jurusan_sekolah', 50);
+            $table-&gt;unsignedSmallInteger('tahun_lulus');
+            $table-&gt;decimal('nilai_rata_rata', 5, 2);
+            $table-&gt;string('program_studi', 100);
+            $table-&gt;string('jenjang', 5);
+            $table-&gt;foreignId('kelas_id')-&gt;nullable()-&gt;constrained('kelas')-&gt;nullOnDelete();
+            $table-&gt;json('minat');
+            $table-&gt;string('sumber_informasi', 50);
+            $table-&gt;text('catatan')-&gt;nullable();
+            $table-&gt;text('prestasi')-&gt;nullable();
+            $table-&gt;string('foto')-&gt;nullable();
+            $table-&gt;string('berkas')-&gt;nullable();
+            $table-&gt;boolean('setuju_syarat')-&gt;default(false);
+            $table-&gt;string('status', 20)-&gt;default('menunggu');
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('pendaftaran_mahasiswa');
+    }
+};</code></pre>
+<h3>5.2 Model PendaftaranMahasiswa <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>app/Models/PendaftaranMahasiswa.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class PendaftaranMahasiswa extends Model
+{
+    protected $table = 'pendaftaran_mahasiswa';
+
+    protected $fillable = [
+        'user_id',
+        'nomor_pendaftaran',
+        'nama_lengkap',
+        'nik',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'jenis_kelamin',
+        'agama',
+        'kewarganegaraan',
+        'negara_asal',
+        'no_hp',
+        'alamat',
+        'kode_pos',
+        'asal_sekolah',
+        'jurusan_sekolah',
+        'tahun_lulus',
+        'nilai_rata_rata',
+        'program_studi',
+        'jenjang',
+        'kelas_id',
+        'minat',
+        'sumber_informasi',
+        'catatan',
+        'prestasi',
+        'foto',
+        'berkas',
+        'setuju_syarat',
+        'status',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'tanggal_lahir' =&gt; 'date',
+            'nilai_rata_rata' =&gt; 'decimal:2',
+            'minat' =&gt; 'array',
+            'setuju_syarat' =&gt; 'boolean',
+        ];
+    }
+
+    protected function fotoUrl(): Attribute
+    {
+        return Attribute::get(
+            fn () =&gt; $this-&gt;foto ? asset('storage/'.$this-&gt;foto) : null
+        );
+    }
+
+    protected function berkasUrl(): Attribute
+    {
+        return Attribute::get(
+            fn () =&gt; $this-&gt;berkas ? asset('storage/'.$this-&gt;berkas) : null
+        );
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this-&gt;belongsTo(User::class);
+    }
+
+    public function kelas(): BelongsTo
+    {
+        return $this-&gt;belongsTo(Kelas::class);
+    }
+}</code></pre>
+<h3>5.3 Config pilihan form <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>config/pendaftaran.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+return [
+    'agama' =&gt; [
+        'Islam',
+        'Kristen',
+        'Katolik',
+        'Hindu',
+        'Buddha',
+        'Konghucu',
+    ],
+
+    'jenis_kelamin' =&gt; [
+        'L' =&gt; 'Laki-laki',
+        'P' =&gt; 'Perempuan',
+    ],
+
+    'kewarganegaraan' =&gt; [
+        'WNI' =&gt; 'Warga Negara Indonesia',
+        'WNA' =&gt; 'Warga Negara Asing',
+    ],
+
+    'jurusan_sekolah' =&gt; [
+        'IPA',
+        'IPS',
+        'Bahasa',
+        'SMK Teknik',
+        'SMK Bisnis',
+        'Lainnya',
+    ],
+
+    'program_studi' =&gt; [
+        'Teknik Informatika',
+        'Sistem Informasi',
+        'Manajemen',
+        'Akuntansi',
+    ],
+
+    'jenjang' =&gt; [
+        'D3',
+        'S1',
+        'S2',
+    ],
+
+    'minat' =&gt; [
+        'Akademik',
+        'Olahraga',
+        'Seni',
+        'Teknologi',
+        'Kewirausahaan',
+        'Sosial',
+    ],
+
+    'sumber_informasi' =&gt; [
+        'Website',
+        'Media Sosial',
+        'Broker',
+        'Alumni',
+        'Pameran',
+        'Lainnya',
+    ],
+];</code></pre>
+<h3>5.4 FormRequest validasi per langkah <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>app/Http/Requests/PendaftaranRequest.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
+
+class PendaftaranRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this-&gt;has('email')) {
+            $this-&gt;merge([
+                'email' =&gt; strtolower(trim((string) $this-&gt;input('email'))),
+            ]);
+        }
+
+        if ($this-&gt;has('no_hp')) {
+            $this-&gt;merge([
+                'no_hp' =&gt; preg_replace('/[\s-]/', '', (string) $this-&gt;input('no_hp')),
+            ]);
+        }
+    }
+
+    public function rules(): array
+    {
+        return match ((int) $this-&gt;route('step')) {
+            1 =&gt; $this-&gt;stepOneRules(),
+            2 =&gt; $this-&gt;stepTwoRules(),
+            3 =&gt; $this-&gt;stepThreeRules(),
+            4 =&gt; $this-&gt;stepFourRules(),
+            default =&gt; [],
+        };
+    }
+
+    private function stepOneRules(): array
+    {
+        return [
+            'email' =&gt; ['required', 'email', 'max:100', Rule::unique('users', 'email')],
+            'no_hp' =&gt; ['required', 'string', 'max:16', 'regex:/^(\+62|62|0)8[1-9][0-9]{6,11}$/'],
+            'password' =&gt; ['required', 'string', 'confirmed', Password::min(8)-&gt;letters()-&gt;numbers()],
+        ];
+    }
+
+    private function stepTwoRules(): array
+    {
+        return [
+            'nama_lengkap' =&gt; ['required', 'string', 'max:100', "regex:/^[A-Za-z\\s.'-]+$/u"],
+            'nik' =&gt; ['required', 'digits:16', Rule::unique('pendaftaran_mahasiswa', 'nik')],
+            'tempat_lahir' =&gt; ['required', 'string', 'max:60'],
+            'tanggal_lahir' =&gt; ['required', 'date', 'before_or_equal:'.now()-&gt;subYears(15)-&gt;format('Y-m-d')],
+            'jenis_kelamin' =&gt; ['required', Rule::in(array_keys(config('pendaftaran.jenis_kelamin')))],
+            'agama' =&gt; ['required', Rule::in(config('pendaftaran.agama'))],
+            'kewarganegaraan' =&gt; ['required', Rule::in(array_keys(config('pendaftaran.kewarganegaraan')))],
+            'negara_asal' =&gt; ['nullable', 'required_if:kewarganegaraan,WNA', 'string', 'max:60'],
+            'alamat' =&gt; ['required', 'string', 'min:10', 'max:255'],
+            'kode_pos' =&gt; ['required', 'digits:5'],
+        ];
+    }
+
+    private function stepThreeRules(): array
+    {
+        return [
+            'asal_sekolah' =&gt; ['required', 'string', 'max:100'],
+            'jurusan_sekolah' =&gt; ['required', Rule::in(config('pendaftaran.jurusan_sekolah'))],
+            'tahun_lulus' =&gt; ['required', 'integer', 'digits:4', 'min:1990', 'max:'.now()-&gt;year],
+            'nilai_rata_rata' =&gt; ['required', 'numeric', 'between:0,100'],
+            'program_studi' =&gt; ['required', Rule::in(config('pendaftaran.program_studi'))],
+            'jenjang' =&gt; ['required', Rule::in(config('pendaftaran.jenjang'))],
+            'kelas_id' =&gt; ['required', 'integer', 'exists:kelas,id'],
+            'prestasi' =&gt; ['nullable', 'string', 'max:500'],
+        ];
+    }
+
+    private function stepFourRules(): array
+    {
+        return [
+            'minat' =&gt; ['required', 'array', 'min:1', 'max:3'],
+            'minat.*' =&gt; ['required', 'string', 'distinct', Rule::in(config('pendaftaran.minat'))],
+            'sumber_informasi' =&gt; ['required', Rule::in(config('pendaftaran.sumber_informasi'))],
+            'catatan' =&gt; ['nullable', 'string', 'max:500'],
+            'foto' =&gt; ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:min_width=200,min_height=200'],
+            'berkas' =&gt; ['required', 'file', 'mimes:pdf', 'max:5120'],
+            'setuju_syarat' =&gt; ['accepted'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'email.required' =&gt; 'Email wajib diisi.',
+            'email.email' =&gt; 'Format email tidak valid.',
+            'email.max' =&gt; 'Email maksimal 100 karakter.',
+            'email.unique' =&gt; 'Email sudah terdaftar. Gunakan email lain.',
+            'no_hp.required' =&gt; 'Nomor HP wajib diisi.',
+            'no_hp.max' =&gt; 'Nomor HP maksimal 16 karakter.',
+            'no_hp.regex' =&gt; 'Nomor HP harus berformat Indonesia, contoh 081234567890.',
+            'password.required' =&gt; 'Password wajib diisi.',
+            'password.confirmed' =&gt; 'Konfirmasi password tidak sama.',
+            'password.min' =&gt; 'Password minimal 8 karakter.',
+            'password.letters' =&gt; 'Password harus mengandung minimal satu huruf.',
+            'password.numbers' =&gt; 'Password harus mengandung minimal satu angka.',
+            'nama_lengkap.required' =&gt; 'Nama lengkap wajib diisi.',
+            'nama_lengkap.max' =&gt; 'Nama lengkap maksimal 100 karakter.',
+            'nama_lengkap.regex' =&gt; 'Nama hanya boleh berisi huruf, spasi, titik, apostrof, dan tanda hubung.',
+            'nik.required' =&gt; 'NIK wajib diisi.',
+            'nik.digits' =&gt; 'NIK harus terdiri dari tepat 16 digit angka.',
+            'nik.unique' =&gt; 'NIK sudah terdaftar.',
+            'tempat_lahir.required' =&gt; 'Tempat lahir wajib diisi.',
+            'tanggal_lahir.required' =&gt; 'Tanggal lahir wajib diisi.',
+            'tanggal_lahir.date' =&gt; 'Tanggal lahir tidak valid.',
+            'tanggal_lahir.before_or_equal' =&gt; 'Usia minimal 15 tahun pada saat pendaftaran.',
+            'jenis_kelamin.required' =&gt; 'Jenis kelamin wajib dipilih.',
+            'jenis_kelamin.in' =&gt; 'Pilihan jenis kelamin tidak valid.',
+            'agama.required' =&gt; 'Agama wajib dipilih.',
+            'agama.in' =&gt; 'Pilihan agama tidak valid.',
+            'kewarganegaraan.required' =&gt; 'Kewarganegaraan wajib dipilih.',
+            'kewarganegaraan.in' =&gt; 'Pilihan kewarganegaraan tidak valid.',
+            'negara_asal.required_if' =&gt; 'Negara asal wajib diisi untuk WNA.',
+            'alamat.required' =&gt; 'Alamat wajib diisi.',
+            'alamat.min' =&gt; 'Alamat minimal 10 karakter.',
+            'alamat.max' =&gt; 'Alamat maksimal 255 karakter.',
+            'kode_pos.required' =&gt; 'Kode pos wajib diisi.',
+            'kode_pos.digits' =&gt; 'Kode pos harus 5 digit angka.',
+            'asal_sekolah.required' =&gt; 'Asal sekolah wajib diisi.',
+            'jurusan_sekolah.required' =&gt; 'Jurusan sekolah wajib dipilih.',
+            'jurusan_sekolah.in' =&gt; 'Pilihan jurusan sekolah tidak valid.',
+            'tahun_lulus.required' =&gt; 'Tahun lulus wajib diisi.',
+            'tahun_lulus.integer' =&gt; 'Tahun lulus harus berupa angka.',
+            'tahun_lulus.digits' =&gt; 'Tahun lulus harus 4 digit.',
+            'tahun_lulus.min' =&gt; 'Tahun lulus minimal 1990.',
+            'tahun_lulus.max' =&gt; 'Tahun lulus tidak boleh melebihi tahun berjalan.',
+            'nilai_rata_rata.required' =&gt; 'Nilai rata-rata wajib diisi.',
+            'nilai_rata_rata.numeric' =&gt; 'Nilai rata-rata harus berupa angka.',
+            'nilai_rata_rata.between' =&gt; 'Nilai rata-rata harus antara 0 sampai 100.',
+            'program_studi.required' =&gt; 'Program studi wajib dipilih.',
+            'program_studi.in' =&gt; 'Pilihan program studi tidak valid.',
+            'jenjang.required' =&gt; 'Jenjang wajib dipilih.',
+            'jenjang.in' =&gt; 'Pilihan jenjang tidak valid.',
+            'kelas_id.required' =&gt; 'Kelas wajib dipilih.',
+            'kelas_id.exists' =&gt; 'Kelas yang dipilih tidak tersedia.',
+            'prestasi.max' =&gt; 'Prestasi maksimal 500 karakter.',
+            'minat.required' =&gt; 'Pilih minimal satu minat.',
+            'minat.array' =&gt; 'Format minat tidak valid.',
+            'minat.min' =&gt; 'Pilih minimal satu minat.',
+            'minat.max' =&gt; 'Minat maksimal tiga pilihan.',
+            'minat.*.in' =&gt; 'Pilihan minat tidak valid.',
+            'minat.*.distinct' =&gt; 'Minat tidak boleh dipilih ganda.',
+            'sumber_informasi.required' =&gt; 'Sumber informasi wajib dipilih.',
+            'sumber_informasi.in' =&gt; 'Pilihan sumber informasi tidak valid.',
+            'catatan.max' =&gt; 'Catatan maksimal 500 karakter.',
+            'foto.required' =&gt; 'Foto wajib diunggah.',
+            'foto.image' =&gt; 'Foto harus berupa gambar.',
+            'foto.mimes' =&gt; 'Foto harus berformat JPG, JPEG, PNG, atau WebP.',
+            'foto.max' =&gt; 'Ukuran foto maksimal 2 MB.',
+            'foto.dimensions' =&gt; 'Foto minimal berukuran 200 x 200 piksel.',
+            'berkas.required' =&gt; 'Berkas pendukung wajib diunggah.',
+            'berkas.file' =&gt; 'Berkas tidak valid.',
+            'berkas.mimes' =&gt; 'Berkas harus berformat PDF.',
+            'berkas.max' =&gt; 'Ukuran berkas maksimal 5 MB.',
+            'setuju_syarat.accepted' =&gt; 'Anda harus menyetujui syarat dan ketentuan.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'no_hp' =&gt; 'nomor HP',
+            'nama_lengkap' =&gt; 'nama lengkap',
+            'nik' =&gt; 'NIK',
+            'tempat_lahir' =&gt; 'tempat lahir',
+            'tanggal_lahir' =&gt; 'tanggal lahir',
+            'jenis_kelamin' =&gt; 'jenis kelamin',
+            'kewarganegaraan' =&gt; 'kewarganegaraan',
+            'negara_asal' =&gt; 'negara asal',
+            'kode_pos' =&gt; 'kode pos',
+            'asal_sekolah' =&gt; 'asal sekolah',
+            'jurusan_sekolah' =&gt; 'jurusan sekolah',
+            'tahun_lulus' =&gt; 'tahun lulus',
+            'nilai_rata_rata' =&gt; 'nilai rata-rata',
+            'program_studi' =&gt; 'program studi',
+            'kelas_id' =&gt; 'kelas',
+            'sumber_informasi' =&gt; 'sumber informasi',
+        ];
+    }
+}</code></pre>
+<h3>5.5 Controller wizard <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>app/Http/Controllers/PendaftaranController.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\PendaftaranRequest;
+use App\Models\Kelas;
+use App\Models\PendaftaranMahasiswa;
+use App\Models\User;
+use App\Services\ImageUploadService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class PendaftaranController extends Controller
+{
+    private const STEPS = [1, 2, 3, 4];
+
+    public function __construct(private ImageUploadService $imageUpload) {}
+
+    public function start(Request $request): RedirectResponse
+    {
+        for ($step = 1; $step &lt;= 3; $step++) {
+            if (! $request-&gt;session()-&gt;has("registrasi.step_$step")) {
+                return redirect()-&gt;route('registrasi.step', $step);
+            }
+        }
+
+        return redirect()-&gt;route('registrasi.step', 4);
+    }
+
+    public function show(Request $request, int $step): View|RedirectResponse
+    {
+        $this-&gt;ensureStepExists($step);
+
+        if ($redirect = $this-&gt;ensurePreviousStepsCompleted($step)) {
+            return $redirect;
+        }
+
+        return view('registrasi.index', [
+            'step' =&gt; $step,
+            'data' =&gt; $request-&gt;session()-&gt;get('registrasi.data', []),
+            'kelas' =&gt; Kelas::orderBy('nama_kelas')-&gt;get(),
+            'completedSteps' =&gt; $this-&gt;completedSteps($request),
+        ]);
+    }
+
+    public function store(PendaftaranRequest $request, int $step): RedirectResponse
+    {
+        $this-&gt;ensureStepExists($step);
+
+        if ($redirect = $this-&gt;ensurePreviousStepsCompleted($step)) {
+            return $redirect;
+        }
+
+        $validated = $request-&gt;validated();
+
+        if ($step === 1) {
+            $validated['password'] = Crypt::encryptString($validated['password']);
+        }
+
+        if ($step &lt; 4) {
+            $request-&gt;session()-&gt;put("registrasi.step_$step", $validated);
+            $request-&gt;session()-&gt;put('registrasi.data', array_merge(
+                $request-&gt;session()-&gt;get('registrasi.data', []),
+                $validated
+            ));
+
+            return redirect()
+                -&gt;route('registrasi.step', $step + 1)
+                -&gt;with('success', "Langkah $step berhasil disimpan. Silakan lanjutkan.");
+        }
+
+        return $this-&gt;finalize($request, $validated);
+    }
+
+    public function success(Request $request): View|RedirectResponse
+    {
+        $hasil = $request-&gt;session()-&gt;get('registrasi_sukses');
+
+        if (! is_array($hasil)) {
+            return redirect()-&gt;route('registrasi.start');
+        }
+
+        return view('registrasi.success', ['hasil' =&gt; $hasil]);
+    }
+
+    private function finalize(PendaftaranRequest $request, array $stepFour): RedirectResponse
+    {
+        $data = array_merge(
+            $request-&gt;session()-&gt;get('registrasi.data', []),
+            $stepFour
+        );
+
+        $request-&gt;merge([
+            'email' =&gt; $data['email'],
+            'nik' =&gt; $data['nik'],
+        ]);
+
+        $request-&gt;validate([
+            'email' =&gt; ['required', 'email', 'max:100', Rule::unique('users', 'email')],
+            'nik' =&gt; ['required', 'digits:16', Rule::unique('pendaftaran_mahasiswa', 'nik')],
+        ], [
+            'email.unique' =&gt; 'Email sudah terdaftar. Silakan gunakan email lain.',
+            'nik.unique' =&gt; 'NIK sudah terdaftar. Silakan periksa kembali data Anda.',
+        ]);
+
+        $fotoPath = null;
+        $berkasPath = null;
+
+        try {
+            $fotoPath = $this-&gt;imageUpload-&gt;store($request-&gt;file('foto'), 'pendaftaran');
+            $berkasPath = $request-&gt;file('berkas')-&gt;store('pendaftaran/berkas', 'public');
+
+            $pendaftaran = DB::transaction(function () use ($data, $fotoPath, $berkasPath): PendaftaranMahasiswa {
+                $user = User::create([
+                    'name' =&gt; $data['nama_lengkap'],
+                    'email' =&gt; $data['email'],
+                    'password' =&gt; Crypt::decryptString($data['password']),
+                ]);
+
+                $user-&gt;assignRole('mahasiswa');
+
+                return PendaftaranMahasiswa::create([
+                    'user_id' =&gt; $user-&gt;id,
+                    'nomor_pendaftaran' =&gt; $this-&gt;generateNomorPendaftaran(),
+                    'nama_lengkap' =&gt; $data['nama_lengkap'],
+                    'nik' =&gt; $data['nik'],
+                    'tempat_lahir' =&gt; $data['tempat_lahir'],
+                    'tanggal_lahir' =&gt; $data['tanggal_lahir'],
+                    'jenis_kelamin' =&gt; $data['jenis_kelamin'],
+                    'agama' =&gt; $data['agama'],
+                    'kewarganegaraan' =&gt; $data['kewarganegaraan'],
+                    'negara_asal' =&gt; $data['negara_asal'] ?? null,
+                    'no_hp' =&gt; $data['no_hp'],
+                    'alamat' =&gt; $data['alamat'],
+                    'kode_pos' =&gt; $data['kode_pos'],
+                    'asal_sekolah' =&gt; $data['asal_sekolah'],
+                    'jurusan_sekolah' =&gt; $data['jurusan_sekolah'],
+                    'tahun_lulus' =&gt; $data['tahun_lulus'],
+                    'nilai_rata_rata' =&gt; $data['nilai_rata_rata'],
+                    'program_studi' =&gt; $data['program_studi'],
+                    'jenjang' =&gt; $data['jenjang'],
+                    'kelas_id' =&gt; $data['kelas_id'],
+                    'minat' =&gt; $data['minat'],
+                    'sumber_informasi' =&gt; $data['sumber_informasi'],
+                    'catatan' =&gt; $data['catatan'] ?? null,
+                    'prestasi' =&gt; $data['prestasi'] ?? null,
+                    'foto' =&gt; $fotoPath,
+                    'berkas' =&gt; $berkasPath,
+                    'setuju_syarat' =&gt; true,
+                ]);
+            });
+        } catch (\Throwable $e) {
+            $this-&gt;imageUpload-&gt;delete($fotoPath);
+
+            if ($berkasPath) {
+                Storage::disk('public')-&gt;delete($berkasPath);
+            }
+
+            throw $e;
+        }
+
+        $request-&gt;session()-&gt;forget('registrasi');
+        $request-&gt;session()-&gt;flash('registrasi_sukses', [
+            'nomor_pendaftaran' =&gt; $pendaftaran-&gt;nomor_pendaftaran,
+            'nama_lengkap' =&gt; $pendaftaran-&gt;nama_lengkap,
+            'email' =&gt; $data['email'],
+            'program_studi' =&gt; $pendaftaran-&gt;program_studi,
+            'jenjang' =&gt; $pendaftaran-&gt;jenjang,
+        ]);
+
+        return redirect()-&gt;route('registrasi.sukses');
+    }
+
+    private function ensureStepExists(int $step): void
+    {
+        abort_unless(in_array($step, self::STEPS, true), 404);
+    }
+
+    private function ensurePreviousStepsCompleted(int $step): ?RedirectResponse
+    {
+        for ($i = 1; $i &lt; $step; $i++) {
+            if (! session()-&gt;has("registrasi.step_$i")) {
+                return redirect()
+                    -&gt;route('registrasi.step', $i)
+                    -&gt;with('error', "Langkah $i belum selesai. Silakan lengkapi terlebih dahulu.");
+            }
+        }
+
+        return null;
+    }
+
+    private function completedSteps(Request $request): array
+    {
+        return array_values(array_filter(
+            self::STEPS,
+            fn (int $step): bool =&gt; $request-&gt;session()-&gt;has("registrasi.step_$step")
+        ));
+    }
+
+    private function generateNomorPendaftaran(): string
+    {
+        do {
+            $nomor = 'PMB-'.now()-&gt;format('Y').'-'.Str::upper(Str::random(6));
+        } while (PendaftaranMahasiswa::where('nomor_pendaftaran', $nomor)-&gt;exists());
+
+        return $nomor;
+    }
+}</code></pre>
+<h3>5.6 Layout wizard dan stepper <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/index.blade.php</code></p>
+<pre><code class="language-blade">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Registrasi Mahasiswa Baru - Langkah {{ $step }}&lt;/title&gt;
+    &lt;style&gt;
+        @include('partials.style')
+
+        body {
+            max-width: 900px;
+            background-color: #f7f8fa;
+        }
+
+        .wizard-shell {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 28px;
+            margin-top: 10px;
+        }
+
+        .wizard-header h1 {
+            margin-bottom: 4px;
+        }
+
+        .wizard-header p {
+            margin-top: 0;
+            color: #555;
+        }
+
+        .stepper {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            padding: 0;
+            margin: 24px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .stepper li {
+            flex: 1 1 150px;
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fafafa;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .stepper li a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: inherit;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .stepper li.active {
+            border-color: #155eef;
+            background: #eef4ff;
+            color: #0b3ea8;
+            font-weight: bold;
+        }
+
+        .stepper li.done {
+            border-color: #2da44e;
+            background: #eef9f0;
+            color: #176b2c;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: #e6e6e6;
+            font-weight: bold;
+            flex: 0 0 auto;
+        }
+
+        .stepper li a .step-number {
+            margin-right: 0;
+        }
+
+        .stepper li.active .step-number {
+            background: #155eef;
+            color: #fff;
+        }
+
+        .stepper li.done .step-number {
+            background: #2da44e;
+            color: #fff;
+        }
+
+        .form-card {
+            border-top: 4px solid #155eef;
+            padding-top: 18px;
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+        }
+
+        .wizard-form {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px 18px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field &gt; label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="tel"],
+        .field input[type="password"],
+        .field input[type="number"],
+        .field input[type="date"],
+        .field input[type="file"],
+        .field select,
+        .field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px;
+            border: 1px solid #b9b9b9;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: 2px solid #b6cdf8;
+            border-color: #155eef;
+        }
+
+        .field input.is-invalid,
+        .field select.is-invalid,
+        .field textarea.is-invalid {
+            border-color: #a40000;
+            background: #fff7f7;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            padding-top: 4px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .field input[type="radio"],
+        .field input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .field-error {
+            display: block;
+            margin-top: 4px;
+            color: #a40000;
+            font-size: 13px;
+        }
+
+        .error-summary {
+            padding: 12px 12px 12px 16px;
+            background: #ffecec;
+            border: 1px solid #e0a0a0;
+            border-radius: 6px;
+            color: #a40000;
+            margin-bottom: 18px;
+        }
+
+        .error-summary ul {
+            margin: 8px 0 0 18px;
+            padding: 0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .summary-box {
+            background: #f8f9fb;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-box h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .summary-list {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 4px 12px;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .summary-list dt {
+            color: #555;
+        }
+
+        .summary-list dd {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .required-mark {
+            color: #a40000;
+        }
+
+        .file-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 640px) {
+            .wizard-shell {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-list {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .form-actions .btn,
+            .form-actions button {
+                text-align: center;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="wizard-shell"&gt;
+        &lt;div class="wizard-header"&gt;
+            &lt;h1&gt;Pendaftaran Mahasiswa Baru&lt;/h1&gt;
+            &lt;p&gt;Lengkapi data dalam 4 langkah. Data sementara disimpan di session sampai Anda mengirim pendaftaran.&lt;/p&gt;
+        &lt;/div&gt;
+
+        @php
+            $labels = [
+                1 =&gt; 'Akun &amp; Kontak',
+                2 =&gt; 'Data Pribadi',
+                3 =&gt; 'Pendidikan',
+                4 =&gt; 'Berkas &amp; Konfirmasi',
+            ];
+        @endphp
+
+        &lt;ol class="stepper"&gt;
+            @foreach ($labels as $number =&gt; $label)
+                @php
+                    $isActive = $number === $step;
+                    $isDone = in_array($number, $completedSteps, true);
+                @endphp
+
+                &lt;li class="{{ $isActive ? 'active' : ($isDone ? 'done' : '') }}"&gt;
+                    @if ($isDone || $isActive)
+                        &lt;a href="{{ route('registrasi.step', $number) }}"&gt;
+                            &lt;span class="step-number"&gt;{{ $isDone &amp;&amp; ! $isActive ? '✓' : $number }}&lt;/span&gt;
+                            &lt;span&gt;{{ $label }}&lt;/span&gt;
+                        &lt;/a&gt;
+                    @else
+                        &lt;span class="step-number"&gt;{{ $number }}&lt;/span&gt;
+                        &lt;span&gt;{{ $label }}&lt;/span&gt;
+                    @endif
+                &lt;/li&gt;
+            @endforeach
+        &lt;/ol&gt;
+
+        @if (session('success'))
+            &lt;p class="success"&gt;{{ session('success') }}&lt;/p&gt;
+        @endif
+
+        @if (session('error'))
+            &lt;div class="error-summary"&gt;{{ session('error') }}&lt;/div&gt;
+        @endif
+
+        @if ($errors-&gt;any())
+            &lt;div class="error-summary"&gt;
+                &lt;strong&gt;Ada {{ $errors-&gt;count() }} data yang perlu diperbaiki:&lt;/strong&gt;
+                &lt;ul&gt;
+                    @foreach ($errors-&gt;all() as $error)
+                        &lt;li&gt;{{ $error }}&lt;/li&gt;
+                    @endforeach
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        @endif
+
+        &lt;div class="form-card"&gt;
+            &lt;h2&gt;Langkah {{ $step }}: {{ $labels[$step] }}&lt;/h2&gt;
+
+            &lt;form class="wizard-form" method="POST" action="{{ route('registrasi.store', $step) }}" enctype="multipart/form-data"&gt;
+                @csrf
+
+                @include('registrasi.steps.step-'.$step)
+
+                &lt;div class="form-actions"&gt;
+                    @if ($step &gt; 1)
+                        &lt;a href="{{ route('registrasi.step', $step - 1) }}" class="btn"&gt;Kembali&lt;/a&gt;
+                    @else
+                        &lt;span&gt;&lt;/span&gt;
+                    @endif
+
+                    &lt;button type="submit"&gt;
+                        {{ $step === 4 ? 'Kirim Pendaftaran' : 'Lanjut ke Langkah '.($step + 1) }}
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;p class="hint" style="text-align: center; margin-top: 16px;"&gt;
+        Sudah punya akun? &lt;a href="{{ route('login') }}"&gt;Masuk di sini&lt;/a&gt;.
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>5.7 Partial error <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/partials/error.blade.php</code></p>
+<pre><code class="language-blade">@error($field)
+    &lt;span class="field-error"&gt;{{ $message }}&lt;/span&gt;
+@enderror</code></pre>
+<h3>5.8 Step 1: Akun &amp; Kontak <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/steps/step-1.blade.php</code></p>
+<pre><code class="language-blade">&lt;div class="form-grid"&gt;
+    &lt;div class="field full"&gt;
+        &lt;label for="email"&gt;Email &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ old('email', $data['email'] ?? '') }}"
+            maxlength="100"
+            autocomplete="email"
+            placeholder="nama@email.com"
+            class="@error('email') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'email'])
+        &lt;span class="hint"&gt;Email ini akan menjadi akun login Anda.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="no_hp"&gt;Nomor HP &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="tel"
+            id="no_hp"
+            name="no_hp"
+            value="{{ old('no_hp', $data['no_hp'] ?? '') }}"
+            maxlength="16"
+            autocomplete="tel"
+            placeholder="081234567890"
+            class="@error('no_hp') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'no_hp'])
+        &lt;span class="hint"&gt;Format: 08..., 628..., atau +628....&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="password"&gt;Password &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            autocomplete="new-password"
+            class="@error('password') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'password'])
+        &lt;span class="hint"&gt;Minimal 8 karakter, mengandung huruf dan angka.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="password_confirmation"&gt;Konfirmasi Password &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="password"
+            id="password_confirmation"
+            name="password_confirmation"
+            minlength="8"
+            autocomplete="new-password"
+            required
+        &gt;
+        &lt;span class="hint"&gt;Ulangi password yang sama.&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>5.9 Step 2: Data Pribadi <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/steps/step-2.blade.php</code></p>
+<pre><code class="language-blade">&lt;div class="form-grid"&gt;
+    &lt;div class="field full"&gt;
+        &lt;label for="nama_lengkap"&gt;Nama Lengkap &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="text"
+            id="nama_lengkap"
+            name="nama_lengkap"
+            value="{{ old('nama_lengkap', $data['nama_lengkap'] ?? '') }}"
+            maxlength="100"
+            autocomplete="name"
+            class="@error('nama_lengkap') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'nama_lengkap'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="nik"&gt;NIK &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="text"
+            id="nik"
+            name="nik"
+            value="{{ old('nik', $data['nik'] ?? '') }}"
+            maxlength="16"
+            inputmode="numeric"
+            placeholder="16 digit angka"
+            class="@error('nik') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'nik'])
+        &lt;span class="hint"&gt;Harus tepat 16 digit angka.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="tempat_lahir"&gt;Tempat Lahir &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="text"
+            id="tempat_lahir"
+            name="tempat_lahir"
+            value="{{ old('tempat_lahir', $data['tempat_lahir'] ?? '') }}"
+            maxlength="60"
+            class="@error('tempat_lahir') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'tempat_lahir'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="tanggal_lahir"&gt;Tanggal Lahir &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="date"
+            id="tanggal_lahir"
+            name="tanggal_lahir"
+            value="{{ old('tanggal_lahir', $data['tanggal_lahir'] ?? '') }}"
+            max="{{ now()-&gt;format('Y-m-d') }}"
+            class="@error('tanggal_lahir') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'tanggal_lahir'])
+        &lt;span class="hint"&gt;Usia minimal 15 tahun.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label&gt;Jenis Kelamin &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;div class="radio-group"&gt;
+            @foreach (config('pendaftaran.jenis_kelamin') as $value =&gt; $label)
+                &lt;label for="jenis-kelamin-{{ strtolower($value) }}"&gt;
+                    &lt;input
+                        type="radio"
+                        id="jenis-kelamin-{{ strtolower($value) }}"
+                        name="jenis_kelamin"
+                        value="{{ $value }}"
+                        {{ old('jenis_kelamin', $data['jenis_kelamin'] ?? '') === $value ? 'checked' : '' }}
+                    &gt;
+                    {{ $label }}
+                &lt;/label&gt;
+            @endforeach
+        &lt;/div&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'jenis_kelamin'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="agama"&gt;Agama &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select id="agama" name="agama" class="@error('agama') is-invalid @enderror" required&gt;
+            &lt;option value=""&gt;-- Pilih Agama --&lt;/option&gt;
+            @foreach (config('pendaftaran.agama') as $agama)
+                &lt;option value="{{ $agama }}" {{ old('agama', $data['agama'] ?? '') === $agama ? 'selected' : '' }}&gt;
+                    {{ $agama }}
+                &lt;/option&gt;
+            @endforeach
+        &lt;/select&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'agama'])
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label&gt;Kewarganegaraan &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;div class="radio-group"&gt;
+            @foreach (config('pendaftaran.kewarganegaraan') as $value =&gt; $label)
+                &lt;label for="kewarganegaraan-{{ strtolower($value) }}"&gt;
+                    &lt;input
+                        type="radio"
+                        id="kewarganegaraan-{{ strtolower($value) }}"
+                        name="kewarganegaraan"
+                        value="{{ $value }}"
+                        {{ old('kewarganegaraan', $data['kewarganegaraan'] ?? 'WNI') === $value ? 'checked' : '' }}
+                    &gt;
+                    {{ $label }}
+                &lt;/label&gt;
+            @endforeach
+        &lt;/div&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'kewarganegaraan'])
+    &lt;/div&gt;
+
+    &lt;div class="field full" id="negara-asal-field" style="display: none;"&gt;
+        &lt;label for="negara_asal"&gt;Negara Asal&lt;/label&gt;
+        &lt;input
+            type="text"
+            id="negara_asal"
+            name="negara_asal"
+            value="{{ old('negara_asal', $data['negara_asal'] ?? '') }}"
+            maxlength="60"
+            class="@error('negara_asal') is-invalid @enderror"
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'negara_asal'])
+        &lt;span class="hint"&gt;Wajib diisi jika memilih WNA.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label for="alamat"&gt;Alamat Lengkap &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;textarea
+            id="alamat"
+            name="alamat"
+            maxlength="255"
+            minlength="10"
+            class="@error('alamat') is-invalid @enderror"
+            required
+        &gt;{{ old('alamat', $data['alamat'] ?? '') }}&lt;/textarea&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'alamat'])
+        &lt;span class="hint"&gt;Minimal 10 karakter.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="kode_pos"&gt;Kode Pos &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="text"
+            id="kode_pos"
+            name="kode_pos"
+            value="{{ old('kode_pos', $data['kode_pos'] ?? '') }}"
+            maxlength="5"
+            inputmode="numeric"
+            class="@error('kode_pos') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'kode_pos'])
+        &lt;span class="hint"&gt;5 digit angka.&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    (function () {
+        const wna = document.getElementById('kewarganegaraan-wna');
+        const field = document.getElementById('negara-asal-field');
+
+        if (!wna || !field) {
+            return;
+        }
+
+        const toggle = () =&gt; {
+            field.style.display = wna.checked ? '' : 'none';
+        };
+
+        document.querySelectorAll('input[name="kewarganegaraan"]').forEach((input) =&gt; {
+            input.addEventListener('change', toggle);
+        });
+
+        toggle();
+    })();
+&lt;/script&gt;</code></pre>
+<h3>5.10 Step 3: Pendidikan <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/steps/step-3.blade.php</code></p>
+<pre><code class="language-blade">&lt;div class="form-grid"&gt;
+    &lt;div class="field full"&gt;
+        &lt;label for="asal_sekolah"&gt;Asal Sekolah &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="text"
+            id="asal_sekolah"
+            name="asal_sekolah"
+            value="{{ old('asal_sekolah', $data['asal_sekolah'] ?? '') }}"
+            maxlength="100"
+            placeholder="Contoh: SMA Negeri 1 Malang"
+            class="@error('asal_sekolah') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'asal_sekolah'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="jurusan_sekolah"&gt;Jurusan Sekolah &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select id="jurusan_sekolah" name="jurusan_sekolah" class="@error('jurusan_sekolah') is-invalid @enderror" required&gt;
+            &lt;option value=""&gt;-- Pilih Jurusan --&lt;/option&gt;
+            @foreach (config('pendaftaran.jurusan_sekolah') as $jurusan)
+                &lt;option value="{{ $jurusan }}" {{ old('jurusan_sekolah', $data['jurusan_sekolah'] ?? '') === $jurusan ? 'selected' : '' }}&gt;
+                    {{ $jurusan }}
+                &lt;/option&gt;
+            @endforeach
+        &lt;/select&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'jurusan_sekolah'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="tahun_lulus"&gt;Tahun Lulus &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="number"
+            id="tahun_lulus"
+            name="tahun_lulus"
+            value="{{ old('tahun_lulus', $data['tahun_lulus'] ?? '') }}"
+            min="1990"
+            max="{{ now()-&gt;year }}"
+            placeholder="{{ now()-&gt;year }}"
+            class="@error('tahun_lulus') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'tahun_lulus'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="nilai_rata_rata"&gt;Nilai Rata-rata &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="number"
+            id="nilai_rata_rata"
+            name="nilai_rata_rata"
+            value="{{ old('nilai_rata_rata', $data['nilai_rata_rata'] ?? '') }}"
+            min="0"
+            max="100"
+            step="0.01"
+            placeholder="Contoh: 85.50"
+            class="@error('nilai_rata_rata') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'nilai_rata_rata'])
+        &lt;span class="hint"&gt;Skala 0 sampai 100.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="program_studi"&gt;Program Studi &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select id="program_studi" name="program_studi" class="@error('program_studi') is-invalid @enderror" required&gt;
+            &lt;option value=""&gt;-- Pilih Program Studi --&lt;/option&gt;
+            @foreach (config('pendaftaran.program_studi') as $prodi)
+                &lt;option value="{{ $prodi }}" {{ old('program_studi', $data['program_studi'] ?? '') === $prodi ? 'selected' : '' }}&gt;
+                    {{ $prodi }}
+                &lt;/option&gt;
+            @endforeach
+        &lt;/select&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'program_studi'])
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label&gt;Jenjang &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;div class="radio-group"&gt;
+            @foreach (config('pendaftaran.jenjang') as $jenjang)
+                &lt;label for="jenjang-{{ strtolower($jenjang) }}"&gt;
+                    &lt;input
+                        type="radio"
+                        id="jenjang-{{ strtolower($jenjang) }}"
+                        name="jenjang"
+                        value="{{ $jenjang }}"
+                        {{ old('jenjang', $data['jenjang'] ?? '') === $jenjang ? 'checked' : '' }}
+                    &gt;
+                    {{ $jenjang }}
+                &lt;/label&gt;
+            @endforeach
+        &lt;/div&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'jenjang'])
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label for="kelas_id"&gt;Kelas &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select id="kelas_id" name="kelas_id" class="@error('kelas_id') is-invalid @enderror" required&gt;
+            &lt;option value=""&gt;-- Pilih Kelas --&lt;/option&gt;
+            @foreach ($kelas as $k)
+                &lt;option value="{{ $k-&gt;id }}" {{ (string) old('kelas_id', $data['kelas_id'] ?? '') === (string) $k-&gt;id ? 'selected' : '' }}&gt;
+                    {{ $k-&gt;nama_kelas }} - {{ $k-&gt;jurusan }} ({{ $k-&gt;angkatan }})
+                &lt;/option&gt;
+            @endforeach
+        &lt;/select&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'kelas_id'])
+        &lt;span class="hint"&gt;Pilihan ini divalidasi dengan aturan exists ke tabel kelas.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label for="prestasi"&gt;Prestasi / Catatan Pendidikan&lt;/label&gt;
+        &lt;textarea
+            id="prestasi"
+            name="prestasi"
+            maxlength="500"
+            placeholder="Opsional. Contoh: Juara 2 Olimpiade Matematika tingkat provinsi."
+            class="@error('prestasi') is-invalid @enderror"
+        &gt;{{ old('prestasi', $data['prestasi'] ?? '') }}&lt;/textarea&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'prestasi'])
+        &lt;span class="hint"&gt;Opsional, maksimal 500 karakter.&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>5.11 Step 4: Berkas &amp; Konfirmasi <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/steps/step-4.blade.php</code></p>
+<pre><code class="language-blade">@php
+    $kelasTerpilih = $kelas-&gt;firstWhere('id', (int) ($data['kelas_id'] ?? 0));
+@endphp
+
+&lt;div class="summary-box"&gt;
+    &lt;h3&gt;Ringkasan Data Sebelumnya&lt;/h3&gt;
+    &lt;dl class="summary-list"&gt;
+        &lt;dt&gt;Email&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['email'] ?? '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;Nomor HP&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['no_hp'] ?? '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;Nama Lengkap&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['nama_lengkap'] ?? '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;NIK&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['nik'] ?? '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;Tanggal Lahir&lt;/dt&gt;
+        &lt;dd&gt;{{ isset($data['tanggal_lahir']) ? \Illuminate\Support\Carbon::parse($data['tanggal_lahir'])-&gt;format('d-m-Y') : '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;Jenis Kelamin&lt;/dt&gt;
+        &lt;dd&gt;{{ config('pendaftaran.jenis_kelamin.'.($data['jenis_kelamin'] ?? ''), '-') }}&lt;/dd&gt;
+
+        &lt;dt&gt;Agama&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['agama'] ?? '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;Kewarganegaraan&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['kewarganegaraan'] ?? '-' }}&lt;/dd&gt;
+
+        &lt;dt&gt;Program Studi&lt;/dt&gt;
+        &lt;dd&gt;{{ $data['program_studi'] ?? '-' }} ({{ $data['jenjang'] ?? '-' }})&lt;/dd&gt;
+
+        &lt;dt&gt;Kelas&lt;/dt&gt;
+        &lt;dd&gt;{{ $kelasTerpilih?-&gt;nama_kelas ?? '-' }}&lt;/dd&gt;
+    &lt;/dl&gt;
+&lt;/div&gt;
+
+&lt;div class="form-grid"&gt;
+    &lt;div class="field full"&gt;
+        &lt;label&gt;Minat &amp; Bakat &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;div class="checkbox-group"&gt;
+            @foreach (config('pendaftaran.minat') as $minat)
+                &lt;label for="minat-{{ strtolower($minat) }}"&gt;
+                    &lt;input
+                        type="checkbox"
+                        id="minat-{{ strtolower($minat) }}"
+                        name="minat[]"
+                        value="{{ $minat }}"
+                        {{ in_array($minat, (array) old('minat', $data['minat'] ?? []), true) ? 'checked' : '' }}
+                    &gt;
+                    {{ $minat }}
+                &lt;/label&gt;
+            @endforeach
+        &lt;/div&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'minat'])
+        &lt;span class="hint"&gt;Pilih minimal 1 dan maksimal 3 minat.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label&gt;Sumber Informasi &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;div class="radio-group"&gt;
+            @foreach (config('pendaftaran.sumber_informasi') as $sumber)
+                &lt;label for="sumber-{{ strtolower(str_replace(' ', '-', $sumber)) }}"&gt;
+                    &lt;input
+                        type="radio"
+                        id="sumber-{{ strtolower(str_replace(' ', '-', $sumber)) }}"
+                        name="sumber_informasi"
+                        value="{{ $sumber }}"
+                        {{ old('sumber_informasi', $data['sumber_informasi'] ?? '') === $sumber ? 'checked' : '' }}
+                    &gt;
+                    {{ $sumber }}
+                &lt;/label&gt;
+            @endforeach
+        &lt;/div&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'sumber_informasi'])
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label for="catatan"&gt;Catatan Tambahan&lt;/label&gt;
+        &lt;textarea
+            id="catatan"
+            name="catatan"
+            maxlength="500"
+            placeholder="Opsional. Contoh: membutuhkan informasi beasiswa."
+            class="@error('catatan') is-invalid @enderror"
+        &gt;{{ old('catatan', $data['catatan'] ?? '') }}&lt;/textarea&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'catatan'])
+        &lt;span class="hint"&gt;Opsional, maksimal 500 karakter.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="foto"&gt;Foto Diri &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="file"
+            id="foto"
+            name="foto"
+            accept="image/jpeg,image/png,image/webp"
+            class="@error('foto') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'foto'])
+        &lt;span class="file-note"&gt;JPG/JPEG/PNG/WebP, maksimal 2 MB, minimal 200 x 200 piksel.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field"&gt;
+        &lt;label for="berkas"&gt;Berkas Pendukung &lt;span class="required-mark"&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input
+            type="file"
+            id="berkas"
+            name="berkas"
+            accept="application/pdf"
+            class="@error('berkas') is-invalid @enderror"
+            required
+        &gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'berkas'])
+        &lt;span class="file-note"&gt;PDF, maksimal 5 MB. Contoh: scan ijazah atau rapor.&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;label for="setuju_syarat" style="font-weight: normal; display: flex; gap: 8px; align-items: flex-start;"&gt;
+            &lt;input
+                type="checkbox"
+                id="setuju_syarat"
+                name="setuju_syarat"
+                value="1"
+                {{ old('setuju_syarat') ? 'checked' : '' }}
+                required
+            &gt;
+            &lt;span&gt;
+                Saya menyatakan bahwa data yang saya isi benar dan menyetujui syarat serta ketentuan
+                pendaftaran. &lt;span class="required-mark"&gt;*&lt;/span&gt;
+            &lt;/span&gt;
+        &lt;/label&gt;
+        @include('registrasi.partials.error', ['field' =&gt; 'setuju_syarat'])
+    &lt;/div&gt;
+
+    &lt;div class="field full"&gt;
+        &lt;p class="hint" style="margin: 0;"&gt;
+            Catatan: jika validasi gagal, file yang sudah dipilih harus dipilih ulang karena browser
+            tidak mengirim ulang isi file secara otomatis.
+        &lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>5.12 Halaman sukses <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>resources/views/registrasi/success.blade.php</code></p>
+<pre><code class="language-blade">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Pendaftaran Berhasil&lt;/title&gt;
+    &lt;style&gt;
+        @include('partials.style')
+
+        body {
+            max-width: 640px;
+            background-color: #f7f8fa;
+        }
+
+        .success-card {
+            margin-top: 40px;
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-top: 6px solid #2da44e;
+            border-radius: 8px;
+        }
+
+        .success-card h1 {
+            margin-top: 0;
+            color: #176b2c;
+        }
+
+        .success-card .nomor {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #155eef;
+        }
+
+        .success-card table {
+            margin-top: 22px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #fff4d6;
+            color: #8a6100;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .success-card .btn {
+            margin-top: 22px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="success-card"&gt;
+        &lt;h1&gt;Pendaftaran Berhasil&lt;/h1&gt;
+        &lt;p&gt;
+            Terima kasih, &lt;strong&gt;{{ $hasil['nama_lengkap'] }}&lt;/strong&gt;.
+            Data pendaftaran Anda sudah kami terima.
+        &lt;/p&gt;
+
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Nomor Pendaftaran&lt;/th&gt;
+                &lt;td class="nomor"&gt;{{ $hasil['nomor_pendaftaran'] }}&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Email&lt;/th&gt;
+                &lt;td&gt;{{ $hasil['email'] }}&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Program Studi&lt;/th&gt;
+                &lt;td&gt;{{ $hasil['program_studi'] }} ({{ $hasil['jenjang'] }})&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Status&lt;/th&gt;
+                &lt;td&gt;&lt;span class="status"&gt;Menunggu verifikasi&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+
+        &lt;p class="hint"&gt;
+            Simpan nomor pendaftaran ini. Akun login sudah dibuat dengan email yang Anda daftarkan.
+        &lt;/p&gt;
+
+        &lt;a href="{{ route('login') }}" class="btn"&gt;Masuk ke Aplikasi&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>5.13 Feature test registrasi <span class="badge badge-new">BARU</span></h3>
+<p><strong>File:</strong> <code>tests/Feature/PendaftaranTest.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace Tests\Feature;
+
+use App\Models\Kelas;
+use App\Models\PendaftaranMahasiswa;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
+
+class PendaftaranTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Role::create(['name' =&gt; 'mahasiswa', 'guard_name' =&gt; 'web']);
+    }
+
+    public function test_langkah_pertama_menolak_email_duplikat_nomor_hp_tidak_valid_dan_password_lemah(): void
+    {
+        User::factory()-&gt;create(['email' =&gt; 'admin@example.test']);
+
+        $response = $this-&gt;from(route('registrasi.step', 1))
+            -&gt;post(route('registrasi.store', 1), [
+                'email' =&gt; 'admin@example.test',
+                'no_hp' =&gt; '12345',
+                'password' =&gt; 'abcdefgh',
+                'password_confirmation' =&gt; 'abcdefgh',
+            ]);
+
+        $response-&gt;assertRedirect(route('registrasi.step', 1));
+        $response-&gt;assertSessionHasErrors(['email', 'no_hp', 'password']);
+        $this-&gt;assertNull(session('registrasi.step_1'));
+    }
+
+    public function test_langkah_pertama_yang_valid_mengenkripsi_password_di_session(): void
+    {
+        $response = $this-&gt;post(route('registrasi.store', 1), $this-&gt;stepOneData());
+
+        $response-&gt;assertRedirect(route('registrasi.step', 2));
+        $response-&gt;assertSessionHas('registrasi.step_1');
+
+        $stepOne = session('registrasi.step_1');
+        $this-&gt;assertNotSame('rahasia123', $stepOne['password']);
+    }
+
+    public function test_tidak_bisa_melompati_langkah_sebelumnya(): void
+    {
+        $response = $this-&gt;get(route('registrasi.step', 3));
+
+        $response-&gt;assertRedirect(route('registrasi.step', 1));
+        $response-&gt;assertSessionHas('error');
+    }
+
+    public function test_langkah_kedua_menolak_nik_tidak_valid_dan_usia_di_bawah_15_tahun(): void
+    {
+        $this-&gt;post(route('registrasi.store', 1), $this-&gt;stepOneData());
+
+        $response = $this-&gt;from(route('registrasi.step', 2))
+            -&gt;post(route('registrasi.store', 2), $this-&gt;stepTwoData([
+                'nik' =&gt; '123',
+                'tanggal_lahir' =&gt; now()-&gt;subYears(10)-&gt;format('Y-m-d'),
+            ]));
+
+        $response-&gt;assertRedirect(route('registrasi.step', 2));
+        $response-&gt;assertSessionHasErrors(['nik', 'tanggal_lahir']);
+    }
+
+    public function test_wna_wajib_mengisi_negara_asal(): void
+    {
+        $this-&gt;post(route('registrasi.store', 1), $this-&gt;stepOneData());
+
+        $response = $this-&gt;from(route('registrasi.step', 2))
+            -&gt;post(route('registrasi.store', 2), $this-&gt;stepTwoData([
+                'kewarganegaraan' =&gt; 'WNA',
+                'negara_asal' =&gt; '',
+            ]));
+
+        $response-&gt;assertRedirect(route('registrasi.step', 2));
+        $response-&gt;assertSessionHasErrors('negara_asal');
+
+        $response = $this-&gt;post(route('registrasi.store', 2), $this-&gt;stepTwoData([
+            'kewarganegaraan' =&gt; 'WNA',
+            'negara_asal' =&gt; 'Malaysia',
+        ]));
+
+        $response-&gt;assertRedirect(route('registrasi.step', 3));
+    }
+
+    public function test_langkah_keempat_menolak_file_yang_tidak_lengkap(): void
+    {
+        Storage::fake('public');
+        $this-&gt;completeFirstThreeSteps();
+
+        $response = $this-&gt;from(route('registrasi.step', 4))
+            -&gt;post(route('registrasi.store', 4), [
+                'minat' =&gt; ['Teknologi'],
+                'sumber_informasi' =&gt; 'Website',
+            ]);
+
+        $response-&gt;assertRedirect(route('registrasi.step', 4));
+        $response-&gt;assertSessionHasErrors(['foto', 'berkas', 'setuju_syarat']);
+    }
+
+    public function test_pendaftaran_lengkap_menyimpan_user_pendaftaran_file_dan_role(): void
+    {
+        Storage::fake('public');
+        $this-&gt;completeFirstThreeSteps();
+
+        $response = $this-&gt;post(route('registrasi.store', 4), $this-&gt;stepFourData());
+
+        $response-&gt;assertRedirect(route('registrasi.sukses'));
+
+        $user = User::where('email', 'calon@example.test')-&gt;firstOrFail();
+        $this-&gt;assertTrue($user-&gt;hasRole('mahasiswa'));
+
+        $pendaftaran = PendaftaranMahasiswa::firstOrFail();
+        $this-&gt;assertSame($user-&gt;id, $pendaftaran-&gt;user_id);
+        $this-&gt;assertSame('3573010101010001', $pendaftaran-&gt;nik);
+        $this-&gt;assertSame(['Teknologi', 'Olahraga'], $pendaftaran-&gt;minat);
+        $this-&gt;assertTrue($pendaftaran-&gt;setuju_syarat);
+
+        Storage::disk('public')-&gt;assertExists($pendaftaran-&gt;foto);
+        Storage::disk('public')-&gt;assertExists($pendaftaran-&gt;berkas);
+        $this-&gt;assertNull(session('registrasi'));
+
+        $this-&gt;get(route('registrasi.sukses'))
+            -&gt;assertOk()
+            -&gt;assertSee($pendaftaran-&gt;nomor_pendaftaran);
+    }
+
+    private function completeFirstThreeSteps(): void
+    {
+        $this-&gt;post(route('registrasi.store', 1), $this-&gt;stepOneData());
+        $this-&gt;post(route('registrasi.store', 2), $this-&gt;stepTwoData());
+
+        $kelas = Kelas::create([
+            'nama_kelas' =&gt; 'ASE11',
+            'angkatan' =&gt; now()-&gt;year,
+            'jurusan' =&gt; 'Teknik Informatika',
+        ]);
+
+        $this-&gt;post(route('registrasi.store', 3), $this-&gt;stepThreeData($kelas));
+    }
+
+    private function stepOneData(array $override = []): array
+    {
+        return array_merge([
+            'email' =&gt; 'calon@example.test',
+            'no_hp' =&gt; '081234567890',
+            'password' =&gt; 'rahasia123',
+            'password_confirmation' =&gt; 'rahasia123',
+        ], $override);
+    }
+
+    private function stepTwoData(array $override = []): array
+    {
+        return array_merge([
+            'nama_lengkap' =&gt; 'Budi Santoso',
+            'nik' =&gt; '3573010101010001',
+            'tempat_lahir' =&gt; 'Malang',
+            'tanggal_lahir' =&gt; now()-&gt;subYears(20)-&gt;format('Y-m-d'),
+            'jenis_kelamin' =&gt; 'L',
+            'agama' =&gt; 'Islam',
+            'kewarganegaraan' =&gt; 'WNI',
+            'negara_asal' =&gt; '',
+            'alamat' =&gt; 'Jl. Merdeka No. 10, Malang',
+            'kode_pos' =&gt; '65111',
+        ], $override);
+    }
+
+    private function stepThreeData(Kelas $kelas, array $override = []): array
+    {
+        return array_merge([
+            'asal_sekolah' =&gt; 'SMA Negeri 1 Malang',
+            'jurusan_sekolah' =&gt; 'IPA',
+            'tahun_lulus' =&gt; now()-&gt;subYears(2)-&gt;year,
+            'nilai_rata_rata' =&gt; '88.50',
+            'program_studi' =&gt; 'Teknik Informatika',
+            'jenjang' =&gt; 'S1',
+            'kelas_id' =&gt; $kelas-&gt;id,
+            'prestasi' =&gt; 'Juara 1 Olimpiade Matematika',
+        ], $override);
+    }
+
+    private function stepFourData(array $override = []): array
+    {
+        return array_merge([
+            'minat' =&gt; ['Teknologi', 'Olahraga'],
+            'sumber_informasi' =&gt; 'Website',
+            'catatan' =&gt; 'Membutuhkan informasi beasiswa.',
+            'foto' =&gt; UploadedFile::fake()-&gt;image('foto.jpg', 600, 600),
+            'berkas' =&gt; UploadedFile::fake()-&gt;create('ijazah.pdf', 200, 'application/pdf'),
+            'setuju_syarat' =&gt; '1',
+        ], $override);
+    }
+}</code></pre>
+<h3>5.14 Route registrasi <span class="badge badge-updated">DIUBAH</span></h3>
+<p><strong>File:</strong> <code>routes/web.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DosenController;
+use App\Http\Controllers\JadwalKuliahController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\RuanganController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Route Autentikasi
+|--------------------------------------------------------------------------
+| Halaman login hanya untuk tamu (guest). Logout butuh status login.
+*/
+Route::middleware('guest')-&gt;group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])-&gt;name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+
+    /*
+    |----------------------------------------------------------------------
+    | Registrasi mahasiswa baru: 4 langkah, data sementara di session.
+    |----------------------------------------------------------------------
+    */
+    Route::get('/registrasi', [PendaftaranController::class, 'start'])-&gt;name('registrasi.start');
+    Route::get('/registrasi/step/{step}', [PendaftaranController::class, 'show'])
+        -&gt;whereNumber('step')
+        -&gt;name('registrasi.step');
+    Route::post('/registrasi/step/{step}', [PendaftaranController::class, 'store'])
+        -&gt;whereNumber('step')
+        -&gt;name('registrasi.store');
+    Route::get('/registrasi/sukses', [PendaftaranController::class, 'success'])-&gt;name('registrasi.sukses');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    -&gt;middleware('auth')
+    -&gt;name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Route Menu Konten: dijaga permission "menu-&lt;slug&gt;"
+|--------------------------------------------------------------------------
+| Menu yang boleh tampil diatur per role lewat permission menu (RBAC Control).
+| Aksi tulis (create/store/edit/update/destroy) tetap khusus role admin.
+| Grup tulis didaftarkan LEBIH DULU agar "create" tidak tertangkap "{id}".
+*/
+Route::middleware('auth')-&gt;group(function () {
+    Route::middleware('permission:menu-mahasiswa')-&gt;group(function () {
+        Route::resource('mahasiswa', MahasiswaController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('mahasiswa', MahasiswaController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-dosen')-&gt;group(function () {
+        Route::resource('dosen', DosenController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('dosen', DosenController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-mata-kuliah')-&gt;group(function () {
+        Route::resource('mata-kuliah', MataKuliahController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('mata-kuliah', MataKuliahController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-ruangan')-&gt;group(function () {
+        Route::resource('ruangan', RuanganController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('ruangan', RuanganController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-kelas')-&gt;group(function () {
+        Route::resource('kelas', KelasController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin')-&gt;parameters([
+            'kelas' =&gt; 'kls',
+        ]);
+        Route::resource('kelas', KelasController::class)-&gt;only(['index', 'show'])-&gt;parameters([
+            'kelas' =&gt; 'kls',
+        ]);
+    });
+
+    Route::middleware('permission:menu-jadwal-kuliah')-&gt;group(function () {
+        Route::resource('jadwal-kuliah', JadwalKuliahController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('jadwal-kuliah', JadwalKuliahController::class)-&gt;only(['index', 'show']);
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | Manajemen RBAC (role) &amp; pengguna: selalu khusus admin (pengaman)
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::resource('role', RoleController::class)-&gt;except('show');
+        Route::resource('pengguna', UserController::class)-&gt;except('show');
+    });
+});</code></pre>
+<h3>5.15 Tautan registrasi di halaman login <span class="badge badge-updated">DIUBAH</span></h3>
+<p><strong>File:</strong> <code>resources/views/auth/login.blade.php</code></p>
+<pre><code class="language-blade">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Login&lt;/title&gt;
+    &lt;style&gt;
+        @include('partials.style')
+
+        /* Penyesuaian khusus halaman login */
+        .login-box {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 24px;
+            border: 1px solid #999;
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+
+        .login-box h1 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .login-box form {
+            display: block;
+        }
+
+        .login-box .field {
+            margin-bottom: 16px;
+        }
+
+        .login-box button {
+            width: 100%;
+        }
+
+        .remember {
+            font-weight: normal;
+        }
+
+        .hint {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #555;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="login-box"&gt;
+        &lt;h1&gt;Login&lt;/h1&gt;
+
+        @if ($errors-&gt;any())
+            &lt;ul class="errors"&gt;
+                @foreach ($errors-&gt;all() as $error)
+                    &lt;li&gt;{{ $error }}&lt;/li&gt;
+                @endforeach
+            &lt;/ul&gt;
+        @endif
+
+        &lt;form method="POST" action="{{ route('login') }}"&gt;
+            @csrf
+
+            &lt;div class="field"&gt;
+                &lt;label for="email"&gt;Email&lt;/label&gt;
+                &lt;input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    autofocus
+                &gt;
+            &lt;/div&gt;
+
+            &lt;div class="field"&gt;
+                &lt;label for="password"&gt;Password&lt;/label&gt;
+                &lt;input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                &gt;
+            &lt;/div&gt;
+
+            &lt;div class="field"&gt;
+                &lt;label class="remember"&gt;
+                    &lt;input type="checkbox" name="remember"&gt;
+                    Ingat saya
+                &lt;/label&gt;
+            &lt;/div&gt;
+
+            &lt;button type="submit"&gt;Masuk&lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;p class="hint"&gt;
+            Belum punya akun?
+            &lt;a href="{{ route('registrasi.start') }}"&gt;Daftar sebagai mahasiswa baru&lt;/a&gt;.
+        &lt;/p&gt;
+
+        &lt;p class="hint"&gt;
+            Akun uji coba:&lt;br&gt;
+            admin@example.test / password (admin)&lt;br&gt;
+            mahasiswa@example.test / password (read-only)
+        &lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>5.16 Pengaman environment test <span class="badge badge-updated">DIUBAH</span></h3>
+<p><strong>File:</strong> <code>phpunit.xml</code></p>
+<pre><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+&gt;
+    &lt;testsuites&gt;
+        &lt;testsuite name="Unit"&gt;
+            &lt;directory&gt;tests/Unit&lt;/directory&gt;
+        &lt;/testsuite&gt;
+        &lt;testsuite name="Feature"&gt;
+            &lt;directory&gt;tests/Feature&lt;/directory&gt;
+        &lt;/testsuite&gt;
+    &lt;/testsuites&gt;
+    &lt;source&gt;
+        &lt;include&gt;
+            &lt;directory&gt;app&lt;/directory&gt;
+        &lt;/include&gt;
+    &lt;/source&gt;
+    &lt;php&gt;
+        &lt;env name="APP_ENV" value="testing" force="true"/&gt;
+        &lt;env name="APP_MAINTENANCE_DRIVER" value="file" force="true"/&gt;
+        &lt;env name="BCRYPT_ROUNDS" value="4" force="true"/&gt;
+        &lt;env name="BROADCAST_CONNECTION" value="null" force="true"/&gt;
+        &lt;env name="CACHE_STORE" value="array" force="true"/&gt;
+        &lt;env name="DB_CONNECTION" value="sqlite" force="true"/&gt;
+        &lt;env name="DB_DATABASE" value=":memory:" force="true"/&gt;
+        &lt;env name="DB_URL" value="" force="true"/&gt;
+        &lt;env name="MAIL_MAILER" value="array" force="true"/&gt;
+        &lt;env name="QUEUE_CONNECTION" value="sync" force="true"/&gt;
+        &lt;env name="SESSION_DRIVER" value="array" force="true"/&gt;
+        &lt;env name="PULSE_ENABLED" value="false" force="true"/&gt;
+        &lt;env name="TELESCOPE_ENABLED" value="false" force="true"/&gt;
+        &lt;env name="NIGHTWATCH_ENABLED" value="false" force="true"/&gt;
+    &lt;/php&gt;
+&lt;/phpunit&gt;</code></pre>
+<h3>5.17 Pengaman SQLite di base TestCase <span class="badge badge-updated">DIUBAH</span></h3>
+<p><strong>File:</strong> <code>tests/TestCase.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace Tests;
+
+use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+
+abstract class TestCase extends BaseTestCase
+{
+    public function createApplication()
+    {
+        $this-&gt;forceTestingEnvironment();
+
+        return parent::createApplication();
+    }
+
+    /**
+     * Paksa test memakai SQLite in-memory agar tidak pernah menyentuh database
+     * pengembangan, termasuk saat environment shell membawa APP_ENV=local.
+     */
+    private function forceTestingEnvironment(): void
+    {
+        $values = [
+            'APP_ENV' =&gt; 'testing',
+            'DB_CONNECTION' =&gt; 'sqlite',
+            'DB_DATABASE' =&gt; ':memory:',
+            'DB_URL' =&gt; '',
+            'SESSION_DRIVER' =&gt; 'array',
+            'CACHE_STORE' =&gt; 'array',
+            'QUEUE_CONNECTION' =&gt; 'sync',
+            'MAIL_MAILER' =&gt; 'array',
+        ];
+
+        foreach ($values as $key =&gt; $value) {
+            putenv("$key=$value");
+            $_ENV[$key] = $value;
+            $_SERVER[$key] = $value;
+        }
+    }
+}</code></pre>
+<h2 id="pembahasan">6. Pembahasan Validasi per Tipe Data</h2>
+<p>Bagian ini membedah aturan yang dipakai di <code>PendaftaranRequest</code> dan alasan di baliknya.</p>
+<h3>6.1 Email</h3>
+<pre><code class="language-php">'email' =&gt; ['required', 'email', 'max:100', Rule::unique('users', 'email')],</code></pre>
+<ul>
+<li><code>required</code>: email wajib diisi.</li>
+<li><code>email</code>: memakai validator email (bukan sekadar regex sederhana).</li>
+<li><code>max:100</code>: mengikuti panjang kolom database.</li>
+<li><code>Rule::unique('users', 'email')</code>: mencegah dua akun dengan email sama.</li>
+<li><code>prepareForValidation()</code> menurunkan huruf dan menghapus spasi: <code>Budi@Example.TEST</code> &rarr; <code>budi@example.test</code>.</li>
+</ul>
+<p>Contoh:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>budi@example.test</code></td>
+<td>Lolos</td>
+</tr>
+<tr>
+<td><code>budi@example</code></td>
+<td>Gagal <code>email</code></td>
+</tr>
+<tr>
+<td><code>admin@example.test</code> (sudah ada)</td>
+<td>Gagal <code>unique</code></td>
+</tr>
+<tr>
+<td><code>Budi@Example.TEST</code></td>
+<td>Dinormalisasi lalu lolos</td>
+</tr>
+</tbody>
+</table>
+<p>Pengecekan <code>unique</code> diulang di akhir (sebelum transaksi) untuk mengurangi risiko race condition:
+user lain bisa mendaftar dengan email yang sama saat wizard masih berjalan.</p>
+<h3>6.2 Nomor HP</h3>
+<pre><code class="language-php">'no_hp' =&gt; ['required', 'string', 'max:16', 'regex:/^(\+62|62|0)8[1-9][0-9]{6,11}$/'],</code></pre>
+<p>Arti regex:</p>
+<ul>
+<li><code>(\+62|62|0)</code> &rarr; awalan <code>+62</code>, <code>62</code>, atau <code>0</code>.</li>
+<li><code>8</code> &rarr; digit pertama nomor seluler Indonesia.</li>
+<li><code>[1-9]</code> &rarr; digit kedua bukan nol.</li>
+<li><code>[0-9]{6,11}</code> &rarr; 6&ndash;11 digit sisanya.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>081234567890</code></td>
+<td>Lolos</td>
+</tr>
+<tr>
+<td><code>+6281234567890</code></td>
+<td>Lolos</td>
+</tr>
+<tr>
+<td><code>6281234567890</code></td>
+<td>Lolos</td>
+</tr>
+<tr>
+<td><code>12345</code></td>
+<td>Gagal</td>
+</tr>
+<tr>
+<td><code>0812-3456-7890</code></td>
+<td>Dinormalisasi menjadi <code>081234567890</code>, lalu lolos</td>
+</tr>
+<tr>
+<td><code>0712345678</code></td>
+<td>Gagal (bukan nomor seluler)</td>
+</tr>
+</tbody>
+</table>
+<p><code>type="tel"</code> hanya membantu keyboard di perangkat mobile; validasi tetap di server.</p>
+<h3>6.3 Password</h3>
+<pre><code class="language-php">'password' =&gt; ['required', 'string', 'confirmed', Password::min(8)-&gt;letters()-&gt;numbers()],</code></pre>
+<ul>
+<li><code>confirmed</code> mencari field <code>password_confirmation</code> dan memastikan nilainya sama.</li>
+<li><code>Password::min(8)-&gt;letters()-&gt;numbers()</code> memakai rule object Laravel.</li>
+<li>Pesan kustom memakai key <code>password.min</code>, <code>password.letters</code>, dan <code>password.numbers</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rahasia123</code></td>
+<td>Lolos</td>
+</tr>
+<tr>
+<td><code>abcdefgh</code></td>
+<td>Gagal <code>password.numbers</code></td>
+</tr>
+<tr>
+<td><code>12345678</code></td>
+<td>Gagal <code>password.letters</code></td>
+</tr>
+<tr>
+<td><code>rahasia1</code> + konfirmasi beda</td>
+<td>Gagal <code>password.confirmed</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Penyimpanan sementara:</strong> password tidak disimpan plaintext di session. Controller memakai
+<code>Crypt::encryptString($validated['password'])</code>. Saat final, password didekripsi lalu diberikan ke
+<code>User::create()</code>. Model <code>User</code> memiliki cast <code>'password' =&gt; 'hashed'</code>, sehingga database tetap menyimpan hash.</p>
+<div class="note">
+Jangan menyimpan password plaintext di session, log, atau database. Session server-side tetap bisa
+bocor jika server/database dikompromikan, jadi enkripsi tambahan adalah lapisan yang baik.
+</div>
+<h3>6.4 Tanggal lahir</h3>
+<pre><code class="language-php">'tanggal_lahir' =&gt; [
+    'required',
+    'date',
+    'before_or_equal:'.now()-&gt;subYears(15)-&gt;format('Y-m-d'),
+],</code></pre>
+<ul>
+<li><code>date</code> memastikan format tanggal valid.</li>
+<li><code>before_or_equal</code> memastikan tanggal lahir tidak lebih baru dari batas usia minimal 15 tahun.</li>
+<li>HTML memakai <code>max="{{ now()-&gt;format('Y-m-d') }}"</code>, sehingga tanggal masa depan sudah dicegah browser;
+aturan server tetap memeriksa usia.</li>
+</ul>
+<p>Contoh dengan tanggal hari ini 7 November 2026:</p>
+<table>
+<thead>
+<tr>
+<th>Tanggal lahir</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2005-05-15</code></td>
+<td>Lolos (usia 21)</td>
+</tr>
+<tr>
+<td><code>2012-01-01</code></td>
+<td>Lolos (usia 14? tidak, gagal karena belum 15)</td>
+</tr>
+<tr>
+<td><code>2020-01-01</code></td>
+<td>Gagal</td>
+</tr>
+<tr>
+<td><code>2030-01-01</code></td>
+<td>Gagal</td>
+</tr>
+<tr>
+<td><code>bukan-tanggal</code></td>
+<td>Gagal <code>date</code></td>
+</tr>
+</tbody>
+</table>
+<h3>6.5 Pilihan: select dan radio</h3>
+<pre><code class="language-php">'jenis_kelamin' =&gt; ['required', Rule::in(array_keys(config('pendaftaran.jenis_kelamin')))],
+'agama' =&gt; ['required', Rule::in(config('pendaftaran.agama'))],
+'kewarganegaraan' =&gt; ['required', Rule::in(array_keys(config('pendaftaran.kewarganegaraan')))],</code></pre>
+<ul>
+<li>Radio jenis kelamin: <code>L</code>/<code>P</code>.</li>
+<li>Select agama: daftar dari config.</li>
+<li>Radio kewarganegaraan: <code>WNI</code>/<code>WNA</code>.</li>
+<li><code>Rule::in</code> memastikan nilai yang dikirim ada di daftar, bukan sekadar string bebas.</li>
+<li>Jika pengguna memanipulasi value di HTML, server tetap menolak.</li>
+</ul>
+<p><strong>Relasi database</strong> berbeda dari <code>in</code>:</p>
+<pre><code class="language-php">'kelas_id' =&gt; ['required', 'integer', 'exists:kelas,id'],</code></pre>
+<p><code>exists</code> memeriksa tabel <code>kelas</code>. Nilai <code>9999</code> akan ditolak walaupun tipenya integer.</p>
+<h3>6.6 Field kondisional: negara asal WNA</h3>
+<pre><code class="language-php">'negara_asal' =&gt; ['nullable', 'required_if:kewarganegaraan,WNA', 'string', 'max:60'],</code></pre>
+<ul>
+<li>Jika <code>kewarganegaraan = WNI</code>, field boleh kosong (<code>nullable</code>).</li>
+<li>Jika <code>kewarganegaraan = WNA</code>, field wajib diisi (<code>required_if</code>).</li>
+<li>Di view, field disembunyikan dengan JavaScript saat WNI dan ditampilkan saat WNA.</li>
+<li>JavaScript hanya UX; aturan server tetap berlaku meskipun field disembunyikan.</li>
+</ul>
+<p>Urutan aturan penting: <code>nullable</code> membuat field kosong dilewati untuk aturan non-implicit, tetapi
+<code>required_if</code> tetap dijalankan sebagai aturan implicit.</p>
+<h3>6.7 Teks panjang dan opsional</h3>
+<pre><code class="language-php">'alamat' =&gt; ['required', 'string', 'min:10', 'max:255'],
+'prestasi' =&gt; ['nullable', 'string', 'max:500'],
+'catatan' =&gt; ['nullable', 'string', 'max:500'],</code></pre>
+<ul>
+<li><code>alamat</code> wajib karena alamat lengkap dibutuhkan untuk verifikasi.</li>
+<li><code>prestasi</code> dan <code>catatan</code> opsional, tetapi jika diisi tetap dibatasi 500 karakter.</li>
+<li><code>nullable</code> penting: tanpa itu, field kosong bisa dianggap string kosong yang gagal <code>min</code>/<code>max</code> tertentu
+atau tetap tersimpan sebagai string kosong.</li>
+</ul>
+<h3>6.8 Checkbox array: minat</h3>
+<pre><code class="language-php">'minat' =&gt; ['required', 'array', 'min:1', 'max:3'],
+'minat.*' =&gt; ['required', 'string', 'distinct', Rule::in(config('pendaftaran.minat'))],</code></pre>
+<ul>
+<li><code>array</code>: memastikan input berupa array (checkbox <code>name="minat[]"</code>).</li>
+<li><code>min:1</code>: minimal satu pilihan.</li>
+<li><code>max:3</code>: maksimal tiga pilihan.</li>
+<li><code>minat.*</code>: aturan diterapkan ke setiap elemen array.</li>
+<li><code>distinct</code>: elemen tidak boleh duplikat.</li>
+<li><code>Rule::in</code>: setiap nilai harus dari daftar yang sah.</li>
+</ul>
+<p>Di view:</p>
+<pre><code class="language-blade">&lt;input
+    type="checkbox"
+    name="minat[]"
+    value="{{ $minat }}"
+    {{ in_array($minat, (array) old('minat', $data['minat'] ?? []), true) ? 'checked' : '' }}
+&gt;</code></pre>
+<p>Jika validasi gagal, error untuk elemen tertentu bisa muncul dengan key <code>minat.0</code>, <code>minat.1</code>, dan seterusnya.
+Karena itu, ringkasan error di atas form sangat membantu.</p>
+<h3>6.9 File gambar</h3>
+<pre><code class="language-php">'foto' =&gt; [
+    'required',
+    'image',
+    'mimes:jpg,jpeg,png,webp',
+    'max:2048',
+    'dimensions:min_width=200,min_height=200',
+],</code></pre>
+<ul>
+<li><code>image</code>: file harus berupa gambar yang valid.</li>
+<li><code>mimes</code>: batasi format ke JPG/JPEG/PNG/WebP.</li>
+<li><code>max:2048</code>: ukuran maksimal 2.048 KB (2 MB).</li>
+<li><code>dimensions</code>: minimal 200&times;200 piksel.</li>
+<li><code>ImageUploadService</code> membaca gambar, mengecilkan lebar maksimal 600px, lalu menyimpan sebagai WebP.</li>
+<li>Nama file memakai UUID agar tidak bertabrakan dan tidak memakai nama asli pengguna.</li>
+</ul>
+<p>Alur file:</p>
+<pre><code class="language-text">UploadedFile sementara
+  → validasi
+  → Intervention Image resize + WebP
+  → Storage::disk('public')-&gt;put('pendaftaran/uuid.webp')
+  → simpan path di kolom foto
+  → tampil lewat asset('storage/...')</code></pre>
+<h3>6.10 File PDF</h3>
+<pre><code class="language-php">'berkas' =&gt; ['required', 'file', 'mimes:pdf', 'max:5120'],</code></pre>
+<ul>
+<li><code>file</code>: harus berupa file upload yang valid.</li>
+<li><code>mimes:pdf</code>: hanya PDF.</li>
+<li><code>max:5120</code>: maksimal 5 MB.</li>
+<li>Disimpan dengan <code>store('pendaftaran/berkas', 'public')</code>.</li>
+<li>Path disimpan di kolom <code>berkas</code>, bukan isi file.</li>
+</ul>
+<div class="danger">
+Jangan hanya memeriksa ekstensi dari nama file. Penyerang bisa mengganti nama file berbahaya menjadi
+<code>.pdf</code>. Aturan <code>mimes</code> memeriksa MIME yang terdeteksi, bukan hanya nama.
+</div>
+<h3>6.11 Checkbox persetujuan</h3>
+<pre><code class="language-php">'setuju_syarat' =&gt; ['accepted'],</code></pre>
+<ul>
+<li><code>accepted</code> lolos untuk <code>"1"</code>, <code>"on"</code>, <code>"yes"</code>, <code>true</code>, atau <code>"true"</code>.</li>
+<li>Checkbox di view memakai <code>value="1"</code>.</li>
+<li>Ini berbeda dari <code>boolean</code>, yang menerima <code>0</code>/<code>1</code>/<code>true</code>/<code>false</code> dan tidak memaksa dicentang.</li>
+</ul>
+<h3>6.12 Unique, exists, dan pengecekan ulang</h3>
+<table>
+<thead>
+<tr>
+<th>Aturan</th>
+<th>Kapan dipakai</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unique:users,email</code></td>
+<td>Saat create</td>
+<td>Email belum terdaftar</td>
+</tr>
+<tr>
+<td><code>Rule::unique(...)-&gt;ignore($user)</code></td>
+<td>Saat update</td>
+<td>Email sendiri tidak dianggap duplikat</td>
+</tr>
+<tr>
+<td><code>exists:kelas,id</code></td>
+<td>Saat memilih relasi</td>
+<td>Kelas harus ada</td>
+</tr>
+<tr>
+<td><code>Rule::in([...])</code></td>
+<td>Saat memilih opsi statis</td>
+<td>Agama, jenjang, minat</td>
+</tr>
+</tbody>
+</table>
+<p>Di wizard, pengecekan email/NIK dilakukan dua kali:</p>
+<ol>
+<li>Saat langkah 1/2 (feedback cepat).</li>
+<li>Saat final submit (mencegah race condition sebelum transaksi).</li>
+</ol>
+<h3>6.13 Ringkasan pesan error yang diuji</h3>
+<table>
+<thead>
+<tr>
+<th>Skenario</th>
+<th>Pesan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email duplikat</td>
+<td><code>Email sudah terdaftar. Gunakan email lain.</code></td>
+</tr>
+<tr>
+<td>Nomor HP salah</td>
+<td><code>Nomor HP harus berformat Indonesia, contoh 081234567890.</code></td>
+</tr>
+<tr>
+<td>Password tanpa angka</td>
+<td><code>Password harus mengandung minimal satu angka.</code></td>
+</tr>
+<tr>
+<td>NIK salah</td>
+<td><code>NIK harus terdiri dari tepat 16 digit angka.</code></td>
+</tr>
+<tr>
+<td>Usia kurang</td>
+<td><code>Usia minimal 15 tahun pada saat pendaftaran.</code></td>
+</tr>
+<tr>
+<td>WNA tanpa negara</td>
+<td><code>Negara asal wajib diisi untuk WNA.</code></td>
+</tr>
+<tr>
+<td>Minat kosong</td>
+<td><code>Pilih minimal satu minat.</code></td>
+</tr>
+<tr>
+<td>Foto terlalu kecil</td>
+<td><code>Foto minimal berukuran 200 x 200 piksel.</code></td>
+</tr>
+<tr>
+<td>Berkas bukan PDF</td>
+<td><code>Berkas harus berformat PDF.</code></td>
+</tr>
+<tr>
+<td>Syarat belum dicentang</td>
+<td><code>Anda harus menyetujui syarat dan ketentuan.</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="alur">7. Alur Session &amp; Penyimpanan Final</h2>
+<h3>7.1 Request per langkah</h3>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Proses</th>
+<th>Session yang ditulis</th>
+<th>Redirect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /registrasi</code></td>
+<td>Cari langkah pertama yang belum selesai</td>
+<td>&mdash;</td>
+<td><code>/registrasi/step/1</code></td>
+</tr>
+<tr>
+<td><code>GET /registrasi/step/1</code></td>
+<td>Tampilkan form</td>
+<td>&mdash;</td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td><code>POST /registrasi/step/1</code></td>
+<td>Validasi; enkripsi password</td>
+<td><code>registrasi.step_1</code>, <code>registrasi.data</code></td>
+<td><code>/registrasi/step/2</code></td>
+</tr>
+<tr>
+<td><code>POST /registrasi/step/2</code></td>
+<td>Validasi data pribadi</td>
+<td><code>registrasi.step_2</code>, <code>registrasi.data</code></td>
+<td><code>/registrasi/step/3</code></td>
+</tr>
+<tr>
+<td><code>POST /registrasi/step/3</code></td>
+<td>Validasi pendidikan</td>
+<td><code>registrasi.step_3</code>, <code>registrasi.data</code></td>
+<td><code>/registrasi/step/4</code></td>
+</tr>
+<tr>
+<td><code>POST /registrasi/step/4</code></td>
+<td>Validasi berkas; finalisasi</td>
+<td><code>registrasi</code> dihapus, flash <code>registrasi_sukses</code></td>
+<td><code>/registrasi/sukses</code></td>
+</tr>
+<tr>
+<td><code>GET /registrasi/sukses</code></td>
+<td>Baca flash hasil</td>
+<td>&mdash;</td>
+<td>&mdash;</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Session key</h3>
+<pre><code class="language-text">registrasi.step_1   → data langkah 1 yang sudah valid (password terenkripsi)
+registrasi.step_2   → data langkah 2 yang sudah valid
+registrasi.step_3   → data langkah 3 yang sudah valid
+registrasi.data     → gabungan semua data langkah 1–3
+registrasi_sukses   → flash hasil akhir (nomor, nama, email, prodi, jenjang)</code></pre>
+<h3>7.3 Penjagaan urutan</h3>
+<p><code>ensurePreviousStepsCompleted($step)</code> mengecek <code>registrasi.step_1</code> sampai <code>step_{n-1}</code>.
+Jika ada yang belum ada, pengguna diarahkan ke langkah pertama yang belum selesai.</p>
+<pre><code class="language-php">for ($i = 1; $i &lt; $step; $i++) {
+    if (! session()-&gt;has("registrasi.step_$i")) {
+        return redirect()
+            -&gt;route('registrasi.step', $i)
+            -&gt;with('error', "Langkah $i belum selesai. Silakan lengkapi terlebih dahulu.");
+    }
+}</code></pre>
+<h3>7.4 Finalisasi transaksional</h3>
+<pre><code class="language-php">$fotoPath = $this-&gt;imageUpload-&gt;store($request-&gt;file('foto'), 'pendaftaran');
+$berkasPath = $request-&gt;file('berkas')-&gt;store('pendaftaran/berkas', 'public');
+
+$pendaftaran = DB::transaction(function () use ($data, $fotoPath, $berkasPath) {
+    $user = User::create([
+        'name' =&gt; $data['nama_lengkap'],
+        'email' =&gt; $data['email'],
+        'password' =&gt; Crypt::decryptString($data['password']),
+    ]);
+
+    $user-&gt;assignRole('mahasiswa');
+
+    return PendaftaranMahasiswa::create([
+        'user_id' =&gt; $user-&gt;id,
+        'nomor_pendaftaran' =&gt; $this-&gt;generateNomorPendaftaran(),
+        // ... field lainnya
+        'minat' =&gt; $data['minat'],
+        'foto' =&gt; $fotoPath,
+        'berkas' =&gt; $berkasPath,
+        'setuju_syarat' =&gt; true,
+    ]);
+});</code></pre>
+<p>Jika salah satu operasi gagal, transaksi rollback. File yang sudah terlanjur disimpan dihapus di
+<code>catch (\Throwable $e)</code> agar tidak menjadi sampah storage.</p>
+<h3>7.5 Mengapa file di langkah 4?</h3>
+<p>File upload tidak disimpan di session. Jika file diunggah di langkah 1 lalu validasi langkah 2 gagal,
+file sementara sudah hilang dan pengguna harus memilih ulang. Menempatkan file di langkah final membuat
+alur lebih sederhana: file baru diproses saat semua data teks sudah valid.</p>
+<h3>7.6 Batasan session wizard</h3>
+<ul>
+<li>Session bisa kedaluwarsa (default 120 menit), data hilang.</li>
+<li>Jika browser ditutup, session bisa hilang.</li>
+<li>File yang sudah dipilih harus dipilih ulang jika validasi final gagal.</li>
+<li>Session server-side menyimpan password terenkripsi; tetap jangan log session.</li>
+</ul>
+<p>Untuk produksi dengan form sangat panjang, pertimbangkan draft database + token lanjutan.</p>
+<h2 id="screenshot">8. Screenshot Hasil Program</h2>
+<p>Screenshot diambil dari aplikasi yang berjalan di <code>http://127.0.0.1:8000</code> dengan data demo.
+Semua gambar tersimpan di folder <code>screenshots/</code>.</p>
+<figure>
+    <img src="screenshots/registrasi-step-1.png" alt="Form registrasi langkah 1">
+    <figcaption>Gambar 1. Langkah 1 &mdash; Akun &amp; Kontak. Email, nomor HP, password, dan konfirmasi password.</figcaption>
+</figure>
+<figure>
+    <img src="screenshots/registrasi-step-1-error.png" alt="Error validasi langkah 1">
+    <figcaption>Gambar 2. Validasi server menampilkan tiga error sekaligus: email duplikat, nomor HP tidak valid, dan password tanpa angka. Input lama tetap dipertahankan.</figcaption>
+</figure>
+<figure>
+    <img src="screenshots/registrasi-step-2.png" alt="Form registrasi langkah 2">
+    <figcaption>Gambar 3. Langkah 2 &mdash; Data Pribadi. Menggabungkan text, date, radio, select, dan textarea.</figcaption>
+</figure>
+<figure>
+    <img src="screenshots/registrasi-step-3.png" alt="Form registrasi langkah 3">
+    <figcaption>Gambar 4. Langkah 3 &mdash; Pendidikan. Select jurusan/prodi, number tahun/nilai, radio jenjang, dan select kelas dari database.</figcaption>
+</figure>
+<figure>
+    <img src="screenshots/registrasi-step-4.png" alt="Form registrasi langkah 4">
+    <figcaption>Gambar 5. Langkah 4 &mdash; Berkas &amp; Konfirmasi. Checkbox minat, radio sumber informasi, textarea catatan, upload foto/PDF, dan persetujuan syarat.</figcaption>
+</figure>
+<figure>
+    <img src="screenshots/registrasi-sukses.png" alt="Halaman sukses pendaftaran">
+    <figcaption>Gambar 6. Halaman sukses menampilkan nomor pendaftaran, email, program studi, dan status.</figcaption>
+</figure>
+<h3>8.1 Bukti data tersimpan</h3>
+<p>Record demo yang dipertahankan setelah pengujian:</p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nomor_pendaftaran</code></td>
+<td><code>PMB-2026-HMZDOD</code></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>demo.step4b@example.test</code></td>
+</tr>
+<tr>
+<td><code>nama_lengkap</code></td>
+<td><code>Rizky Pratama</code></td>
+</tr>
+<tr>
+<td><code>nik</code></td>
+<td><code>3573010101010013</code></td>
+</tr>
+<tr>
+<td><code>program_studi</code></td>
+<td><code>Teknik Informatika</code></td>
+</tr>
+<tr>
+<td><code>jenjang</code></td>
+<td><code>S1</code></td>
+</tr>
+<tr>
+<td><code>kelas</code></td>
+<td><code>ase11</code></td>
+</tr>
+<tr>
+<td><code>minat</code></td>
+<td><code>["Teknologi","Olahraga"]</code></td>
+</tr>
+<tr>
+<td><code>foto</code></td>
+<td><code>pendaftaran/4d7f940e-3561-4b4a-a6ab-924f5d1052e0.webp</code></td>
+</tr>
+<tr>
+<td><code>berkas</code></td>
+<td><code>pendaftaran/berkas/ZJyIqrYeFNXkni5o0THdmh2ZcbY3gb5cm6PoBV6X.pdf</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>menunggu</code></td>
+</tr>
+</tbody>
+</table>
+<p>Query pembuktian:</p>
+<pre><code class="language-sql">SELECT p.nomor_pendaftaran, u.email, p.nama_lengkap, p.nik,
+       p.program_studi, p.jenjang, k.nama_kelas, p.minat, p.status
+FROM pendaftaran_mahasiswa p
+JOIN users u ON u.id = p.user_id
+LEFT JOIN kelas k ON k.id = p.kelas_id;</code></pre>
+<h2 id="file">9. Daftar File Baru &amp; Dimodifikasi</h2>
+<h3>9.1 File baru <span class="badge badge-new">BARU</span></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>database/migrations/2026_11_07_000001_create_pendaftaran_mahasiswa_table.php</code></td>
+<td>Membuat tabel pendaftaran + relasi + unique NIK/nomor</td>
+</tr>
+<tr>
+<td><code>app/Models/PendaftaranMahasiswa.php</code></td>
+<td>Model, cast, accessor URL, relasi user/kelas</td>
+</tr>
+<tr>
+<td><code>config/pendaftaran.php</code></td>
+<td>Daftar pilihan agama, gender, prodi, minat, dll.</td>
+</tr>
+<tr>
+<td><code>app/Http/Requests/PendaftaranRequest.php</code></td>
+<td>Aturan validasi per langkah + pesan + atribut + normalisasi</td>
+</tr>
+<tr>
+<td><code>app/Http/Controllers/PendaftaranController.php</code></td>
+<td>Wizard, session, upload, transaksi, halaman sukses</td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/index.blade.php</code></td>
+<td>Layout wizard, stepper, error summary, form</td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/partials/error.blade.php</code></td>
+<td>Partial <code>@error</code></td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/steps/step-1.blade.php</code></td>
+<td>Field akun &amp; kontak</td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/steps/step-2.blade.php</code></td>
+<td>Field data pribadi + toggle WNA</td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/steps/step-3.blade.php</code></td>
+<td>Field pendidikan + kelas</td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/steps/step-4.blade.php</code></td>
+<td>Ringkasan, minat, file, persetujuan</td>
+</tr>
+<tr>
+<td><code>resources/views/registrasi/success.blade.php</code></td>
+<td>Halaman nomor pendaftaran</td>
+</tr>
+<tr>
+<td><code>tests/Feature/PendaftaranTest.php</code></td>
+<td>7 feature test alur &amp; validasi</td>
+</tr>
+<tr>
+<td><code>screenshots/registrasi-step-1.png</code></td>
+<td>Screenshot langkah 1</td>
+</tr>
+<tr>
+<td><code>screenshots/registrasi-step-1-error.png</code></td>
+<td>Screenshot error validasi</td>
+</tr>
+<tr>
+<td><code>screenshots/registrasi-step-2.png</code></td>
+<td>Screenshot langkah 2</td>
+</tr>
+<tr>
+<td><code>screenshots/registrasi-step-3.png</code></td>
+<td>Screenshot langkah 3</td>
+</tr>
+<tr>
+<td><code>screenshots/registrasi-step-4.png</code></td>
+<td>Screenshot langkah 4</td>
+</tr>
+<tr>
+<td><code>screenshots/registrasi-sukses.png</code></td>
+<td>Screenshot halaman sukses</td>
+</tr>
+<tr>
+<td><code>MODUL_FORM_VALIDASI.md</code></td>
+<td>Modul ini (Markdown)</td>
+</tr>
+<tr>
+<td><code>MODUL_FORM_VALIDASI.html</code></td>
+<td>Modul ini (HTML mandiri)</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2 File dimodifikasi <span class="badge badge-updated">DIUBAH</span></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Perubahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>routes/web.php</code></td>
+<td>Menambahkan route publik registrasi 4 langkah</td>
+</tr>
+<tr>
+<td><code>resources/views/auth/login.blade.php</code></td>
+<td>Menambahkan tautan ke halaman registrasi</td>
+</tr>
+<tr>
+<td><code>phpunit.xml</code></td>
+<td>Menambahkan <code>force="true"</code> pada env test agar tidak memakai MySQL</td>
+</tr>
+<tr>
+<td><code>tests/TestCase.php</code></td>
+<td>Memaksa <code>APP_ENV=testing</code>, <code>DB_CONNECTION=sqlite</code>, <code>DB_DATABASE=:memory:</code> sebelum boot</td>
+</tr>
+</tbody>
+</table>
+<h2 id="perintah">10. Ringkasan Perintah</h2>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Perintah</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>php artisan make:migration create_pendaftaran_mahasiswa_table</code></td>
+<td>Membuat migration tabel pendaftaran</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>php artisan make:model PendaftaranMahasiswa</code></td>
+<td>Membuat model</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>php artisan make:request PendaftaranRequest</code></td>
+<td>Membuat FormRequest</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>php artisan make:controller PendaftaranController</code></td>
+<td>Membuat controller wizard</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>php artisan make:test PendaftaranTest</code></td>
+<td>Membuat feature test</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>php artisan migrate</code></td>
+<td>Menjalankan migration</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>php artisan storage:link</code></td>
+<td>Membuat symlink storage publik</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>php artisan optimize:clear</code></td>
+<td>Membersihkan cache config/route/view</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>php artisan route:list --path=registrasi -v</code></td>
+<td>Memverifikasi route dan middleware</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>php artisan serve --host=127.0.0.1 --port=8000</code></td>
+<td>Menjalankan server lokal</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>php artisan test --filter=PendaftaranTest</code></td>
+<td>Menjalankan test registrasi</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>php artisan test</code></td>
+<td>Menjalankan seluruh test</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>vendor/bin/pint app/Http/Controllers/PendaftaranController.php ...</code></td>
+<td>Merapikan format kode</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>php artisan db:seed</code></td>
+<td>Memulihkan data demo dari seeder</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<strong>Catatan test:</strong> jalankan <code>php artisan test</code> hanya setelah memastikan
+<code>config('database.default')</code> adalah <code>sqlite</code> dan database <code>:memory:</code>.
+Pengaman di <code>tests/TestCase.php</code> sudah memaksa hal ini, tetapi tetap periksa sebelum menjalankan
+test di lingkungan baru.
+</div>
+<h2 id="uji">11. Cara Uji &amp; Skenario Test</h2>
+<h3>11.1 Uji manual</h3>
+<ol>
+<li>Jalankan <code>php artisan serve</code>.</li>
+<li>Buka <code>http://127.0.0.1:8000/registrasi</code>.</li>
+<li>Coba skenario di tabel berikut.</li>
+<li>Setelah sukses, cek database dan folder <code>storage/app/public/pendaftaran</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Skenario</th>
+<th>Input</th>
+<th>Hasil yang diharapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Email duplikat</td>
+<td><code>admin@example.test</code></td>
+<td>Error <code>email.unique</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nomor HP salah</td>
+<td><code>12345</code></td>
+<td>Error <code>no_hp.regex</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Password tanpa angka</td>
+<td><code>abcdefgh</code></td>
+<td>Error <code>password.numbers</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Konfirmasi beda</td>
+<td><code>rahasia123</code> vs <code>rahasia124</code></td>
+<td>Error <code>password.confirmed</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>NIK kurang</td>
+<td><code>123</code></td>
+<td>Error <code>nik.digits</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Usia kurang</td>
+<td>tanggal 10 tahun lalu</td>
+<td>Error <code>tanggal_lahir.before_or_equal</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>WNA tanpa negara</td>
+<td><code>kewarganegaraan=WNA</code>, <code>negara_asal=</code></td>
+<td>Error <code>negara_asal.required_if</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Alamat pendek</td>
+<td><code>Jl. A</code></td>
+<td>Error <code>alamat.min</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Kode pos salah</td>
+<td><code>65</code></td>
+<td>Error <code>kode_pos.digits</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Tahun lulus masa depan</td>
+<td><code>2099</code></td>
+<td>Error <code>tahun_lulus.max</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nilai di luar rentang</td>
+<td><code>120</code></td>
+<td>Error <code>nilai_rata_rata.between</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Kelas tidak ada</td>
+<td>POST <code>kelas_id=9999</code></td>
+<td>Error <code>kelas_id.exists</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Minat kosong</td>
+<td>tidak centang</td>
+<td>Error <code>minat.required</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Minat lebih dari 3</td>
+<td>centang 4</td>
+<td>Error <code>minat.max</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Foto bukan gambar</td>
+<td>file PDF di field foto</td>
+<td>Error <code>foto.image</code> / <code>mimes</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Foto terlalu kecil</td>
+<td>100&times;100 px</td>
+<td>Error <code>foto.dimensions</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Berkas bukan PDF</td>
+<td>file JPG di field berkas</td>
+<td>Error <code>berkas.mimes</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Syarat belum dicentang</td>
+<td>checkbox kosong</td>
+<td>Error <code>setuju_syarat.accepted</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Lompat ke step 4</td>
+<td>buka <code>/registrasi/step/4</code> tanpa step 1</td>
+<td>Redirect ke step 1</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Alur lengkap</td>
+<td>isi semua valid + file</td>
+<td>Redirect sukses; user, role, pendaftaran, file tersimpan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">12. Soal Latihan</h2>
+<ol>
+<li>Tambahkan field <code>nisn</code> dengan aturan <code>required</code>, <code>digits:10</code>, dan <code>unique</code>.</li>
+<li>Tambahkan field <code>alamat_domisili</code> yang wajib diisi hanya jika <code>domisili_berbeda</code> dicentang.</li>
+<li>Buat aturan <code>Rule::unique('users','email')-&gt;ignore($user-&gt;id)</code> untuk form edit profil.</li>
+<li>Buat custom Rule class untuk memvalidasi kode provinsi pada NIK.</li>
+<li>Tambahkan konfirmasi email (<code>email_confirmation</code>) dengan aturan <code>confirmed</code>.</li>
+<li>Tambahkan validasi <code>after</code> untuk memastikan <code>tahun_lulus</code> tidak lebih awal dari tanggal lahir + 6 tahun.</li>
+<li>Pecah <code>PendaftaranRequest</code> menjadi empat FormRequest terpisah.</li>
+<li>Tambahkan halaman admin untuk melihat daftar pendaftar dengan filter status dan pencarian NIK.</li>
+<li>Tambahkan fitur simpan draft ke database agar pendaftaran bisa dilanjutkan setelah browser ditutup.</li>
+<li>Tambahkan preview foto sebelum upload dengan JavaScript.</li>
+<li>Tambahkan validasi <code>mimetypes</code> selain <code>mimes</code> dan bandingkan hasilnya.</li>
+<li>Tambahkan rate limiting pada route POST registrasi.</li>
+<li>Tambahkan localized validation messages di <code>lang/id/validation.php</code>.</li>
+<li>Tambahkan test untuk memastikan file lama dihapus saat update foto.</li>
+<li>Tambahkan notifikasi email setelah pendaftaran berhasil.</li>
+</ol>
+<h2 id="referensi">14. Referensi</h2>
+<ul>
+<li>Laravel Validation: <a href="https://laravel.com/docs/12.x/validation">https://laravel.com/docs/12.x/validation</a></li>
+<li>Laravel File Storage: <a href="https://laravel.com/docs/12.x/filesystem">https://laravel.com/docs/12.x/filesystem</a></li>
+<li>Laravel Eloquent: <a href="https://laravel.com/docs/12.x/eloquent">https://laravel.com/docs/12.x/eloquent</a></li>
+<li>Laravel Database Transactions: <a href="https://laravel.com/docs/12.x/database#database-transactions">https://laravel.com/docs/12.x/database#database-transactions</a></li>
+<li>Laravel Testing: <a href="https://laravel.com/docs/12.x/testing">https://laravel.com/docs/12.x/testing</a></li>
+<li>Spatie Laravel Permission: <a href="https://spatie.be/docs/laravel-permission/v6/introduction">https://spatie.be/docs/laravel-permission/v6/introduction</a></li>
+<li>Intervention Image: <a href="https://image.intervention.io/v3">https://image.intervention.io/v3</a></li>
+<li>PHP Password Hashing: <a href="https://www.php.net/manual/en/book.password.php">https://www.php.net/manual/en/book.password.php</a></li>
+<li>OWASP File Upload Cheat Sheet: <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html</a></li>
+</ul>
+<footer>
+Modul Form Validation &amp; Registrasi Mahasiswa Bertahap 4 Langkah &middot;
+Laravel 12 &middot; dibuat untuk project <code>belajar-laravel</code>.
+</footer>
+</div>
+<script>
+  (function () {
+    const isCode = (target) => target instanceof Element && target.closest('pre');
+
+    ['copy', 'cut', 'dragstart'].forEach((type) => {
+      document.addEventListener(type, (event) => {
+        if (isCode(event.target)) {
+          event.preventDefault();
+        }
+      });
+    });
+
+    document.addEventListener('contextmenu', (event) => {
+      if (isCode(event.target)) {
+        event.preventDefault();
+      }
+    });
+
+    document.addEventListener('selectstart', (event) => {
+      if (isCode(event.target)) {
+        event.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

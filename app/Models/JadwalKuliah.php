@@ -41,9 +41,4 @@ class JadwalKuliah extends Model
     {
         return $this->belongsTo(Ruangan::class);
     }
-
-    public function lampiran()
-    {
-        return $this->hasMany(LampiranJadwal::class);
-    }
 }

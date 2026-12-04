@@ -1,3 +1,3 @@
 @error($field)
-<span class="field-error">{{ $message }}</span>
+    <span class="field-error">{{ $message }}</span>
 @enderror

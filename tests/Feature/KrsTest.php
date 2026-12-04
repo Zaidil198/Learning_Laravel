@@ -2,13 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Dosen;
-use App\Models\JadwalKuliah;
-use App\Models\Kelas;
 use App\Models\Krs;
-use App\Models\KrsDraft;
 use App\Models\MataKuliah;
-use App\Models\Ruangan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
@@ -32,7 +27,7 @@ class KrsTest extends TestCase
         $this->mahasiswa->assignRole('mahasiswa');
     }
 
-    public function test_mahasiswa_bisa_menambah_mata_kuliah_ke_draft(): void
+    public function test_mahasiswa_bisa_menambah_mata_kuliah_ke_session(): void
     {
         $mataKuliah = MataKuliah::create([
             'kode' => 'IF101',
@@ -46,10 +41,7 @@ class KrsTest extends TestCase
 
         $response->assertRedirect();
         $response->assertSessionHas('success');
-        $this->assertDatabaseHas('krs_draft', [
-            'user_id' => $this->mahasiswa->id,
-            'mata_kuliah_id' => $mataKuliah->id,
-        ]);
+        $this->assertSame(3, session('krs.items')[$mataKuliah->id]['sks']);
     }
 
     public function test_mata_kuliah_yang_sama_tidak_bisa_ditambahkan_dua_kali(): void
@@ -67,76 +59,36 @@ class KrsTest extends TestCase
             ->post(route('krs.add', $mataKuliah));
 
         $response->assertSessionHas('error');
-        $this->assertSame(1, KrsDraft::where('user_id', $this->mahasiswa->id)->count());
+        $this->assertCount(1, session('krs.items'));
     }
 
     public function test_total_sks_tidak_boleh_melebihi_batas(): void
     {
         config(['krs.max_sks' => 4]);
 
-        $mkPertama = MataKuliah::create([
+        $mataKuliah = MataKuliah::create([
             'kode' => 'IF103',
             'nama_mata_kuliah' => 'Matematika Diskrit',
             'sks' => 3,
             'semester' => 1,
         ]);
 
-        $mkKedua = MataKuliah::create([
-            'kode' => 'IF104',
-            'nama_mata_kuliah' => 'Praktikum',
-            'sks' => 2,
-            'semester' => 1,
-        ]);
-
-        KrsDraft::create([
-            'user_id' => $this->mahasiswa->id,
-            'mata_kuliah_id' => $mkPertama->id,
-        ]);
-
         $this->actingAs($this->mahasiswa)
-            ->post(route('krs.add', $mkKedua))
+            ->withSession(['krs.items' => [
+                $mataKuliah->id => [
+                    'id' => $mataKuliah->id,
+                    'kode' => $mataKuliah->kode,
+                    'nama_mata_kuliah' => $mataKuliah->nama_mata_kuliah,
+                    'sks' => 3,
+                ],
+            ]])
+            ->post(route('krs.add', MataKuliah::create([
+                'kode' => 'IF104',
+                'nama_mata_kuliah' => 'Praktikum',
+                'sks' => 2,
+                'semester' => 1,
+            ])))
             ->assertSessionHas('error');
-    }
-
-    // Soal 6: Memastikan keranjang tidak berubah ketika penambahan ditolak karena batas SKS
-    public function test_keranjang_dan_session_tidak_berubah_ketika_penambahan_ditolak_karena_batas_sks(): void
-    {
-        config(['krs.max_sks' => 4]);
-
-        $mkPertama = MataKuliah::create([
-            'kode' => 'IF101',
-            'nama_mata_kuliah' => 'Algoritma',
-            'sks' => 3,
-            'semester' => 1,
-        ]);
-
-        $mkKedua = MataKuliah::create([
-            'kode' => 'IF102',
-            'nama_mata_kuliah' => 'Basis Data',
-            'sks' => 3,
-            'semester' => 1,
-        ]);
-
-        KrsDraft::create([
-            'user_id' => $this->mahasiswa->id,
-            'mata_kuliah_id' => $mkPertama->id,
-        ]);
-
-        $draftAwal = KrsDraft::where('user_id', $this->mahasiswa->id)
-            ->pluck('mata_kuliah_id')
-            ->toArray();
-
-        $this->actingAs($this->mahasiswa)
-            ->post(route('krs.add', $mkKedua))
-            ->assertSessionHas('error');
-
-        $draftSesudah = KrsDraft::where('user_id', $this->mahasiswa->id)
-            ->pluck('mata_kuliah_id')
-            ->toArray();
-
-        // Buktikan isi keranjang tetap sama persis & session tidak ketambahan item baru
-        $this->assertSame($draftAwal, $draftSesudah);
-        $this->assertNull(session('krs.items'));
     }
 
     public function test_batas_sks_menghitung_yang_sudah_tersimpan(): void
@@ -161,7 +113,7 @@ class KrsTest extends TestCase
             ])))
             ->assertSessionHas('error');
 
-        $this->assertSame(0, KrsDraft::where('user_id', $this->mahasiswa->id)->count());
+        $this->assertNull(session('krs.items'));
     }
 
     public function test_hapus_satu_item_dan_kosongkan_keranjang(): void
@@ -176,19 +128,16 @@ class KrsTest extends TestCase
             ->delete(route('krs.remove', $pertama))
             ->assertSessionHas('success');
 
-        $this->assertDatabaseMissing('krs_draft', [
-            'user_id' => $this->mahasiswa->id,
-            'mata_kuliah_id' => $pertama->id,
-        ]);
+        $this->assertArrayNotHasKey($pertama->id, session('krs.items'));
 
         $this->actingAs($this->mahasiswa)
             ->delete(route('krs.clear'))
             ->assertSessionHas('success');
 
-        $this->assertSame(0, KrsDraft::where('user_id', $this->mahasiswa->id)->count());
+        $this->assertNull(session('krs.items'));
     }
 
-    public function test_simpan_krs_memindahkan_draft_ke_database(): void
+    public function test_simpan_krs_memindahkan_session_ke_database(): void
     {
         $mataKuliah = MataKuliah::create([
             'kode' => 'IF203',
@@ -210,7 +159,7 @@ class KrsTest extends TestCase
             'tahun_akademik' => config('krs.tahun_akademik'),
             'semester' => config('krs.semester'),
         ]);
-        $this->assertSame(0, KrsDraft::where('user_id', $this->mahasiswa->id)->count());
+        $this->assertNull(session('krs.items'));
     }
 
     public function test_simpan_krs_ditolak_jika_keranjang_kosong(): void
@@ -245,8 +194,6 @@ class KrsTest extends TestCase
 
     public function test_halaman_krs_menampilkan_keranjang_dan_krs_tersimpan(): void
     {
-        config(['krs.max_sks' => 20]);
-        
         $mataKuliah = MataKuliah::create([
             'kode' => 'IF302',
             'nama_mata_kuliah' => 'Jaringan Komputer',
@@ -254,16 +201,19 @@ class KrsTest extends TestCase
             'semester' => 3,
         ]);
 
-        KrsDraft::create([
-            'user_id' => $this->mahasiswa->id,
-            'mata_kuliah_id' => $mataKuliah->id,
-        ]);
-
         $this->actingAs($this->mahasiswa)
+            ->withSession(['krs.items' => [
+                $mataKuliah->id => [
+                    'id' => $mataKuliah->id,
+                    'kode' => $mataKuliah->kode,
+                    'nama_mata_kuliah' => $mataKuliah->nama_mata_kuliah,
+                    'sks' => $mataKuliah->sks,
+                ],
+            ]])
             ->get(route('krs.index'))
             ->assertOk()
             ->assertSee('Kartu Rencana Studi')
             ->assertSee('Jaringan Komputer')
-            ->assertSee('3 / 20');
+            ->assertSee('3 / 24');
     }
 }

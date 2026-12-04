@@ -11,13 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // User yang login akan ke tampilan mahasiswa
-        $middleware->redirectGuestsTo(fn () =>route('mahasiswa.index'));
-        
+        // Arahkan user yang sudah login ke menu pertama yang boleh diaksesnya.
+        $middleware->redirectUsersTo(
+            fn () => auth()->user()?->firstAccessibleMenuUrl() ?? route('login')
+        );
+
         $middleware->alias([
-            'role'               =>\Spatie\Permission\Middleware\RoleMiddleware::class,
-            'permission'         =>\Spatie\Permission\Middleware\PermissionMiddleware::class,
-            'role_or_permission' =>\Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

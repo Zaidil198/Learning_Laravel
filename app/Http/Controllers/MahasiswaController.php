@@ -22,7 +22,7 @@ class MahasiswaController extends Controller
             ->orderBy('id')
             ->paginate(10)
             ->withQueryString();
-
+// dd($mahasiswa);
         return view('mahasiswa.index', compact('mahasiswa'));
     }
 

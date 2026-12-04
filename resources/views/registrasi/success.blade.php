@@ -1,57 +1,57 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pendaftaran Berhasil</title>
     <style>
-    @include('partials.style') body {
-        max-width: 640px;
-        background-color: #f7f8fa;
-    }
+        @include('partials.style')
 
-    .success-card {
-        margin-top: 40px;
-        padding: 30px;
-        background: #fff;
-        border: 1px solid #ddd;
-        border-top: 6px solid #2da44e;
-        border-radius: 8px;
-    }
+        body {
+            max-width: 640px;
+            background-color: #f7f8fa;
+        }
 
-    .success-card h1 {
-        margin-top: 0;
-        color: #176b2c;
-    }
+        .success-card {
+            margin-top: 40px;
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-top: 6px solid #2da44e;
+            border-radius: 8px;
+        }
 
-    .success-card .nomor {
-        font-size: 24px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        color: #155eef;
-    }
+        .success-card h1 {
+            margin-top: 0;
+            color: #176b2c;
+        }
 
-    .success-card table {
-        margin-top: 22px;
-    }
+        .success-card .nomor {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #155eef;
+        }
 
-    .status {
-        display: inline-block;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: #fff4d6;
-        color: #8a6100;
-        font-size: 13px;
-        font-weight: bold;
-    }
+        .success-card table {
+            margin-top: 22px;
+        }
 
-    .success-card .btn {
-        margin-top: 22px;
-    }
+        .status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #fff4d6;
+            color: #8a6100;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .success-card .btn {
+            margin-top: 22px;
+        }
     </style>
 </head>
-
 <body>
     <div class="success-card">
         <h1>Pendaftaran Berhasil</h1>
@@ -86,5 +86,4 @@
         <a href="{{ route('login') }}" class="btn">Masuk ke Aplikasi</a>
     </div>
 </body>
-
 </html>

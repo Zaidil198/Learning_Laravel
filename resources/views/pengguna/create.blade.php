@@ -1,26 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Pengguna</title>
     <style>
-    @include('partials.style') body {
-        max-width: 600px;
-    }
+        @include('partials.style')
+        body {
+            max-width: 600px;
+        }
     </style>
 </head>
-
 <body>
     <h1>Tambah Pengguna</h1>
 
     @if ($errors->any())
-    <ul class="errors">
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+        <ul class="errors">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     @endif
 
     <form action="{{ route('pengguna.store') }}" method="POST">
@@ -46,9 +45,9 @@
             <select id="role" name="role" required>
                 <option value="">-- Pilih Role --</option>
                 @foreach ($roles as $r)
-                <option value="{{ $r->name }}" {{ old('role') == $r->name ? 'selected' : '' }}>
-                    {{ $r->name }}
-                </option>
+                    <option value="{{ $r->name }}" {{ old('role') == $r->name ? 'selected' : '' }}>
+                        {{ $r->name }}
+                    </option>
                 @endforeach
             </select>
         </p>
@@ -57,5 +56,4 @@
         <a href="{{ route('pengguna.index') }}" class="btn">Batal</a>
     </form>
 </body>
-
 </html>

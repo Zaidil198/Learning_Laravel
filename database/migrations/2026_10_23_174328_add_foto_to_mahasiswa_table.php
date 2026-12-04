@@ -6,16 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
-        Schema::table('dosen', function (Blueprint $table) {
+        Schema::table('mahasiswa', function (Blueprint $table) {
             $table->string('foto')->nullable()->after('email');
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::table('dosen', function (Blueprint $table) {
+        Schema::table('mahasiswa', function (Blueprint $table) {
             $table->dropColumn('foto');
         });
     }

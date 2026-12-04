@@ -1,26 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Mahasiswa</title>
     <style>
-    @include('partials.style') body {
-        max-width: 600px;
-    }
+        @include('partials.style')
+        body {
+            max-width: 600px;
+        }
     </style>
 </head>
-
 <body>
     <h1>Tambah Mahasiswa</h1>
 
     @if ($errors->any())
-    <ul class="errors">
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+        <ul class="errors">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     @endif
 
     <form action="{{ route('mahasiswa.store') }}" method="POST" enctype="multipart/form-data">
@@ -43,8 +42,7 @@
 
         <p>
             <label for="angkatan">Angkatan</label><br>
-            <input type="number" id="angkatan" name="angkatan" value="{{ old('angkatan') }}" min="1900" max="2200"
-                required>
+            <input type="number" id="angkatan" name="angkatan" value="{{ old('angkatan') }}" min="1900" max="2200" required>
         </p>
 
         <p>
@@ -57,9 +55,9 @@
             <select id="kelas_id" name="kelas_id">
                 <option value="">-- Pilih Kelas --</option>
                 @foreach ($kelas as $k)
-                <option value="{{ $k->id }}" {{ old('kelas_id') == $k->id ? 'selected' : '' }}>
-                    {{ $k->nama_kelas }}
-                </option>
+                    <option value="{{ $k->id }}" {{ old('kelas_id') == $k->id ? 'selected' : '' }}>
+                        {{ $k->nama_kelas }}
+                    </option>
                 @endforeach
             </select>
         </p>
@@ -74,5 +72,4 @@
         <a href="{{ route('mahasiswa.index') }}" class="btn">Batal</a>
     </form>
 </body>
-
 </html>

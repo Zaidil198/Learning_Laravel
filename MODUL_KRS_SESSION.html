@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Pembelajaran - KRS Sementara dengan Session Laravel</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: #f6f8fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #24292f;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 32px auto;
+    padding: 40px 48px;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    border-bottom: 2px solid #e1e4e8;
+    padding-bottom: 12px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 23px;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 8px;
+    margin-top: 40px;
+  }
+  h3 { font-size: 18px; margin-top: 28px; }
+  h4 { font-size: 16px; margin-top: 22px; }
+  .meta { color: #57606a; font-size: 14px; margin: 4px 0; }
+  a { color: #0366d6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background: #f0f1f3;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  pre {
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    tab-size: 4;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #dfe2e5;
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f6f8fa; font-weight: 600; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+  ol.toc { columns: 2; column-gap: 40px; margin: 12px 0 0; padding-left: 22px; }
+  ol.toc li { break-inside: avoid; margin-bottom: 6px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+    vertical-align: middle;
+  }
+  .badge-new { background: #2da44e; }
+  .badge-updated { background: #ff9800; }
+  .note {
+    background: #fff8c5;
+    border: 1px solid #d4a72c66;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .danger {
+    background: #ffecec;
+    border: 1px solid #d1242f55;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+  }
+  .step {
+    border-left: 3px solid #0366d6;
+    padding-left: 16px;
+    margin: 22px 0;
+  }
+  .flow {
+    background: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  figure { margin: 26px 0; text-align: center; }
+  figure img {
+    max-width: 100%;
+    border: 1px solid #dfe2e5;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(27,31,36,.08);
+  }
+  figcaption {
+    color: #57606a;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid #e1e4e8;
+    color: #57606a;
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .container { margin: 0; padding: 22px 18px; border: none; border-radius: 0; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    ol.toc { columns: 1; }
+    th, td { padding: 6px 8px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .container { border: none; margin: 0; padding: 0; }
+    pre { white-space: pre-wrap; }
+    figure img { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Modul Pembelajaran: KRS Sementara dengan Session Laravel</h1>
+<p class="meta"><strong>Project:</strong> <code>belajar-laravel</code> &mdash; Simulasi Penjadwalan Kuliah</p>
+<p class="meta"><strong>Stack:</strong> Laravel 12.69.1 &middot; PHP 8.2.12 &middot; MySQL <code>db_ase11</code> &middot; Spatie Laravel Permission</p>
+<p class="meta"><strong>Branch:</strong> <code>pertemuan9</code> &middot; <strong>Tanggal:</strong> 21 November 2026</p>
+<p class="meta"><strong>Deliverable:</strong> keranjang KRS berbasis session, tabel <code>krs</code>, 5 route, 5 aksi controller, 1 Blade view, seeder mata kuliah, 9 feature test, 5 screenshot, modul HTML mandiri</p>
+<div class="note">
+<strong>Inti modul:</strong> memakai <em>session</em> sebagai keranjang sementara untuk memilih mata kuliah
+&mdash; menambah, menghapus, mengosongkan, dan membatasi total SKS &mdash; lalu memindahkan isi keranjang
+ke tabel database saat tombol <strong>Simpan KRS</strong> ditekan. Setelah itu session dibersihkan.
+</div>
+
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ol class="toc">
+  <li><a href="#pendahuluan">Pendahuluan</a></li>
+  <li><a href="#konsep">Konsep Dasar Session Laravel</a></li>
+  <li><a href="#rancangan">Rancangan Studi Kasus KRS</a></li>
+  <li><a href="#langkah">Langkah Implementasi</a></li>
+  <li><a href="#source">Source Code Lengkap</a></li>
+  <li><a href="#analisa">Analisa Code</a></li>
+  <li><a href="#alur">Alur Session &amp; Penyimpanan</a></li>
+  <li><a href="#screenshot">Screenshot Hasil Program</a></li>
+  <li><a href="#file">Daftar File Baru &amp; Dimodifikasi</a></li>
+  <li><a href="#perintah">Ringkasan Perintah</a></li>
+  <li><a href="#uji">Cara Uji &amp; Skenario Test</a></li>
+  <li><a href="#latihan">Soal Latihan</a></li>
+  <li><a href="#referensi">Referensi</a></li>
+</ol>
+
+<h2 id="pendahuluan">1. Pendahuluan</h2>
+<p>Di sistem akademik, <strong>KRS (Kartu Rencana Studi)</strong> adalah daftar mata kuliah yang diambil
+mahasiswa pada satu semester. Alur nyatanya tidak sekali jadi: mahasiswa membuka daftar mata kuliah,
+mencentang beberapa, melihat total SKS, membatalkan yang keliru, lalu menekan <em>simpan</em>.</p>
+<p>Kalau setiap klik &ldquo;tambah&rdquo; langsung ditulis ke database, data setengah jadi akan menumpuk:
+mahasiswa menambah 5 mata kuliah lalu berubah pikiran, dan tabel KRS sudah terisi 5 baris yang harus
+dihapus satu per satu. Karena itu pola yang umum dipakai adalah <strong>keranjang sementara</strong>:</p>
+<ol>
+<li>Pilihan mahasiswa ditampung dulu di <strong>session</strong> (bukan database).</li>
+<li>Session bisa dibatalkan, dikosongkan, atau ditinggal tanpa mengotori tabel.</li>
+<li>Saat mahasiswa menekan <strong>Simpan KRS</strong>, isi session dipindahkan ke tabel <code>krs</code>
+dalam satu transaksi, lalu session dibersihkan.</li>
+</ol>
+<p>Pola ini sama seperti keranjang belanja di toko online: <em>cart</em> disimpan di session, <em>order</em>
+baru dibuat saat checkout.</p>
+
+<h2 id="konsep">2. Konsep Dasar Session Laravel</h2>
+
+<h3>2.1 Session itu apa?</h3>
+<p>HTTP bersifat <em>stateless</em>: server tidak otomatis ingat siapa yang baru saja mengirim request.
+Session adalah tempat penyimpanan milik server yang diikat ke browser lewat sebuah cookie
+(<code>laravel_session</code>). Cookie hanya berisi <em>ID</em>; datanya tetap di server.</p>
+<div class="flow">
+Browser &nbsp;→&nbsp; cookie berisi <code>session_id</code> &nbsp;→&nbsp; server mencari baris session
+&nbsp;→&nbsp; data ditemukan &nbsp;→&nbsp; request diproses
+</div>
+
+<h3>2.2 Di mana session disimpan?</h3>
+<p>Di project ini driver session adalah <code>database</code> (lihat <code>config/session.php</code>
+dan <code>.env</code>). Artinya setiap session adalah satu baris pada tabel <code>sessions</code>
+yang dibuat oleh migration bawaan Laravel.</p>
+<table>
+<thead>
+<tr><th>Setting</th><th>Nilai di project ini</th><th>Arti</th></tr>
+</thead>
+<tbody>
+<tr><td><code>SESSION_DRIVER</code></td><td><code>database</code></td><td>Data session disimpan di tabel <code>sessions</code></td></tr>
+<tr><td><code>SESSION_LIFETIME</code></td><td><code>120</code></td><td>Session kedaluwarsa setelah 120 menit idle</td></tr>
+<tr><td><code>SESSION_ENCRYPT</code></td><td><code>false</code></td><td>Payload session tidak dienkripsi</td></tr>
+<tr><td><code>lottery</code></td><td><code>[2, 100]</code></td><td>2% request membersihkan session lama</td></tr>
+<tr><td><code>SESSION_DRIVER</code> saat test</td><td><code>array</code></td><td>Diset di <code>phpunit.xml</code> &amp; <code>tests/TestCase.php</code></td></tr>
+</tbody>
+</table>
+<div class="danger">
+<strong>Penting:</strong> karena <code>SESSION_ENCRYPT=false</code>, isi session bisa dibaca siapa pun yang
+punya akses ke database. Jangan pernah menyimpan password mentah, token pembayaran, atau data sensitif
+lain di session. Modul registrasi sebelumnya memakai <code>Crypt::encryptString()</code> justru karena alasan ini.
+</div>
+
+<h3>2.3 API session yang dipakai</h3>
+<table>
+<thead>
+<tr><th>Method</th><th>Fungsi</th><th>Contoh di project</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session()-&gt;get($key, $default)</code></td><td>Ambil nilai; default jika belum ada</td><td><code>get('krs.items', [])</code></td></tr>
+<tr><td><code>session()-&gt;put($key, $value)</code></td><td>Simpan nilai (menimpa)</td><td><code>put('krs.items', $items)</code></td></tr>
+<tr><td><code>session()-&gt;has($key)</code></td><td>Cek keberadaan key</td><td><code>has("registrasi.step_1")</code></td></tr>
+<tr><td><code>session()-&gt;forget($key)</code></td><td>Hapus key tertentu</td><td><code>forget('krs.items.5')</code></td></tr>
+<tr><td><code>session()-&gt;flash($key, $value)</code></td><td>Simpan hanya untuk request berikutnya</td><td><code>flash('registrasi_sukses', [...])</code></td></tr>
+<tr><td><code>-&gt;with($key, $value)</code></td><td>Shortcut flash pada redirect</td><td><code>back()-&gt;with('success', '...')</code></td></tr>
+<tr><td><code>session()-&gt;regenerate()</code></td><td>Ganti ID session (cegah session fixation)</td><td><code>AuthController@login</code></td></tr>
+</tbody>
+</table>
+
+<h3>2.4 Dot notation</h3>
+<p>Laravel memperlakukan key session sebagai array bertingkat. Tiga baris berikut ekuivalen:</p>
+<pre><code class="language-php">session()-&gt;put('krs.items', $items);
+session()-&gt;put('krs.items.3.sks', 3);
+session()-&gt;forget('krs.items.3');</code></pre>
+<p>Dengan <code>forget('krs.items.3')</code> kita menghapus satu mata kuliah ber-ID 3 tanpa menyentuh
+item lain. Inilah yang membuat tombol <strong>Hapus</strong> di keranjang bisa ditulis sesingkat satu baris.</p>
+
+<h3>2.5 Session vs database vs cookie</h3>
+<table>
+<thead>
+<tr><th>Aspek</th><th>Session</th><th>Database</th><th>Cookie</th></tr>
+</thead>
+<tbody>
+<tr><td>Lokasi data</td><td>Server (file/DB/redis)</td><td>Server</td><td>Browser</td></tr>
+<tr><td>Umur data</td><td>Sampai idle/expired/logout</td><td>Permanen</td><td>Sesuai <code>expires</code></td></tr>
+<tr><td>Cocok untuk</td><td>Keranjang, wizard, flash message</td><td>Data final yang harus diaudit</td><td>Preferensi ringan, remember me</td></tr>
+<tr><td>Bisa dibaca user?</td><td>Tidak (hanya session ID)</td><td>Tidak</td><td>Ya (kecuali dienkripsi)</td></tr>
+<tr><td>Dipakai di modul ini</td><td>Keranjang KRS</td><td>Tabel <code>krs</code> hasil simpan</td><td>Cookie session &amp; CSRF</td></tr>
+</tbody>
+</table>
+
+<h2 id="rancangan">3. Rancangan Studi Kasus KRS</h2>
+
+<h3>3.1 Use case</h3>
+<table>
+<thead>
+<tr><th>Aktor</th><th>Aksi</th><th>Data</th></tr>
+</thead>
+<tbody>
+<tr><td>Mahasiswa (login, permission <code>menu-krs</code>)</td><td>Lihat daftar mata kuliah + keranjang</td><td><code>GET /krs</code></td></tr>
+<tr><td>Mahasiswa</td><td>Tambah satu mata kuliah ke keranjang</td><td><code>POST /krs/{mataKuliah}</code></td></tr>
+<tr><td>Mahasiswa</td><td>Hapus satu mata kuliah dari keranjang</td><td><code>DELETE /krs/{mataKuliah}</code></td></tr>
+<tr><td>Mahasiswa</td><td>Kosongkan seluruh keranjang</td><td><code>DELETE /krs</code></td></tr>
+<tr><td>Mahasiswa</td><td>Simpan KRS ke database</td><td><code>POST /krs</code></td></tr>
+<tr><td>Admin</td><td>Ikut bisa membuka KRS (permission admin mencakup semua menu)</td><td>sama seperti di atas</td></tr>
+</tbody>
+</table>
+
+<h3>3.2 Aturan bisnis</h3>
+<table>
+<thead>
+<tr><th>No</th><th>Aturan</th><th>Diterapkan di</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Mata kuliah yang sama tidak boleh dua kali di keranjang</td><td><code>KrsController@add</code> &mdash; <code>isset($items[$id])</code></td></tr>
+<tr><td>2</td><td>Mata kuliah yang sudah tersimpan tidak boleh ditambah lagi</td><td><code>KrsController@sudahTersimpan()</code></td></tr>
+<tr><td>3</td><td>Total SKS (tersimpan + keranjang + kandidat) maksimal 24</td><td><code>KrsController@add</code> &amp; view (<code>@disabled</code>)</td></tr>
+<tr><td>4</td><td>Keranjang kosong tidak boleh disimpan</td><td><code>KrsController@store</code></td></tr>
+<tr><td>5</td><td>Satu user satu mata kuliah satu periode hanya satu baris</td><td>Unique index <code>krs_unik</code></td></tr>
+<tr><td>6</td><td>Setelah simpan, session dibersihkan</td><td><code>forget('krs.items')</code></td></tr>
+</tbody>
+</table>
+
+<h3>3.3 Struktur data di session</h3>
+<p>Keranjang disimpan sebagai array asosiatif dengan <strong>ID mata kuliah sebagai key</strong>. Ini membuat
+pengecekan duplikat dan penghapusan menjadi O(1), tanpa perlu <code>array_search</code>.</p>
+<pre><code class="language-php">[
+    1 =&gt; ['id' =&gt; 1, 'kode' =&gt; 'IF101', 'nama_mata_kuliah' =&gt; 'Algoritma dan Pemrograman', 'sks' =&gt; 3],
+    2 =&gt; ['id' =&gt; 2, 'kode' =&gt; 'IF102', 'nama_mata_kuliah' =&gt; 'Dasar Sistem Komputer', 'sks' =&gt; 2],
+]</code></pre>
+<p>Field <code>kode</code>, <code>nama_mata_kuliah</code>, dan <code>sks</code> sengaja &ldquo;dicopy&rdquo;
+ke session supaya halaman keranjang tidak perlu query database untuk setiap baris. Saat simpan, yang
+dipakai hanya <code>id</code>-nya.</p>
+
+<h3>3.4 Struktur tabel <code>krs</code></h3>
+<table>
+<thead>
+<tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>id</code></td><td>bigint unsigned, PK</td><td>Auto increment</td></tr>
+<tr><td><code>user_id</code></td><td>bigint unsigned, FK <code>users.id</code></td><td>Pemilik KRS, <code>cascadeOnDelete</code></td></tr>
+<tr><td><code>mata_kuliah_id</code></td><td>bigint unsigned, FK <code>mata_kuliah.id</code></td><td>Mata kuliah yang diambil</td></tr>
+<tr><td><code>tahun_akademik</code></td><td>varchar(9)</td><td>Contoh <code>2026/2027</code></td></tr>
+<tr><td><code>semester</code></td><td>varchar(10)</td><td><code>Ganjil</code> / <code>Genap</code></td></tr>
+<tr><td><code>created_at</code>, <code>updated_at</code></td><td>timestamp</td><td>Bawaan Eloquent</td></tr>
+</tbody>
+</table>
+<p>Unique gabungan <code>krs_unik</code> pada (<code>user_id</code>, <code>mata_kuliah_id</code>,
+<code>tahun_akademik</code>, <code>semester</code>) menjadi jaring pengaman terakhir: walaupun ada dua
+request bersamaan, database menolak baris ganda.</p>
+
+<h3>3.5 Alur arsitektur</h3>
+<div class="flow">
+Daftar MK (tabel <code>mata_kuliah</code>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;↓ tombol Tambah<br>
+<strong>Session</strong> <code>krs.items</code> (keranjang)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;↓ tombol Simpan KRS<br>
+<code>DB::transaction</code> → <code>firstOrCreate</code> per item<br>
+&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+Tabel <strong><code>krs</code></strong> (permanen) &nbsp;+&nbsp; <code>forget('krs.items')</code>
+</div>
+
+<h3>3.6 Mengapa tidak langsung ke database?</h3>
+<table>
+<thead>
+<tr><th>Pendekatan</th><th>Kelebihan</th><th>Kekurangan</th></tr>
+</thead>
+<tbody>
+<tr><td>Langsung insert per klik</td><td>Sederhana</td><td>Tabel kotor oleh pilihan yang belum final, sulit dibatalkan, banyak query tulis</td></tr>
+<tr><td><strong>Session lalu simpan</strong></td><td>Bisa dibatalkan, hemat query, validasi utuh di akhir</td><td>Hilang jika session expired atau ganti browser</td></tr>
+<tr><td>Draft di database</td><td>Tahan ganti perangkat</td><td>Butuh kolom status &amp; pembersihan draft, lebih rumit</td></tr>
+</tbody>
+</table>
+<p>Untuk latihan, session dipilih karena sesuai dengan pola keranjang dan memperlihatkan API session
+secara lengkap.</p>
+
+<h3>3.7 Akun dan permission</h3>
+<table>
+<thead>
+<tr><th>Email</th><th>Password</th><th>Role</th><th>Akses KRS</th></tr>
+</thead>
+<tbody>
+<tr><td><code>admin@example.test</code></td><td><code>password</code></td><td>admin</td><td>Ya (semua permission menu)</td></tr>
+<tr><td><code>mahasiswa@example.test</code></td><td><code>password</code></td><td>mahasiswa</td><td>Ya (<code>menu-krs</code>)</td></tr>
+</tbody>
+</table>
+
+<h2 id="langkah">4. Langkah Implementasi</h2>
+
+<div class="step">
+<h3>4.1 Buat model + migration <span class="badge badge-new">BARU</span></h3>
+<pre><code class="language-bash">php artisan make:model Krs -m</code></pre>
+<p>Menghasilkan <code>app/Models/Krs.php</code> dan
+<code>database/migrations/2026_11_21_014121_create_krs_table.php</code>.</p>
+</div>
+
+<div class="step">
+<h3>4.2 Buat controller, seeder, dan test <span class="badge badge-new">BARU</span></h3>
+<pre><code class="language-bash">php artisan make:controller KrsController
+php artisan make:seeder MataKuliahSeeder
+php artisan make:test KrsTest</code></pre>
+</div>
+
+<div class="step">
+<h3>4.3 Isi migration, model, dan config</h3>
+<p>Isi lengkap ada di bagian <a href="#source">Source Code</a>. Migration membuat tabel <code>krs</code>
+beserta unique index; config menyimpan batas SKS dan periode.</p>
+</div>
+
+<div class="step">
+<h3>4.4 Tulis controller keranjang session</h3>
+<p>Lima aksi: <code>index</code> (tampilkan), <code>add</code>, <code>remove</code>, <code>clear</code>,
+dan <code>store</code> (pindah ke database). Semua memakai <code>$request-&gt;session()</code>.</p>
+</div>
+
+<div class="step">
+<h3>4.5 Daftarkan route dengan permission menu</h3>
+<pre><code class="language-php">Route::middleware('permission:menu-krs')-&gt;group(function () {
+    Route::get('krs', [KrsController::class, 'index'])-&gt;name('krs.index');
+    Route::post('krs', [KrsController::class, 'store'])-&gt;name('krs.store');
+    Route::delete('krs', [KrsController::class, 'clear'])-&gt;name('krs.clear');
+    Route::post('krs/{mataKuliah}', [KrsController::class, 'add'])-&gt;name('krs.add');
+    Route::delete('krs/{mataKuliah}', [KrsController::class, 'remove'])-&gt;name('krs.remove');
+});</code></pre>
+</div>
+
+<div class="step">
+<h3>4.6 Tambahkan menu KRS &amp; permission</h3>
+<p><code>config/menu.php</code> mendapat entri <code>krs</code>, dan <code>RolePermissionSeeder</code>
+membuat permission <code>menu-krs</code> lalu memberikannya ke role admin &amp; mahasiswa. Navbar
+otomatis menampilkan tautan karena memakai <code>@can($menu['permission'])</code>.</p>
+</div>
+
+<div class="step">
+<h3>4.7 Buat Blade view keranjang</h3>
+<p>Satu file <code>resources/views/krs/index.blade.php</code> berisi tiga bagian: keranjang session,
+daftar mata kuliah, dan KRS tersimpan. Gaya visual memakai <code>@include('partials.style')</code>
+seperti halaman lain.</p>
+</div>
+
+<div class="step">
+<h3>4.8 Seed data &amp; jalankan migration</h3>
+<pre><code class="language-bash">php artisan migrate
+php artisan db:seed --class=MataKuliahSeeder
+php artisan db:seed --class=RolePermissionSeeder</code></pre>
+</div>
+
+<div class="step">
+<h3>4.9 Verifikasi route</h3>
+<pre><code class="language-bash">php artisan route:list --path=krs -v</code></pre>
+<p>Pastikan setiap route memakai <code>web</code>, <code>auth</code>, dan <code>permission:menu-krs</code>.</p>
+</div>
+
+<div class="step">
+<h3>4.10 Tulis feature test &amp; jalankan</h3>
+<pre><code class="language-bash">php artisan test --filter=KrsTest
+php artisan test</code></pre>
+<p>Test membuktikan session berubah, batas SKS berlaku, dan data pindah ke tabel <code>krs</code>.</p>
+</div>
+
+<h2 id="source">5. Source Code Lengkap</h2>
+
+<h3>5.1 Migration tabel krs <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>database/migrations/2026_11_21_014121_create_krs_table.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('krs', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;foreignId('user_id')-&gt;constrained('users')-&gt;cascadeOnDelete();
+            $table-&gt;foreignId('mata_kuliah_id')-&gt;constrained('mata_kuliah')-&gt;cascadeOnDelete();
+            $table-&gt;string('tahun_akademik', 9);
+            $table-&gt;string('semester', 10);
+            $table-&gt;timestamps();
+
+            $table-&gt;unique(
+                ['user_id', 'mata_kuliah_id', 'tahun_akademik', 'semester'],
+                'krs_unik'
+            );
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('krs');
+    }
+};</code></pre>
+
+<h3>5.2 Model Krs <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>app/Models/Krs.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Krs extends Model
+{
+    protected $table = 'krs';
+
+    protected $fillable = [
+        'user_id',
+        'mata_kuliah_id',
+        'tahun_akademik',
+        'semester',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this-&gt;belongsTo(User::class);
+    }
+
+    public function mataKuliah(): BelongsTo
+    {
+        return $this-&gt;belongsTo(MataKuliah::class);
+    }
+}</code></pre>
+
+<h3>5.3 Config batas SKS &amp; periode <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>config/krs.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+return [
+    /*
+    |--------------------------------------------------------------------------
+    | Batas SKS
+    |--------------------------------------------------------------------------
+    | Total SKS yang boleh diambil mahasiswa dalam satu semester.
+    */
+    'max_sks' =&gt; 24,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Periode KRS
+    |--------------------------------------------------------------------------
+    | Dipakai sebagai kunci data KRS yang disimpan ke tabel krs.
+    */
+    'tahun_akademik' =&gt; '2026/2027',
+    'semester' =&gt; 'Ganjil',
+];</code></pre>
+
+<h3>5.4 Seeder mata kuliah <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>database/seeders/MataKuliahSeeder.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace Database\Seeders;
+
+use App\Models\MataKuliah;
+use Illuminate\Database\Seeder;
+
+class MataKuliahSeeder extends Seeder
+{
+    /**
+     * Isi data mata kuliah untuk pengujian fitur KRS.
+     */
+    public function run(): void
+    {
+        $daftar = [
+            ['kode' =&gt; 'IF101', 'nama_mata_kuliah' =&gt; 'Algoritma dan Pemrograman', 'sks' =&gt; 3, 'semester' =&gt; 1],
+            ['kode' =&gt; 'IF102', 'nama_mata_kuliah' =&gt; 'Dasar Sistem Komputer', 'sks' =&gt; 2, 'semester' =&gt; 1],
+            ['kode' =&gt; 'IF103', 'nama_mata_kuliah' =&gt; 'Matematika Diskrit', 'sks' =&gt; 3, 'semester' =&gt; 1],
+            ['kode' =&gt; 'IF201', 'nama_mata_kuliah' =&gt; 'Struktur Data', 'sks' =&gt; 3, 'semester' =&gt; 2],
+            ['kode' =&gt; 'IF202', 'nama_mata_kuliah' =&gt; 'Pemrograman Web', 'sks' =&gt; 3, 'semester' =&gt; 2],
+            ['kode' =&gt; 'IF203', 'nama_mata_kuliah' =&gt; 'Basis Data', 'sks' =&gt; 3, 'semester' =&gt; 2],
+            ['kode' =&gt; 'IF301', 'nama_mata_kuliah' =&gt; 'Pemrograman Berorientasi Objek', 'sks' =&gt; 3, 'semester' =&gt; 3],
+            ['kode' =&gt; 'IF302', 'nama_mata_kuliah' =&gt; 'Jaringan Komputer', 'sks' =&gt; 3, 'semester' =&gt; 3],
+            ['kode' =&gt; 'IF401', 'nama_mata_kuliah' =&gt; 'Sistem Operasi', 'sks' =&gt; 3, 'semester' =&gt; 4],
+            ['kode' =&gt; 'IF402', 'nama_mata_kuliah' =&gt; 'Kecerdasan Buatan', 'sks' =&gt; 3, 'semester' =&gt; 5],
+            ['kode' =&gt; 'IF303', 'nama_mata_kuliah' =&gt; 'Pemrograman Mobile', 'sks' =&gt; 3, 'semester' =&gt; 4],
+            ['kode' =&gt; 'IF403', 'nama_mata_kuliah' =&gt; 'Praktikum Basis Data', 'sks' =&gt; 2, 'semester' =&gt; 3],
+            ['kode' =&gt; 'IF404', 'nama_mata_kuliah' =&gt; 'Keamanan Informasi', 'sks' =&gt; 3, 'semester' =&gt; 5],
+        ];
+
+        foreach ($daftar as $mataKuliah) {
+            MataKuliah::firstOrCreate(
+                ['kode' =&gt; $mataKuliah['kode']],
+                $mataKuliah
+            );
+        }
+    }
+}</code></pre>
+
+<h3>5.5 Controller KRS <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>app/Http/Controllers/KrsController.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Krs;
+use App\Models\MataKuliah;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class KrsController extends Controller
+{
+    private const SESSION_KEY = 'krs.items';
+
+    public function index(Request $request): View
+    {
+        $items = $request-&gt;session()-&gt;get(self::SESSION_KEY, []);
+        $tahunAkademik = config('krs.tahun_akademik');
+        $semester = config('krs.semester');
+
+        $tersimpan = Krs::with('mataKuliah')
+            -&gt;where('user_id', $request-&gt;user()-&gt;id)
+            -&gt;where('tahun_akademik', $tahunAkademik)
+            -&gt;where('semester', $semester)
+            -&gt;orderBy('id')
+            -&gt;get();
+
+        return view('krs.index', [
+            'mataKuliah' =&gt; MataKuliah::orderBy('semester')-&gt;orderBy('kode')-&gt;get(),
+            'items' =&gt; $items,
+            'totalSks' =&gt; array_sum(array_column($items, 'sks')),
+            'sksTersimpan' =&gt; $this-&gt;sksTersimpan($request),
+            'maxSks' =&gt; (int) config('krs.max_sks'),
+            'tersimpan' =&gt; $tersimpan,
+            'tahunAkademik' =&gt; $tahunAkademik,
+            'semester' =&gt; $semester,
+        ]);
+    }
+
+    public function add(Request $request, MataKuliah $mataKuliah): RedirectResponse
+    {
+        $items = $request-&gt;session()-&gt;get(self::SESSION_KEY, []);
+
+        if (isset($items[$mataKuliah-&gt;id])) {
+            return back()-&gt;with('error', "{$mataKuliah-&gt;nama_mata_kuliah} sudah ada di keranjang KRS.");
+        }
+
+        if ($this-&gt;sudahTersimpan($request, $mataKuliah)) {
+            return back()-&gt;with('error', "{$mataKuliah-&gt;nama_mata_kuliah} sudah tersimpan di KRS.");
+        }
+
+        $totalSks = $this-&gt;sksTersimpan($request) + array_sum(array_column($items, 'sks'));
+
+        if ($totalSks + $mataKuliah-&gt;sks &gt; (int) config('krs.max_sks')) {
+            return back()-&gt;with('error', 'Total SKS melebihi batas '.config('krs.max_sks').' SKS. Hapus mata kuliah lain terlebih dahulu.');
+        }
+
+        $items[$mataKuliah-&gt;id] = [
+            'id' =&gt; $mataKuliah-&gt;id,
+            'kode' =&gt; $mataKuliah-&gt;kode,
+            'nama_mata_kuliah' =&gt; $mataKuliah-&gt;nama_mata_kuliah,
+            'sks' =&gt; $mataKuliah-&gt;sks,
+        ];
+
+        $request-&gt;session()-&gt;put(self::SESSION_KEY, $items);
+
+        return back()-&gt;with('success', "{$mataKuliah-&gt;nama_mata_kuliah} ({$mataKuliah-&gt;sks} SKS) ditambahkan ke KRS sementara.");
+    }
+
+    public function remove(Request $request, MataKuliah $mataKuliah): RedirectResponse
+    {
+        $request-&gt;session()-&gt;forget(self::SESSION_KEY.'.'.$mataKuliah-&gt;id);
+
+        return back()-&gt;with('success', "{$mataKuliah-&gt;nama_mata_kuliah} dihapus dari KRS sementara.");
+    }
+
+    public function clear(Request $request): RedirectResponse
+    {
+        $request-&gt;session()-&gt;forget(self::SESSION_KEY);
+
+        return back()-&gt;with('success', 'Keranjang KRS dikosongkan.');
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $items = $request-&gt;session()-&gt;get(self::SESSION_KEY, []);
+
+        if ($items === []) {
+            return back()-&gt;with('error', 'Keranjang KRS masih kosong. Tambahkan mata kuliah terlebih dahulu.');
+        }
+
+        $tahunAkademik = config('krs.tahun_akademik');
+        $semester = config('krs.semester');
+
+        DB::transaction(function () use ($request, $items, $tahunAkademik, $semester): void {
+            foreach ($items as $item) {
+                Krs::firstOrCreate([
+                    'user_id' =&gt; $request-&gt;user()-&gt;id,
+                    'mata_kuliah_id' =&gt; $item['id'],
+                    'tahun_akademik' =&gt; $tahunAkademik,
+                    'semester' =&gt; $semester,
+                ]);
+            }
+        });
+
+        $jumlah = count($items);
+
+        $request-&gt;session()-&gt;forget(self::SESSION_KEY);
+
+        return redirect()
+            -&gt;route('krs.index')
+            -&gt;with('success', "KRS berhasil disimpan ({$jumlah} mata kuliah). Keranjang session sudah dikosongkan.");
+    }
+
+    private function sksTersimpan(Request $request): int
+    {
+        return (int) Krs::query()
+            -&gt;join('mata_kuliah', 'mata_kuliah.id', '=', 'krs.mata_kuliah_id')
+            -&gt;where('krs.user_id', $request-&gt;user()-&gt;id)
+            -&gt;where('krs.tahun_akademik', config('krs.tahun_akademik'))
+            -&gt;where('krs.semester', config('krs.semester'))
+            -&gt;sum('mata_kuliah.sks');
+    }
+
+    private function sudahTersimpan(Request $request, MataKuliah $mataKuliah): bool
+    {
+        return Krs::where('user_id', $request-&gt;user()-&gt;id)
+            -&gt;where('mata_kuliah_id', $mataKuliah-&gt;id)
+            -&gt;where('tahun_akademik', config('krs.tahun_akademik'))
+            -&gt;where('semester', config('krs.semester'))
+            -&gt;exists();
+    }
+}</code></pre>
+
+<h3>5.6 Blade view keranjang KRS <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>resources/views/krs/index.blade.php</code></p>
+<pre><code class="language-blade">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Kartu Rencana Studi&lt;/title&gt;
+    &lt;style&gt;
+        @include('partials.style')
+
+        .info {
+            margin: 12px 0;
+            padding: 10px;
+            background-color: #eef4ff;
+            border: 1px solid #c7d7fe;
+        }
+
+        .error {
+            padding: 10px;
+            background-color: #ffecec;
+            color: #a40000;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 12px;
+            border: 1px solid #999;
+            background-color: #f0f0f0;
+        }
+
+        .badge-ok {
+            background-color: #e8f7e8;
+            border-color: #176b17;
+            color: #176b17;
+        }
+
+        .badge-full {
+            background-color: #ffecec;
+            border-color: #a40000;
+            color: #a40000;
+        }
+
+        .summary {
+            margin: 10px 0 16px;
+        }
+
+        .muted {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .section-title {
+            margin-top: 34px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        button:disabled {
+            color: #999;
+            cursor: not-allowed;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Kartu Rencana Studi (KRS)&lt;/h1&gt;
+
+    @if (session('success'))
+        &lt;p class="success"&gt;{{ session('success') }}&lt;/p&gt;
+    @endif
+
+    @if (session('error'))
+        &lt;p class="error"&gt;{{ session('error') }}&lt;/p&gt;
+    @endif
+
+    @include('partials.nav')
+
+    &lt;p class="info"&gt;
+        Tahun akademik &lt;strong&gt;{{ $tahunAkademik }}&lt;/strong&gt; &amp;middot;
+        Semester &lt;strong&gt;{{ $semester }}&lt;/strong&gt; &amp;middot;
+        Batas maksimal &lt;strong&gt;{{ $maxSks }} SKS&lt;/strong&gt;
+    &lt;/p&gt;
+
+    &lt;h2&gt;Keranjang KRS (Session)&lt;/h2&gt;
+
+    &lt;p class="summary"&gt;
+        Total SKS:
+        &lt;span class="badge {{ $totalSks &gt; $maxSks ? 'badge-full' : 'badge-ok' }}"&gt;
+            {{ $totalSks }} / {{ $maxSks }}
+        &lt;/span&gt;
+        &lt;span class="muted"&gt;
+            &amp;mdash; {{ count($items) }} mata kuliah di keranjang,
+            {{ $sksTersimpan }} SKS sudah tersimpan
+        &lt;/span&gt;
+    &lt;/p&gt;
+
+    @if (count($items))
+        &lt;table&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;No&lt;/th&gt;
+                    &lt;th&gt;Kode&lt;/th&gt;
+                    &lt;th&gt;Mata Kuliah&lt;/th&gt;
+                    &lt;th&gt;SKS&lt;/th&gt;
+                    &lt;th&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @foreach ($items as $item)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td&gt;{{ $item['kode'] }}&lt;/td&gt;
+                        &lt;td&gt;{{ $item['nama_mata_kuliah'] }}&lt;/td&gt;
+                        &lt;td&gt;{{ $item['sks'] }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;form action="{{ route('krs.remove', $item['id']) }}" method="POST"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforeach
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+
+        &lt;div class="actions"&gt;
+            &lt;form action="{{ route('krs.store') }}" method="POST"&gt;
+                @csrf
+                &lt;button type="submit"&gt;Simpan KRS&lt;/button&gt;
+            &lt;/form&gt;
+
+            &lt;form
+                action="{{ route('krs.clear') }}"
+                method="POST"
+                onsubmit="return confirm('Kosongkan seluruh keranjang KRS?')"
+            &gt;
+                @csrf
+                @method('DELETE')
+                &lt;button type="submit"&gt;Kosongkan&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+    @else
+        &lt;p class="muted"&gt;Keranjang masih kosong. Tambahkan mata kuliah dari daftar di bawah.&lt;/p&gt;
+    @endif
+
+    &lt;h2 class="section-title"&gt;Daftar Mata Kuliah&lt;/h2&gt;
+
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;No&lt;/th&gt;
+                &lt;th&gt;Kode&lt;/th&gt;
+                &lt;th&gt;Mata Kuliah&lt;/th&gt;
+                &lt;th&gt;SKS&lt;/th&gt;
+                &lt;th&gt;Semester&lt;/th&gt;
+                &lt;th&gt;Aksi&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            @forelse ($mataKuliah as $mk)
+                @php
+                    $diKeranjang = isset($items[$mk-&gt;id]);
+                    $sudahTersimpan = $tersimpan-&gt;contains('mata_kuliah_id', $mk-&gt;id);
+                    $penuh = $sksTersimpan + $totalSks + $mk-&gt;sks &gt; $maxSks;
+                @endphp
+
+                &lt;tr&gt;
+                    &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                    &lt;td&gt;{{ $mk-&gt;kode }}&lt;/td&gt;
+                    &lt;td&gt;{{ $mk-&gt;nama_mata_kuliah }}&lt;/td&gt;
+                    &lt;td&gt;{{ $mk-&gt;sks }}&lt;/td&gt;
+                    &lt;td&gt;{{ $mk-&gt;semester }}&lt;/td&gt;
+                    &lt;td&gt;
+                        @if ($sudahTersimpan)
+                            &lt;span class="badge badge-ok"&gt;Sudah tersimpan&lt;/span&gt;
+                        @elseif ($diKeranjang)
+                            &lt;span class="badge"&gt;Di keranjang&lt;/span&gt;
+                        @else
+                            &lt;form action="{{ route('krs.add', $mk-&gt;id) }}" method="POST"&gt;
+                                @csrf
+                                &lt;button type="submit" @disabled($penuh)&gt;Tambah&lt;/button&gt;
+                            &lt;/form&gt;
+
+                            @if ($penuh)
+                                &lt;span class="muted"&gt;SKS tidak cukup&lt;/span&gt;
+                            @endif
+                        @endif
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            @empty
+                &lt;tr&gt;
+                    &lt;td colspan="6"&gt;Belum ada data mata kuliah.&lt;/td&gt;
+                &lt;/tr&gt;
+            @endforelse
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+
+    &lt;h2 class="section-title"&gt;KRS Tersimpan&lt;/h2&gt;
+
+    @if ($tersimpan-&gt;isEmpty())
+        &lt;p class="muted"&gt;Belum ada KRS yang disimpan untuk periode ini.&lt;/p&gt;
+    @else
+        &lt;table&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;No&lt;/th&gt;
+                    &lt;th&gt;Kode&lt;/th&gt;
+                    &lt;th&gt;Mata Kuliah&lt;/th&gt;
+                    &lt;th&gt;SKS&lt;/th&gt;
+                    &lt;th&gt;Semester&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @foreach ($tersimpan as $krs)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td&gt;{{ $krs-&gt;mataKuliah-&gt;kode }}&lt;/td&gt;
+                        &lt;td&gt;{{ $krs-&gt;mataKuliah-&gt;nama_mata_kuliah }}&lt;/td&gt;
+                        &lt;td&gt;{{ $krs-&gt;mataKuliah-&gt;sks }}&lt;/td&gt;
+                        &lt;td&gt;{{ $krs-&gt;semester }}&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforeach
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+
+        &lt;p class="summary"&gt;
+            Total SKS tersimpan:
+            &lt;span class="badge badge-ok"&gt;
+                {{ $tersimpan-&gt;sum(fn ($krs) =&gt; $krs-&gt;mataKuliah-&gt;sks) }} SKS
+            &lt;/span&gt;
+        &lt;/p&gt;
+    @endif
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>5.7 Route KRS <span class="badge badge-updated">DIUBAH</span></h3>
+<p>File: <code>routes/web.php</code> &mdash; blok baru disisipkan di dalam grup <code>auth</code>,
+sebelum grup <code>role:admin</code>.</p>
+<pre><code class="language-php">&lt;?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DosenController;
+use App\Http\Controllers\JadwalKuliahController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\KrsController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\RuanganController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Route Autentikasi
+|--------------------------------------------------------------------------
+| Halaman login hanya untuk tamu (guest). Logout butuh status login.
+*/
+Route::middleware('guest')-&gt;group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])-&gt;name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+
+    /*
+    |----------------------------------------------------------------------
+    | Registrasi mahasiswa baru: 4 langkah, data sementara di session.
+    |----------------------------------------------------------------------
+    */
+    Route::get('/registrasi', [PendaftaranController::class, 'start'])-&gt;name('registrasi.start');
+    Route::get('/registrasi/step/{step}', [PendaftaranController::class, 'show'])
+        -&gt;whereNumber('step')
+        -&gt;name('registrasi.step');
+    Route::post('/registrasi/step/{step}', [PendaftaranController::class, 'store'])
+        -&gt;whereNumber('step')
+        -&gt;name('registrasi.store');
+    Route::get('/registrasi/sukses', [PendaftaranController::class, 'success'])-&gt;name('registrasi.sukses');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    -&gt;middleware('auth')
+    -&gt;name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Route Menu Konten: dijaga permission "menu-&lt;slug&gt;"
+|--------------------------------------------------------------------------
+| Menu yang boleh tampil diatur per role lewat permission menu (RBAC Control).
+| Aksi tulis (create/store/edit/update/destroy) tetap khusus role admin.
+| Grup tulis didaftarkan LEBIH DULU agar "create" tidak tertangkap "{id}".
+*/
+Route::middleware('auth')-&gt;group(function () {
+    Route::middleware('permission:menu-mahasiswa')-&gt;group(function () {
+        Route::resource('mahasiswa', MahasiswaController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('mahasiswa', MahasiswaController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-dosen')-&gt;group(function () {
+        Route::resource('dosen', DosenController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('dosen', DosenController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-mata-kuliah')-&gt;group(function () {
+        Route::resource('mata-kuliah', MataKuliahController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('mata-kuliah', MataKuliahController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-ruangan')-&gt;group(function () {
+        Route::resource('ruangan', RuanganController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('ruangan', RuanganController::class)-&gt;only(['index', 'show']);
+    });
+
+    Route::middleware('permission:menu-kelas')-&gt;group(function () {
+        Route::resource('kelas', KelasController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin')-&gt;parameters([
+            'kelas' =&gt; 'kls',
+        ]);
+        Route::resource('kelas', KelasController::class)-&gt;only(['index', 'show'])-&gt;parameters([
+            'kelas' =&gt; 'kls',
+        ]);
+    });
+
+    Route::middleware('permission:menu-jadwal-kuliah')-&gt;group(function () {
+        Route::resource('jadwal-kuliah', JadwalKuliahController::class)-&gt;except(['index', 'show'])-&gt;middleware('role:admin');
+        Route::resource('jadwal-kuliah', JadwalKuliahController::class)-&gt;only(['index', 'show']);
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | KRS: keranjang sementara di session, lalu disimpan ke database.
+    | Pemilik KRS adalah user yang login, jadi tidak perlu role admin.
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('permission:menu-krs')-&gt;group(function () {
+        Route::get('krs', [KrsController::class, 'index'])-&gt;name('krs.index');
+        Route::post('krs', [KrsController::class, 'store'])-&gt;name('krs.store');
+        Route::delete('krs', [KrsController::class, 'clear'])-&gt;name('krs.clear');
+        Route::post('krs/{mataKuliah}', [KrsController::class, 'add'])-&gt;name('krs.add');
+        Route::delete('krs/{mataKuliah}', [KrsController::class, 'remove'])-&gt;name('krs.remove');
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | Manajemen RBAC (role) &amp; pengguna: selalu khusus admin (pengaman)
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::resource('role', RoleController::class)-&gt;except('show');
+        Route::resource('pengguna', UserController::class)-&gt;except('show');
+    });
+});</code></pre>
+
+<h3>5.8 Menu KRS <span class="badge badge-updated">DIUBAH</span></h3>
+<p>File: <code>config/menu.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+return [
+    'mahasiswa'     =&gt; ['label' =&gt; 'Mahasiswa',     'permission' =&gt; 'menu-mahasiswa',     'route' =&gt; 'mahasiswa.index'],
+    'dosen'         =&gt; ['label' =&gt; 'Dosen',         'permission' =&gt; 'menu-dosen',         'route' =&gt; 'dosen.index'],
+    'mata-kuliah'   =&gt; ['label' =&gt; 'Mata Kuliah',   'permission' =&gt; 'menu-mata-kuliah',   'route' =&gt; 'mata-kuliah.index'],
+    'ruangan'       =&gt; ['label' =&gt; 'Ruangan',       'permission' =&gt; 'menu-ruangan',       'route' =&gt; 'ruangan.index'],
+    'kelas'         =&gt; ['label' =&gt; 'Kelas',         'permission' =&gt; 'menu-kelas',         'route' =&gt; 'kelas.index'],
+    'jadwal-kuliah' =&gt; ['label' =&gt; 'Jadwal Kuliah', 'permission' =&gt; 'menu-jadwal-kuliah', 'route' =&gt; 'jadwal-kuliah.index'],
+    'krs'           =&gt; ['label' =&gt; 'KRS',            'permission' =&gt; 'menu-krs',           'route' =&gt; 'krs.index'],
+];</code></pre>
+
+<h3>5.9 Permission <code>menu-krs</code> <span class="badge badge-updated">DIUBAH</span></h3>
+<p>File: <code>database/seeders/RolePermissionSeeder.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
+
+class RolePermissionSeeder extends Seeder
+{
+    /**
+     * Jalankan seeder role, permission, dan user default.
+     */
+    public function run(): void
+    {
+        // Reset cache permission agar data terbaru langsung terbaca.
+        app(PermissionRegistrar::class)-&gt;forgetCachedPermissions();
+
+        // 1. Buat permission dasar + permission menu (dipakai untuk RBAC per menu).
+        $permissions = ['lihat-data', 'tambah-data', 'ubah-data', 'hapus-data'];
+
+        $menuPermissions = [
+            'menu-mahasiswa', 'menu-dosen', 'menu-mata-kuliah',
+            'menu-ruangan', 'menu-kelas', 'menu-jadwal-kuliah',
+            'menu-krs',
+        ];
+
+        foreach (array_merge($permissions, $menuPermissions) as $permission) {
+            Permission::firstOrCreate(['name' =&gt; $permission]);
+        }
+
+        // 2. Buat role dan assigns permission.
+        // Role admin: semua permission + semua menu.
+        $roleAdmin = Role::firstOrCreate(['name' =&gt; 'admin']);
+        $roleAdmin-&gt;syncPermissions(array_merge($permissions, $menuPermissions));
+
+        // Role mahasiswa: read-only + menu Jadwal Kuliah &amp; KRS (bisa diubah dari UI RBAC Control).
+        $roleMahasiswa = Role::firstOrCreate(['name' =&gt; 'mahasiswa']);
+        $roleMahasiswa-&gt;syncPermissions(['lihat-data', 'menu-jadwal-kuliah', 'menu-krs']);
+
+        // 3. Buat user default (password otomatis di-hash oleh cast 'hashed' pada model User).
+        $admin = User::firstOrCreate(
+            ['email' =&gt; 'admin@example.test'],
+            ['name' =&gt; 'Administrator', 'password' =&gt; 'password']
+        );
+        $admin-&gt;syncRoles(['admin']);
+
+        $mahasiswa = User::firstOrCreate(
+            ['email' =&gt; 'mahasiswa@example.test'],
+            ['name' =&gt; 'Mahasiswa Demo', 'password' =&gt; 'password']
+        );
+        $mahasiswa-&gt;syncRoles(['mahasiswa']);
+
+        // Reset cache kembali setelah data tersimpan.
+        app(PermissionRegistrar::class)-&gt;forgetCachedPermissions();
+    }
+}</code></pre>
+
+<h3>5.10 Daftarkan seeder mata kuliah <span class="badge badge-updated">DIUBAH</span></h3>
+<p>File: <code>database/seeders/DatabaseSeeder.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        // User::factory(10)-&gt;create();
+
+        User::factory()-&gt;create([
+            'name' =&gt; 'Test User',
+            'email' =&gt; 'test@example.com',
+        ]);
+
+        $this-&gt;call([
+            RolePermissionSeeder::class,
+            MahasiswaPerKelasSeeder::class,
+            MataKuliahSeeder::class,
+        ]);
+    }
+}</code></pre>
+
+<h3>5.11 Feature test KRS <span class="badge badge-new">BARU</span></h3>
+<p>File: <code>tests/Feature/KrsTest.php</code></p>
+<pre><code class="language-php">&lt;?php
+
+namespace Tests\Feature;
+
+use App\Models\Krs;
+use App\Models\MataKuliah;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
+
+class KrsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $mahasiswa;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $role = Role::create(['name' =&gt; 'mahasiswa', 'guard_name' =&gt; 'web']);
+        $role-&gt;givePermissionTo(Permission::create(['name' =&gt; 'menu-krs']));
+
+        $this-&gt;mahasiswa = User::factory()-&gt;create();
+        $this-&gt;mahasiswa-&gt;assignRole('mahasiswa');
+    }
+
+    public function test_mahasiswa_bisa_menambah_mata_kuliah_ke_session(): void
+    {
+        $mataKuliah = MataKuliah::create([
+            'kode' =&gt; 'IF101',
+            'nama_mata_kuliah' =&gt; 'Algoritma dan Pemrograman',
+            'sks' =&gt; 3,
+            'semester' =&gt; 1,
+        ]);
+
+        $response = $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;post(route('krs.add', $mataKuliah));
+
+        $response-&gt;assertRedirect();
+        $response-&gt;assertSessionHas('success');
+        $this-&gt;assertSame(3, session('krs.items')[$mataKuliah-&gt;id]['sks']);
+    }
+
+    public function test_mata_kuliah_yang_sama_tidak_bisa_ditambahkan_dua_kali(): void
+    {
+        $mataKuliah = MataKuliah::create([
+            'kode' =&gt; 'IF102',
+            'nama_mata_kuliah' =&gt; 'Dasar Sistem Komputer',
+            'sks' =&gt; 2,
+            'semester' =&gt; 1,
+        ]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)-&gt;post(route('krs.add', $mataKuliah));
+
+        $response = $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;post(route('krs.add', $mataKuliah));
+
+        $response-&gt;assertSessionHas('error');
+        $this-&gt;assertCount(1, session('krs.items'));
+    }
+
+    public function test_total_sks_tidak_boleh_melebihi_batas(): void
+    {
+        config(['krs.max_sks' =&gt; 4]);
+
+        $mataKuliah = MataKuliah::create([
+            'kode' =&gt; 'IF103',
+            'nama_mata_kuliah' =&gt; 'Matematika Diskrit',
+            'sks' =&gt; 3,
+            'semester' =&gt; 1,
+        ]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;withSession(['krs.items' =&gt; [
+                $mataKuliah-&gt;id =&gt; [
+                    'id' =&gt; $mataKuliah-&gt;id,
+                    'kode' =&gt; $mataKuliah-&gt;kode,
+                    'nama_mata_kuliah' =&gt; $mataKuliah-&gt;nama_mata_kuliah,
+                    'sks' =&gt; 3,
+                ],
+            ]])
+            -&gt;post(route('krs.add', MataKuliah::create([
+                'kode' =&gt; 'IF104',
+                'nama_mata_kuliah' =&gt; 'Praktikum',
+                'sks' =&gt; 2,
+                'semester' =&gt; 1,
+            ])))
+            -&gt;assertSessionHas('error');
+    }
+
+    public function test_batas_sks_menghitung_yang_sudah_tersimpan(): void
+    {
+        config(['krs.max_sks' =&gt; 5]);
+
+        $tersimpan = MataKuliah::create(['kode' =&gt; 'IF105', 'nama_mata_kuliah' =&gt; 'Kalkulus', 'sks' =&gt; 3, 'semester' =&gt; 1]);
+
+        Krs::create([
+            'user_id' =&gt; $this-&gt;mahasiswa-&gt;id,
+            'mata_kuliah_id' =&gt; $tersimpan-&gt;id,
+            'tahun_akademik' =&gt; config('krs.tahun_akademik'),
+            'semester' =&gt; config('krs.semester'),
+        ]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;post(route('krs.add', MataKuliah::create([
+                'kode' =&gt; 'IF106',
+                'nama_mata_kuliah' =&gt; 'Fisika Dasar',
+                'sks' =&gt; 3,
+                'semester' =&gt; 1,
+            ])))
+            -&gt;assertSessionHas('error');
+
+        $this-&gt;assertNull(session('krs.items'));
+    }
+
+    public function test_hapus_satu_item_dan_kosongkan_keranjang(): void
+    {
+        $pertama = MataKuliah::create(['kode' =&gt; 'IF201', 'nama_mata_kuliah' =&gt; 'Struktur Data', 'sks' =&gt; 3, 'semester' =&gt; 2]);
+        $kedua = MataKuliah::create(['kode' =&gt; 'IF202', 'nama_mata_kuliah' =&gt; 'Pemrograman Web', 'sks' =&gt; 3, 'semester' =&gt; 2]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)-&gt;post(route('krs.add', $pertama));
+        $this-&gt;actingAs($this-&gt;mahasiswa)-&gt;post(route('krs.add', $kedua));
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;delete(route('krs.remove', $pertama))
+            -&gt;assertSessionHas('success');
+
+        $this-&gt;assertArrayNotHasKey($pertama-&gt;id, session('krs.items'));
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;delete(route('krs.clear'))
+            -&gt;assertSessionHas('success');
+
+        $this-&gt;assertNull(session('krs.items'));
+    }
+
+    public function test_simpan_krs_memindahkan_session_ke_database(): void
+    {
+        $mataKuliah = MataKuliah::create([
+            'kode' =&gt; 'IF203',
+            'nama_mata_kuliah' =&gt; 'Basis Data',
+            'sks' =&gt; 3,
+            'semester' =&gt; 2,
+        ]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)-&gt;post(route('krs.add', $mataKuliah));
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;post(route('krs.store'))
+            -&gt;assertRedirect(route('krs.index'))
+            -&gt;assertSessionHas('success');
+
+        $this-&gt;assertDatabaseHas('krs', [
+            'user_id' =&gt; $this-&gt;mahasiswa-&gt;id,
+            'mata_kuliah_id' =&gt; $mataKuliah-&gt;id,
+            'tahun_akademik' =&gt; config('krs.tahun_akademik'),
+            'semester' =&gt; config('krs.semester'),
+        ]);
+        $this-&gt;assertNull(session('krs.items'));
+    }
+
+    public function test_simpan_krs_ditolak_jika_keranjang_kosong(): void
+    {
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;post(route('krs.store'))
+            -&gt;assertSessionHas('error');
+
+        $this-&gt;assertSame(0, Krs::count());
+    }
+
+    public function test_mata_kuliah_yang_sudah_tersimpan_tidak_bisa_ditambahkan_lagi(): void
+    {
+        $mataKuliah = MataKuliah::create([
+            'kode' =&gt; 'IF301',
+            'nama_mata_kuliah' =&gt; 'Pemrograman Berorientasi Objek',
+            'sks' =&gt; 3,
+            'semester' =&gt; 3,
+        ]);
+
+        Krs::create([
+            'user_id' =&gt; $this-&gt;mahasiswa-&gt;id,
+            'mata_kuliah_id' =&gt; $mataKuliah-&gt;id,
+            'tahun_akademik' =&gt; config('krs.tahun_akademik'),
+            'semester' =&gt; config('krs.semester'),
+        ]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;post(route('krs.add', $mataKuliah))
+            -&gt;assertSessionHas('error');
+    }
+
+    public function test_halaman_krs_menampilkan_keranjang_dan_krs_tersimpan(): void
+    {
+        $mataKuliah = MataKuliah::create([
+            'kode' =&gt; 'IF302',
+            'nama_mata_kuliah' =&gt; 'Jaringan Komputer',
+            'sks' =&gt; 3,
+            'semester' =&gt; 3,
+        ]);
+
+        $this-&gt;actingAs($this-&gt;mahasiswa)
+            -&gt;withSession(['krs.items' =&gt; [
+                $mataKuliah-&gt;id =&gt; [
+                    'id' =&gt; $mataKuliah-&gt;id,
+                    'kode' =&gt; $mataKuliah-&gt;kode,
+                    'nama_mata_kuliah' =&gt; $mataKuliah-&gt;nama_mata_kuliah,
+                    'sks' =&gt; $mataKuliah-&gt;sks,
+                ],
+            ]])
+            -&gt;get(route('krs.index'))
+            -&gt;assertOk()
+            -&gt;assertSee('Kartu Rencana Studi')
+            -&gt;assertSee('Jaringan Komputer')
+            -&gt;assertSee('3 / 24');
+    }
+}</code></pre>
+
+<h2 id="analisa">6. Analisa Code</h2>
+
+<h3>6.1 <code>private const SESSION_KEY = 'krs.items'</code></h3>
+<p>Satu-satunya tempat nama key session ditulis. Kalau nanti key ingin diubah (<em>misal</em>
+<code>mahasiswa.krs.items</code> agar tidak bentrok), cukup ubah satu baris. Tanpa konstanta, string
+<code>'krs.items'</code> akan tersebar di lima method dan rawan salah ketik.</p>
+
+<h3>6.2 <code>get(self::SESSION_KEY, [])</code> dan default array</h3>
+<pre><code class="language-php">$items = $request-&gt;session()-&gt;get(self::SESSION_KEY, []);</code></pre>
+<p>Default <code>[]</code> membuat kode di bawahnya tidak perlu <code>if (is_array($items))</code>.
+Tanpa default, pemanggilan pertama (<em>session masih kosong</em>) akan menghasilkan <code>null</code>
+sehingga <code>array_sum(array_column(null, ...))</code> memicu error. Nilai default adalah pola wajib
+saat membaca session yang mungkin belum ada.</p>
+
+<h3>6.3 <code>isset($items[$mataKuliah-&gt;id])</code> &mdash; cegah duplikat</h3>
+<p>Karena key array adalah ID mata kuliah, pengecekan cukup satu <code>isset</code>. Alternatif
+<code>in_array($id, array_column($items, 'id'))</code> lebih lambat dan lebih panjang. Struktur
+&ldquo;key = ID&rdquo; juga membuat penghapusan menjadi <code>forget('krs.items.7')</code>.</p>
+
+<h3>6.4 <code>array_column($items, 'sks')</code> + <code>array_sum()</code></h3>
+<pre><code class="language-php">'totalSks' =&gt; array_sum(array_column($items, 'sks')),</code></pre>
+<p><code>array_column</code> mengambil kolom <code>sks</code> dari setiap item menjadi array datar
+<code>[3, 2, 3]</code>, lalu <code>array_sum</code> menjumlahkannya. Ini menghindari loop manual dan
+tetap bekerja meskipun session kosong (<em>hasilnya 0</em>).</p>
+
+<h3>6.5 Batas SKS menggabungkan tersimpan + keranjang + kandidat</h3>
+<pre><code class="language-php">$totalSks = $this-&gt;sksTersimpan($request) + array_sum(array_column($items, 'sks'));
+
+if ($totalSks + $mataKuliah-&gt;sks &gt; (int) config('krs.max_sks')) {
+    return back()-&gt;with('error', 'Total SKS melebihi batas ...');
+}</code></pre>
+<p>Kesalahan umum adalah hanya menghitung isi keranjang. Akibatnya mahasiswa bisa menyimpan 23 SKS,
+lalu menambah 20 SKS lagi di keranjang baru dan menyimpannya, sehingga total melebihi batas.
+Karena itu <code>sksTersimpan()</code> ikut dijumlahkan. Aturan yang sama dipakai di view untuk
+menonaktifkan tombol, tetapi <strong>validasi server tetap yang menentukan</strong> &mdash; tombol
+<code>disabled</code> hanyalah kenyamanan UI.</p>
+
+<h3>6.6 Query <code>sksTersimpan()</code> dengan join</h3>
+<pre><code class="language-php">return (int) Krs::query()
+    -&gt;join('mata_kuliah', 'mata_kuliah.id', '=', 'krs.mata_kuliah_id')
+    -&gt;where('krs.user_id', $request-&gt;user()-&gt;id)
+    -&gt;where('krs.tahun_akademik', config('krs.tahun_akademik'))
+    -&gt;where('krs.semester', config('krs.semester'))
+    -&gt;sum('mata_kuliah.sks');</code></pre>
+<p>SKS disimpan di <code>mata_kuliah</code>, bukan di <code>krs</code>. Agar bisa memakai
+<code>sum()</code> di database (<em>satu query ringan</em>), kedua tabel di-join. Alternatif
+<code>Krs::with('mataKuliah')-&gt;get()-&gt;sum(...)</code> akan mengambil seluruh baris ke PHP lebih
+dulu &mdash; benar, tapi boros. Perhatikan juga prefix <code>krs.</code>/<code>mata_kuliah.</code>
+pada <code>where</code>: tanpa prefix, MySQL akan protes <em>ambiguous column</em> untuk kolom yang
+namanya sama.</p>
+
+<h3>6.7 Mengapa <code>firstOrCreate</code>, bukan <code>create</code>?</h3>
+<pre><code class="language-php">Krs::firstOrCreate([
+    'user_id' =&gt; ...,
+    'mata_kuliah_id' =&gt; ...,
+    'tahun_akademik' =&gt; ...,
+    'semester' =&gt; ...,
+]);</code></pre>
+<p><code>firstOrCreate</code> mencari baris dengan kunci tersebut; jika tidak ada baru membuat.
+Membuat aksi ini <strong>idempoten</strong>: dua kali simpan dengan data sama tidak menimbulkan error
+unique maupun baris ganda. Bandingkan dengan <code>create()</code> yang akan melempar
+<code>QueryException</code> saat unique index menolak.</p>
+
+<h3>6.8 <code>DB::transaction()</code> di <code>store()</code></h3>
+<p>Simpan KRS bisa terdiri dari 8 baris insert. Kalau insert ke-6 gagal, transaksi membatalkan
+semuanya sehingga tidak ada KRS &ldquo;setengah jadi&rdquo;. Session baru dibersihkan
+<strong>setelah</strong> transaksi selesai:</p>
+<pre><code class="language-php">DB::transaction(function () use (...) { ... });
+
+$jumlah = count($items);
+$request-&gt;session()-&gt;forget(self::SESSION_KEY);</code></pre>
+<div class="danger">
+<strong>Jangan dibalik urutannya.</strong> Kalau <code>forget()</code> dipanggil lebih dulu lalu insert
+gagal, mahasiswa kehilangan pilihannya dan harus mengulang dari nol.
+</div>
+
+<h3>6.9 <code>forget('krs.items.'.$id)</code> &mdash; dot notation dinamis</h3>
+<pre><code class="language-php">$request-&gt;session()-&gt;forget(self::SESSION_KEY.'.'.$mataKuliah-&gt;id);</code></pre>
+<p>String menjadi <code>krs.items.5</code>; Laravel menelusuri array <code>krs</code> → <code>items</code>
+→ key <code>5</code> lalu menghapusnya. Item lain tidak tersentuh, dan tidak perlu membaca array,
+memfilter, lalu menulis ulang.</p>
+
+<h3>6.10 <code>back()-&gt;with('success'|'error', ...)</code></h3>
+<p><code>back()</code> kembali ke URL sebelumnya; <code>with()</code> menaruh pesan sebagai
+<em>flash</em> yang hanya hidup untuk satu request berikutnya. Itulah sebabnya
+<code>session('success')</code> hilang setelah halaman di-refresh. Semua controller CRUD di project
+ini memakai pola yang sama, sehingga tampilan pesan konsisten.</p>
+
+<h3>6.11 <code>$tersimpan-&gt;contains('mata_kuliah_id', $mk-&gt;id)</code></h3>
+<p><code>$tersimpan</code> adalah Collection hasil query. <code>contains()</code> mengecek apakah ada
+item dengan <code>mata_kuliah_id</code> tertentu tanpa query tambahan per baris. Ini mencegah
+<em>N+1 query problem</em> saat menampilkan 13 mata kuliah.</p>
+
+<h3>6.12 <code>@php ... @endphp</code> di dalam <code>@forelse</code></h3>
+<pre><code class="language-blade">@php
+    $diKeranjang = isset($items[$mk-&gt;id]);
+    $sudahTersimpan = $tersimpan-&gt;contains('mata_kuliah_id', $mk-&gt;id);
+    $penuh = $sksTersimpan + $totalSks + $mk-&gt;sks &gt; $maxSks;
+@endphp</code></pre>
+<p>Tiga variabel bantu dihitung sekali per baris agar blok <code>@if</code> di bawahnya tetap pendek
+dan mudah dibaca. Logika bisnis tetap dihitung di sini hanya untuk <em>tampilan</em>; keputusan akhir
+tetap di controller.</p>
+
+<h3>6.13 <code>@disabled($penuh)</code></h3>
+<p>Direktif Blade ini merender atribut <code>disabled</code> jika kondisinya benar. Tombol nonaktif
+mencegah klik yang pasti ditolak server, sekaligus memberi sinyal visual dengan teks
+&ldquo;SKS tidak cukup&rdquo;. Ini lapisan UX, bukan keamanan.</p>
+
+<h3>6.14 Unique index <code>krs_unik</code></h3>
+<pre><code class="language-php">$table-&gt;unique(
+    ['user_id', 'mata_kuliah_id', 'tahun_akademik', 'semester'],
+    'krs_unik'
+);</code></pre>
+<p>Validasi di controller bisa terlewati jika ada dua request hampir bersamaan
+(<em>race condition</em>). Unique index di level database adalah pengaman terakhir: baris kedua
+ditolak oleh MySQL. Nama index diberikan eksplisit karena nama otomatis Laravel
+(<code>krs_user_id_mata_kuliah_id_tahun_akademik_semester_unique</code>) melebihi batas 64 karakter
+identifier MySQL.</p>
+
+<h3>6.15 <code>cascadeOnDelete()</code></h3>
+<p>Jika user atau mata kuliah dihapus, baris KRS terkait ikut terhapus otomatis. Tanpa ini, tabel
+<code>krs</code> menyimpan referensi yatim (<em>orphan row</em>) dan halaman KRS akan error saat
+mengakses <code>$krs-&gt;mataKuliah-&gt;kode</code> karena relasinya <code>null</code>.</p>
+
+<h3>6.16 Permission <code>menu-krs</code> &amp; navbar otomatis</h3>
+<p><code>partials/nav.blade.php</code> melakukan loop <code>config('menu')</code> dengan
+<code>@can($menu['permission'])</code>. Karena entri <code>krs</code> ditambahkan ke config dan
+permission dibuat di seeder, tautan muncul tanpa mengubah navbar sama sekali. Inilah manfaat
+pola menu berbasis permission yang dibangun di modul RBAC.</p>
+
+<h3>6.17 <code>SESSION_DRIVER=array</code> saat test</h3>
+<p>Di <code>phpunit.xml</code> dan <code>tests/TestCase.php</code>, driver session diganti
+<code>array</code>. Session array hidup di memori proses test, tidak menyentuh tabel
+<code>sessions</code>, dan otomatis bersih tiap test. <code>assertSessionHas()</code> dan
+<code>session('krs.items')</code> tetap bekerja normal.</p>
+
+<h2 id="alur">7. Alur Session &amp; Penyimpanan</h2>
+
+<h3>7.1 Request per aksi</h3>
+<table>
+<thead>
+<tr><th>Langkah</th><th>Route</th><th>Perubahan session</th><th>Perubahan database</th></tr>
+</thead>
+<tbody>
+<tr><td>Buka halaman</td><td><code>GET /krs</code></td><td>Tidak ada (baca <code>krs.items</code>)</td><td>Baca <code>mata_kuliah</code> &amp; <code>krs</code></td></tr>
+<tr><td>Tambah MK</td><td><code>POST /krs/{id}</code></td><td><code>put('krs.items', ...)</code> + flash <code>success</code></td><td>Tidak ada</td></tr>
+<tr><td>Hapus 1 item</td><td><code>DELETE /krs/{id}</code></td><td><code>forget('krs.items.{id}')</code></td><td>Tidak ada</td></tr>
+<tr><td>Kosongkan</td><td><code>DELETE /krs</code></td><td><code>forget('krs.items')</code></td><td>Tidak ada</td></tr>
+<tr><td>Simpan KRS</td><td><code>POST /krs</code></td><td><code>forget('krs.items')</code></td><td>Insert banyak baris dalam transaksi</td></tr>
+</tbody>
+</table>
+
+<h3>7.2 Isi session setelah tiap langkah</h3>
+<div class="flow">
+Tambah IF101 (3 SKS)<br>
+<code>krs.items = [1 =&gt; [id=1, kode=IF101, sks=3]]</code><br><br>
+Tambah IF102 (2 SKS)<br>
+<code>krs.items = [1 =&gt; [...], 2 =&gt; [id=2, kode=IF102, sks=2]]</code><br><br>
+Hapus IF101<br>
+<code>krs.items = [2 =&gt; [id=2, kode=IF102, sks=2]]</code><br><br>
+Simpan KRS<br>
+<code>krs.items</code> hilang &nbsp;·&nbsp; tabel <code>krs</code> bertambah 1 baris
+</div>
+
+<h3>7.3 Tiga state yang tampil di halaman</h3>
+<table>
+<thead>
+<tr><th>State per mata kuliah</th><th>Sumber</th><th>Tampilan</th></tr>
+</thead>
+<tbody>
+<tr><td>Sudah tersimpan</td><td><code>$tersimpan-&gt;contains(...)</code></td><td>Badge hijau &ldquo;Sudah tersimpan&rdquo;</td></tr>
+<tr><td>Di keranjang</td><td><code>isset($items[$mk-&gt;id])</code></td><td>Badge &ldquo;Di keranjang&rdquo;</td></tr>
+<tr><td>Belum dipilih</td><td>tidak ada di keduanya</td><td>Tombol Tambah (atau nonaktif jika SKS tidak cukup)</td></tr>
+</tbody>
+</table>
+<p>Urutan pengecekan penting: <code>@if ($sudahTersimpan)</code> harus lebih dulu daripada
+<code>@elseif ($diKeranjang)</code>, karena data yang sudah permanen tidak boleh ditawarkan lagi
+untuk ditambahkan.</p>
+
+<h3>7.4 Batasan session</h3>
+<table>
+<thead>
+<tr><th>Batasan</th><th>Dampak</th><th>Mitigasi</th></tr>
+</thead>
+<tbody>
+<tr><td>Session kedaluwarsa setelah 120 menit idle</td><td>Keranjang hilang</td><td>Perpanjang <code>SESSION_LIFETIME</code> atau pindah ke draft database</td></tr>
+<tr><td>Session terikat browser/device</td><td>Tidak bisa dilanjutkan dari perangkat lain</td><td>Draft di database dengan kolom status</td></tr>
+<tr><td>Logout menghapus session</td><td>Keranjang hilang</td><td>Sama seperti di atas</td></tr>
+<tr><td>Payload session tidak dienkripsi</td><td>Bisa dibaca dari tabel <code>sessions</code></td><td>Jangan simpan data sensitif; aktifkan <code>SESSION_ENCRYPT=true</code> bila perlu</td></tr>
+</tbody>
+</table>
+
+<h3>7.5 Verifikasi isi session lewat database</h3>
+<p>Karena driver-nya <code>database</code>, isi keranjang bisa diperiksa langsung:</p>
+<pre><code class="language-sql">SELECT user_id, LENGTH(payload) AS ukuran, last_activity
+FROM sessions
+ORDER BY last_activity DESC
+LIMIT 5;</code></pre>
+<p>Payload berbentuk base64 dari serialisasi PHP. Untuk membaca isinya, decode dulu:</p>
+<pre><code class="language-php">// php artisan tinker
+$row = DB::table('sessions')-&gt;orderByDesc('last_activity')-&gt;first();
+dump(unserialize(base64_decode($row-&gt;payload)));</code></pre>
+
+<h3>7.6 Verifikasi hasil simpan ke tabel krs</h3>
+<pre><code class="language-sql">SELECT k.id, u.email, mk.kode, mk.nama_mata_kuliah, mk.sks,
+       k.tahun_akademik, k.semester
+FROM krs k
+JOIN users u ON u.id = k.user_id
+JOIN mata_kuliah mk ON mk.id = k.mata_kuliah_id
+ORDER BY k.id;</code></pre>
+
+<h2 id="screenshot">8. Screenshot Hasil Program</h2>
+
+<figure>
+<img src="screenshots/krs-01-kosong.png" alt="Halaman KRS dengan keranjang kosong">
+<figcaption>Keranjang session masih kosong. Total SKS 0/24, tombol Simpan/Kosongkan belum muncul,
+dan daftar 13 mata kuliah siap ditambahkan.</figcaption>
+</figure>
+
+<figure>
+<img src="screenshots/krs-02-keranjang.png" alt="Keranjang KRS berisi tiga mata kuliah">
+<figcaption>Setelah tiga mata kuliah ditambahkan: total 8 SKS, tiga baris keranjang dengan tombol Hapus,
+serta tombol Simpan KRS dan Kosongkan. Pada daftar MK, ketiganya berubah menjadi badge
+&ldquo;Di keranjang&rdquo;.</figcaption>
+</figure>
+
+<figure>
+<img src="screenshots/krs-03-tersimpan.png" alt="KRS berhasil disimpan ke database">
+<figcaption>Setelah menekan Simpan KRS: keranjang session dikosongkan (0/24), ketiga mata kuliah
+berubah menjadi &ldquo;Sudah tersimpan&rdquo;, dan tabel KRS Tersimpan menampilkan 3 baris
+dengan total 8 SKS.</figcaption>
+</figure>
+
+<figure>
+<img src="screenshots/krs-04-error-sks.png" alt="Peringatan total SKS melebihi batas">
+<figcaption>Aturan batas SKS bekerja: 8 SKS tersimpan + 15 SKS di keranjang = 23 SKS. Menambah mata
+kuliah 2 SKS ditolak dengan pesan merah, dan semua tombol Tambah berubah nonaktif dengan keterangan
+&ldquo;SKS tidak cukup&rdquo;.</figcaption>
+</figure>
+
+<figure>
+<img src="screenshots/krs-05-hasil-akhir.png" alt="Hasil akhir KRS tersimpan 23 SKS">
+<figcaption>Hasil akhir: 8 mata kuliah tersimpan (23 SKS). Kelima mata kuliah sisa tetap nonaktif
+karena satu-satunya yang muat hanyalah 1 SKS, sementara semua MK sisa berukuran 2&ndash;3 SKS.</figcaption>
+</figure>
+
+<h2 id="file">9. Daftar File Baru &amp; Dimodifikasi</h2>
+
+<h3>9.1 File baru <span class="badge badge-new">BARU</span></h3>
+<table>
+<thead>
+<tr><th>File</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code>database/migrations/2026_11_21_014121_create_krs_table.php</code></td><td>Membuat tabel <code>krs</code> + foreign key + unique index <code>krs_unik</code></td></tr>
+<tr><td><code>app/Models/Krs.php</code></td><td>Model KRS, relasi <code>user()</code> dan <code>mataKuliah()</code></td></tr>
+<tr><td><code>config/krs.php</code></td><td>Batas SKS (24), tahun akademik, dan semester</td></tr>
+<tr><td><code>app/Http/Controllers/KrsController.php</code></td><td>5 aksi keranjang session + pemindahan ke database</td></tr>
+<tr><td><code>database/seeders/MataKuliahSeeder.php</code></td><td>13 data mata kuliah demo</td></tr>
+<tr><td><code>resources/views/krs/index.blade.php</code></td><td>Tampilan keranjang, daftar MK, dan KRS tersimpan</td></tr>
+<tr><td><code>tests/Feature/KrsTest.php</code></td><td>9 feature test session, batas SKS, dan penyimpanan</td></tr>
+<tr><td><code>screenshots/krs-01-kosong.png</code></td><td>Screenshot keranjang kosong</td></tr>
+<tr><td><code>screenshots/krs-02-keranjang.png</code></td><td>Screenshot keranjang berisi 3 mata kuliah</td></tr>
+<tr><td><code>screenshots/krs-03-tersimpan.png</code></td><td>Screenshot setelah simpan batch pertama</td></tr>
+<tr><td><code>screenshots/krs-04-error-sks.png</code></td><td>Screenshot peringatan batas SKS &amp; tombol nonaktif</td></tr>
+<tr><td><code>screenshots/krs-05-hasil-akhir.png</code></td><td>Screenshot KRS tersimpan 23 SKS</td></tr>
+<tr><td><code>MODUL_KRS_SESSION.md</code></td><td>Modul ini (Markdown)</td></tr>
+<tr><td><code>MODUL_KRS_SESSION.html</code></td><td>Modul ini (HTML mandiri)</td></tr>
+</tbody>
+</table>
+
+<h3>9.2 File dimodifikasi <span class="badge badge-updated">DIUBAH</span></h3>
+<table>
+<thead>
+<tr><th>File</th><th>Perubahan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>routes/web.php</code></td><td>Menambah import <code>KrsController</code> dan 5 route di grup <code>permission:menu-krs</code></td></tr>
+<tr><td><code>config/menu.php</code></td><td>Menambah entri menu <code>krs</code> agar tautan muncul otomatis di navbar</td></tr>
+<tr><td><code>database/seeders/RolePermissionSeeder.php</code></td><td>Menambah permission <code>menu-krs</code> untuk role admin &amp; mahasiswa</td></tr>
+<tr><td><code>database/seeders/DatabaseSeeder.php</code></td><td>Memanggil <code>MataKuliahSeeder</code></td></tr>
+<tr><td><code>catatan.md</code></td><td>Bagian baru: perintah fitur KRS + tabel ringkasan</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<strong>Cek inventaris:</strong> jalankan <code>git status --short</code> lalu bandingkan setiap path
+dengan dua tabel di atas. Setiap file harus muncul sebagai barisnya sendiri &mdash; tidak
+digabung dengan pola seperti <code>screenshots/{a,b,c}.png</code>.
+</div>
+
+<h2 id="perintah">10. Ringkasan Perintah</h2>
+<table>
+<thead>
+<tr><th>No</th><th>Perintah</th><th>Fungsi</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>php artisan make:model Krs -m</code></td><td>Buat model + migration <code>krs</code></td></tr>
+<tr><td>2</td><td><code>php artisan make:controller KrsController</code></td><td>Buat controller KRS</td></tr>
+<tr><td>3</td><td><code>php artisan make:seeder MataKuliahSeeder</code></td><td>Buat seeder mata kuliah</td></tr>
+<tr><td>4</td><td><code>php artisan make:test KrsTest</code></td><td>Buat feature test KRS</td></tr>
+<tr><td>5</td><td><code>php artisan migrate</code></td><td>Menjalankan migration tabel <code>krs</code></td></tr>
+<tr><td>6</td><td><code>php artisan db:seed --class=MataKuliahSeeder</code></td><td>Mengisi 13 mata kuliah</td></tr>
+<tr><td>7</td><td><code>php artisan db:seed --class=RolePermissionSeeder</code></td><td>Membuat permission <code>menu-krs</code></td></tr>
+<tr><td>8</td><td><code>php artisan permission:cache-reset</code></td><td>Reset cache permission Spatie</td></tr>
+<tr><td>9</td><td><code>php artisan route:list --path=krs -v</code></td><td>Verifikasi route &amp; middleware</td></tr>
+<tr><td>10</td><td><code>php artisan serve --host=127.0.0.1 --port=8000</code></td><td>Jalankan server untuk pengujian</td></tr>
+<tr><td>11</td><td><code>php artisan test --filter=KrsTest</code></td><td>Test fitur KRS (9 test)</td></tr>
+<tr><td>12</td><td><code>php artisan test</code></td><td>Test regresi seluruh fitur (18 test)</td></tr>
+</tbody>
+</table>
+
+<h2 id="uji">11. Cara Uji &amp; Skenario Test</h2>
+
+<h3>11.1 Uji manual</h3>
+<ol>
+<li>Login sebagai <code>mahasiswa@example.test</code> / <code>password</code>.</li>
+<li>Buka menu <strong>KRS</strong>. Keranjang harus kosong dan total 0/24.</li>
+<li>Klik <strong>Tambah</strong> pada IF101, IF102, IF103. Total menjadi 8 SKS.</li>
+<li>Klik <strong>Hapus</strong> pada salah satu item; total berkurang dan tombol Tambah MK itu muncul lagi.</li>
+<li>Klik <strong>Kosongkan</strong>; keranjang kembali kosong.</li>
+<li>Tambah lagi beberapa MK lalu klik <strong>Simpan KRS</strong>. Keranjang kosong, bagian
+&ldquo;KRS Tersimpan&rdquo; bertambah, dan muncul pesan hijau.</li>
+<li>Refresh halaman: pesan flash hilang, data tersimpan tetap ada.</li>
+<li>Tambah MK sampai total mendekati 24 SKS; tombol Tambah berikutnya menjadi nonaktif.</li>
+<li>Buka <code>/krs</code> di browser lain (<em>session berbeda</em>); keranjang kosong tetapi KRS
+tersimpan tetap terlihat karena berasal dari database.</li>
+</ol>
+
+<h3>11.2 Skenario test otomatis</h3>
+<table>
+<thead>
+<tr><th>Nama test</th><th>Yang dibuktikan</th></tr>
+</thead>
+<tbody>
+<tr><td><code>test_mahasiswa_bisa_menambah_mata_kuliah_ke_session</code></td><td>Session <code>krs.items</code> terisi dengan SKS yang benar</td></tr>
+<tr><td><code>test_mata_kuliah_yang_sama_tidak_bisa_ditambahkan_dua_kali</code></td><td>Duplikat ditolak, jumlah item tetap 1</td></tr>
+<tr><td><code>test_total_sks_tidak_boleh_melebihi_batas</code></td><td>Batas dari config dipatuhi</td></tr>
+<tr><td><code>test_batas_sks_menghitung_yang_sudah_tersimpan</code></td><td>SKS di database ikut dihitung</td></tr>
+<tr><td><code>test_hapus_satu_item_dan_kosongkan_keranjang</code></td><td>Dot notation &amp; <code>forget</code> bekerja</td></tr>
+<tr><td><code>test_simpan_krs_memindahkan_session_ke_database</code></td><td>Baris masuk tabel <code>krs</code>, session bersih</td></tr>
+<tr><td><code>test_simpan_krs_ditolak_jika_keranjang_kosong</code></td><td>Tidak ada baris dibuat saat kosong</td></tr>
+<tr><td><code>test_mata_kuliah_yang_sudah_tersimpan_tidak_bisa_ditambahkan_lagi</code></td><td>Pengecekan <code>sudahTersimpan()</code></td></tr>
+<tr><td><code>test_halaman_krs_menampilkan_keranjang_dan_krs_tersimpan</code></td><td>View merender keranjang &amp; total SKS</td></tr>
+</tbody>
+</table>
+
+<h3>11.3 Hasil eksekusi</h3>
+<pre><code class="language-bash">php artisan test --filter=KrsTest
+# Tests: 9 passed (24 assertions)
+
+php artisan test
+# Tests: 18 passed (69 assertions)</code></pre>
+
+<h2 id="latihan">12. Soal Latihan</h2>
+<p>Kerjakan minimal empat soal. Setiap jawaban harus disertai kode dan bukti (screenshot atau output test).</p>
+<ol>
+<li><strong>(10)</strong> Tambahkan tombol <em>naikkan SKS</em> dengan mengubah <code>config/krs.php</code>
+menjadi 20, lalu buktikan tombol Tambah kembali aktif/nonaktif pada batas yang baru.</li>
+<li><strong>(15)</strong> Tambahkan fitur <em>pencarian mata kuliah</em> yang menyaring daftar berdasarkan
+<code>kode</code> atau <code>nama_mata_kuliah</code>. Simpan kata kunci terakhir di session
+(<code>krs.filter</code>) dan pulihkan saat halaman dibuka kembali.</li>
+<li><strong>(15)</strong> Tambahkan kolom <code>dosen_id</code> pada keranjang (ambil dari relasi
+<code>jadwal_kuliah</code>). Tampilkan nama dosen pada tabel keranjang.</li>
+<li><strong>(20)</strong> Buat fitur <em>duplikat KRS semester lalu</em>: tombol yang menyalin seluruh isi
+tabel <code>krs</code> periode sebelumnya ke keranjang session (bukan langsung ke database),
+sehingga mahasiswa bisa meninjau ulang sebelum menyimpan.</li>
+<li><strong>(15)</strong> Tambahkan validasi bentrok jadwal: dua mata kuliah pada hari &amp; jam yang
+sama tidak boleh masuk keranjang. Gunakan data <code>jadwal_kuliah</code>.</li>
+<li><strong>(10)</strong> Tambahkan test yang memastikan session <strong>tidak</strong> berubah ketika
+penambahan ditolak karena batas SKS.</li>
+<li><strong>(15)</strong> Ganti penyimpanan keranjang dari session ke tabel <code>krs_draft</code>.
+Bandingkan kelebihan/kekurangannya dengan pendekatan session dalam 1 paragraf.</li>
+<li><strong>(10)</strong> Aktifkan <code>SESSION_ENCRYPT=true</code>, lalu buktikan payload di tabel
+<code>sessions</code> tidak lagi bisa dibaca dengan <code>base64_decode</code> + <code>unserialize</code>.</li>
+</ol>
+<p><strong>Rubrik:</strong> kebenaran fungsi 50%, kualitas kode (penamaan, struktur, tanpa duplikasi) 25%,
+bukti pengujian/screenshot 15%, penjelasan analisa 10%.</p>
+<p><strong>Tips:</strong> kerjakan satu soal sampai lulus test sebelum pindah soal; gunakan
+<code>assertSessionHas</code> untuk membuktikan isi session, dan <code>assertDatabaseHas</code> untuk
+membuktikan isi database.</p>
+
+<h2 id="referensi">13. Referensi</h2>
+<ul>
+<li>Laravel Session: <a href="https://laravel.com/docs/12.x/session">https://laravel.com/docs/12.x/session</a></li>
+<li>Laravel HTTP Session (request): <a href="https://laravel.com/docs/12.x/requests#session">https://laravel.com/docs/12.x/requests#session</a></li>
+<li>Laravel Redirects &amp; Flash Data: <a href="https://laravel.com/docs/12.x/responses#redirects">https://laravel.com/docs/12.x/responses#redirects</a></li>
+<li>Laravel Database Transactions: <a href="https://laravel.com/docs/12.x/database#database-transactions">https://laravel.com/docs/12.x/database#database-transactions</a></li>
+<li>Laravel Eloquent Relationships: <a href="https://laravel.com/docs/12.x/eloquent-relationships">https://laravel.com/docs/12.x/eloquent-relationships</a></li>
+<li>Laravel Migrations &amp; Indexes: <a href="https://laravel.com/docs/12.x/migrations#creating-indexes">https://laravel.com/docs/12.x/migrations#creating-indexes</a></li>
+<li>Laravel Testing: <a href="https://laravel.com/docs/12.x/testing">https://laravel.com/docs/12.x/testing</a></li>
+<li>Spatie Laravel Permission: <a href="https://spatie.be/docs/laravel-permission/v6/introduction">https://spatie.be/docs/laravel-permission/v6/introduction</a></li>
+<li>PHP <code>array_column</code>: <a href="https://www.php.net/manual/en/function.array-column.php">https://www.php.net/manual/en/function.array-column.php</a></li>
+<li>PHP <code>array_sum</code>: <a href="https://www.php.net/manual/en/function.array-sum.php">https://www.php.net/manual/en/function.array-sum.php</a></li>
+</ul>
+
+<footer>
+Modul KRS Sementara dengan Session Laravel &middot;
+Laravel 12 &middot; dibuat untuk project <code>belajar-laravel</code>.
+</footer>
+</div>
+<script>
+  (function () {
+    const isCode = (target) => target instanceof Element && target.closest('pre');
+
+    ['copy', 'cut', 'dragstart'].forEach((type) => {
+      document.addEventListener(type, (event) => {
+        if (isCode(event.target)) {
+          event.preventDefault();
+        }
+      });
+    });
+
+    document.addEventListener('contextmenu', (event) => {
+      if (isCode(event.target)) {
+        event.preventDefault();
+      }
+    });
+
+    document.addEventListener('selectstart', (event) => {
+      if (isCode(event.target)) {
+        event.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
