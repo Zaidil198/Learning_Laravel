@@ -2,13 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class JadwalKuliah extends Model
 {
-    use HasFactory;
+    public const HARI = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     protected $table = 'jadwal_kuliah';
 
@@ -29,7 +28,7 @@ class JadwalKuliah extends Model
 
     public function mataKuliah(): BelongsTo
     {
-        return $this->belongsTo(MataKuliah::class, 'mata_kuliah_id');
+        return $this->belongsTo(MataKuliah::class);
     }
 
     public function dosen(): BelongsTo

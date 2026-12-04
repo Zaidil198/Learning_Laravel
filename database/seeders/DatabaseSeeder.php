@@ -23,9 +23,13 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
-            RolePermissionSeeder::class,
-            MahasiswaPerKelasSeeder::class,
-            MataKuliahSeeder::class,
+        RolePermissionSeeder::class,
+        KelasSeeder::class,
+        MataKuliahSeeder::class,
+        MahasiswaPerKelasSeeder::class,
+        DosenSeeder::class,
+        RuanganSeeder::class,
+        JadwalKuliahSeeder::class,
         ]);
     }
 }

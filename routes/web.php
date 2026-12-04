@@ -14,24 +14,13 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Route Autentikasi
-|--------------------------------------------------------------------------
-| Halaman login hanya untuk tamu (guest). Logout butuh status login.
-*/
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
 
-    /*
-    |----------------------------------------------------------------------
-    | Registrasi mahasiswa baru: 4 langkah, data sementara di session.
-    |----------------------------------------------------------------------
-    */
     Route::get('/registrasi', [PendaftaranController::class, 'start'])->name('registrasi.start');
     Route::get('/registrasi/step/{step}', [PendaftaranController::class, 'show'])
         ->whereNumber('step')
@@ -46,21 +35,25 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-/*
-|--------------------------------------------------------------------------
-| Route Menu Konten: dijaga permission "menu-<slug>"
-|--------------------------------------------------------------------------
-| Menu yang boleh tampil diatur per role lewat permission menu (RBAC Control).
-| Aksi tulis (create/store/edit/update/destroy) tetap khusus role admin.
-| Grup tulis didaftarkan LEBIH DULU agar "create" tidak tertangkap "{id}".
-*/
 Route::middleware('auth')->group(function () {
     Route::middleware('permission:menu-mahasiswa')->group(function () {
+        Route::middleware('role:admin')->group(function () {
+            Route::get('mahasiswa/export/pdf', [MahasiswaController::class, 'exportPdf'])->name('mahasiswa.export-pdf');
+            Route::get('mahasiswa/export/excel', [MahasiswaController::class, 'exportExcel'])->name('mahasiswa.export-excel');
+            Route::get('mahasiswa/{mahasiswa}/kartu', [MahasiswaController::class, 'kartu'])->name('mahasiswa.kartu');
+            Route::get('mahasiswa/{mahasiswa}/jadwal', [MahasiswaController::class, 'mahasiswaJadwal'])->name('mahasiswa.jadwal');
+        });
+
         Route::resource('mahasiswa', MahasiswaController::class)->except(['index', 'show'])->middleware('role:admin');
         Route::resource('mahasiswa', MahasiswaController::class)->only(['index', 'show']);
     });
 
     Route::middleware('permission:menu-dosen')->group(function () {
+        Route::middleware('role:admin')->group(function () {
+            Route::get('dosen/export/pdf', [DosenController::class, 'exportPdf'])->name('dosen.export-pdf');
+            Route::get('dosen/export/excel', [DosenController::class, 'exportExcel'])->name('dosen.export-excel');
+        });
+
         Route::resource('dosen', DosenController::class)->except(['index', 'show'])->middleware('role:admin');
         Route::resource('dosen', DosenController::class)->only(['index', 'show']);
     });
@@ -85,29 +78,26 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('permission:menu-jadwal-kuliah')->group(function () {
+        Route::middleware('role:admin')->group(function () {
+            Route::get('jadwal-kuliah/export/pdf', [JadwalKuliahController::class, 'exportPdf'])->name('jadwal-kuliah.export-pdf');
+            Route::get('jadwal-kuliah/export/excel', [JadwalKuliahController::class, 'exportExcel'])->name('jadwal-kuliah.export-excel');
+        });
+
         Route::resource('jadwal-kuliah', JadwalKuliahController::class)->except(['index', 'show'])->middleware('role:admin');
         Route::resource('jadwal-kuliah', JadwalKuliahController::class)->only(['index', 'show']);
     });
 
-    /*
-    |----------------------------------------------------------------------
-    | KRS: keranjang sementara di session, lalu disimpan ke database.
-    | Pemilik KRS adalah user yang login, jadi tidak perlu role admin.
-    |----------------------------------------------------------------------
-    */
     Route::middleware('permission:menu-krs')->group(function () {
         Route::get('krs', [KrsController::class, 'index'])->name('krs.index');
+        Route::get('krs/cetak', [KrsController::class, 'cetak'])->name('krs.cetak');
         Route::post('krs', [KrsController::class, 'store'])->name('krs.store');
         Route::delete('krs', [KrsController::class, 'clear'])->name('krs.clear');
+        Route::post('krs/set-sks', [KrsController::class, 'setMaxSks'])->name('krs.setMaxSks');
+        Route::post('krs/duplikat', [KrsController::class, 'duplicateLastSemester'])->name('krs.duplicate');
         Route::post('krs/{mataKuliah}', [KrsController::class, 'add'])->name('krs.add');
         Route::delete('krs/{mataKuliah}', [KrsController::class, 'remove'])->name('krs.remove');
     });
 
-    /*
-    |----------------------------------------------------------------------
-    | Manajemen RBAC (role) & pengguna: selalu khusus admin (pengaman)
-    |----------------------------------------------------------------------
-    */
     Route::middleware('role:admin')->group(function () {
         Route::resource('role', RoleController::class)->except('show');
         Route::resource('pengguna', UserController::class)->except('show');
