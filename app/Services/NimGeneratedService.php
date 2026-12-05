@@ -17,5 +17,13 @@ class NimGeneratedService
         }
     }
 
-    $prefix = 
+    $prefix = $kelas->angkatan.$kelas->kode_nim;
+
+    $nimTerakhir = Mahasiswa::where('nim', 'like', $prefix.'%')
+        ->orderByDesc('nim')
+        ->value('nim');
+
+    $urutan = $nimTerakhir ? (int) substr($nimTerakhir, strlen($prefix)) + 1 : 1;
+
+    return $prefix.str_pad($urutan, 3, '0', STR_PAD_LEFT);
 }
